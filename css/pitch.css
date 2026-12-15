@@ -75,7 +75,8 @@ body.mode-2d .hint-down, body.footer-open .hint-down { pointer-events: none; }
 .pt-h2 {
   max-width: 17em;
   margin: 0 0 26px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   font-size: clamp(30px, 7.4vw, 44px);
   line-height: 1.06;
   letter-spacing: -0.01em;
@@ -210,9 +211,9 @@ html.pt-js .pt-turn:not(.is-in)::after { transform: scaleX(0); }
   text-align: center;
 }
 .pt-sum li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pt-sum strong { font-weight: 700; font-size: 23px; line-height: 1.1; }
+.pt-sum strong { font-weight: 600; font-size: 23px; line-height: 1.1; }
 .pt-sum span { max-width: 9em; font-size: 16px; line-height: 1.28; color: var(--ink-soft); }
-.pt-sum .pt-op { font-family: "Lora", serif; font-size: 30px; line-height: 1; color: var(--clay); }
+.pt-sum .pt-op { font-family: "Newsreader", serif; font-size: 30px; line-height: 1; color: var(--clay); }
 .pt-sum .pt-op:nth-child(6) { grid-column: 1 / -1; padding-top: 14px; }
 .pt-sum .pt-real { grid-column: 1 / -1; }
 .pt-sum .pt-real strong {
@@ -257,7 +258,7 @@ html.pt-js .pt-sum.is-in li { opacity: 1; scale: 1; }
 }
 html.pt-js .pt-path:not(.is-in)::before { transform: scaleY(0); }
 .pt-path li { display: grid; align-content: start; gap: 2px; }
-.pt-path strong { font-weight: 700; font-size: 24px; line-height: 1.15; }
+.pt-path strong { font-weight: 600; font-size: 24px; line-height: 1.15; }
 .pt-path span { font-size: 18px; line-height: 1.38; color: var(--ink-soft); }
 html.pt-js .pt-path li {
   opacity: 0;
@@ -289,7 +290,7 @@ html.pt-js .pt-path.is-in li { opacity: 1; translate: none; }
 .pt-gets li:nth-child(4n + 2) { --c: var(--pt-green); }
 .pt-gets li:nth-child(4n + 3) { --c: var(--pt-blue); }
 .pt-gets li:nth-child(4n + 4) { --c: var(--pt-rose); }
-.pt-gets strong { display: block; font-weight: 700; font-size: 21px; }
+.pt-gets strong { display: block; font-weight: 600; font-size: 21px; }
 .pt-gets span { display: block; margin-top: 2px; font-size: 17px; color: var(--ink-soft); }
 @media (min-width: 560px) and (max-width: 959px) {
   .pt-gets { grid-template-columns: repeat(2, 1fr); }
@@ -300,7 +301,7 @@ html.pt-js .pt-path.is-in li { opacity: 1; translate: none; }
 .pt-zero-sec .pt-h2, .pt-zero-sec .pt-note { margin-left: auto; margin-right: auto; }
 .pt-zero {
   display: inline-block;
-  font-family: "Lora", serif;
+  font-family: "Newsreader", serif;
   font-style: normal;
   font-weight: 400;
   font-size: 1.5em;

@@ -100,7 +100,7 @@
   border-radius: 999px;
   border: 1px solid rgba(184, 119, 88, 0.38);
   background: rgba(240, 213, 187, 0.34);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-size: 15px;
   color: var(--clay-deep);
   opacity: 0;
@@ -142,7 +142,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 .msos-stats span { font-weight: 500; font-size: 17.5px; line-height: 1.5; color: var(--ink-soft); }
-.msos-source { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); font-family: "IBM Plex Sans", sans-serif; }
+.msos-source { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); font-family: "Instrument Sans", sans-serif; }
 .msos-source a { color: inherit; }
 
 /* ---- Grove's price beside an agency's ---- */
@@ -152,7 +152,7 @@
   grid-template-columns: 9.5em minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-size: 14.5px;
   color: var(--ink-soft);
 }
@@ -215,7 +215,7 @@
   overflow: hidden;
   background: var(--surface);
   box-shadow: 0 24px 60px rgba(27, 22, 19, 0.08);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
 }
 .cv-demo figcaption {
   padding: 12px 20px 14px;
@@ -225,7 +225,7 @@
 }
 .cv-toolbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--rule); }
 .cv-toolbar-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex: 1 1 320px; }
-.cv-toolbar-title strong { font-family: "Lora", serif; font-weight: 500; font-size: 19px; white-space: nowrap; color: var(--ink); }
+.cv-toolbar-title strong { font-family: "Newsreader", serif; font-weight: 500; font-size: 19px; white-space: nowrap; color: var(--ink); }
 .cv-mission { color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .cv-live { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
 .cv-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: cvbeat 2.4s ease-in-out infinite; }
@@ -310,11 +310,11 @@
   overflow: hidden;
   background: #f6e9ee;
   box-shadow: 0 24px 60px rgba(27, 22, 19, 0.08);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   color: var(--ink);
 }
 .mx-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; background: var(--surface); border-bottom: 1px solid var(--rule); box-shadow: inset 0 -3px 0 var(--accent); }
-.mx-client { display: inline-flex; align-items: center; gap: 10px; font-family: "Lora", serif; font-weight: 500; font-size: 18px; }
+.mx-client { display: inline-flex; align-items: center; gap: 10px; font-family: "Newsreader", serif; font-weight: 500; font-size: 18px; }
 .mx-client .sphere { width: 22px; height: 22px; }
 .mx-range { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--paper); font-size: 12.5px; color: var(--muted); }
 .mx-range span { padding: 4px 11px; border-radius: 999px; }
@@ -343,7 +343,7 @@
 .mx-chart { position: relative; }
 .mx-trend { width: 100%; height: auto; display: block; touch-action: pan-y; }
 .mx-grid { stroke: var(--hairline); stroke-width: 1; }
-.mx-axis { font-size: 11px; fill: var(--muted); font-family: "IBM Plex Sans", sans-serif; }
+.mx-axis { font-size: 11px; fill: var(--muted); font-family: "Instrument Sans", sans-serif; }
 .mx-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s; }
 .mx-area { fill: var(--accent); opacity: 0; transition: opacity 1s var(--ease) 1.6s; }
 .mx-demo.is-in .mx-line { stroke-dashoffset: 0; }
@@ -365,7 +365,7 @@
 
 /* ---- An agent at work, brought from M.SOS (live-work.tsx): the orbit while
    it works, its steps arriving, its draft written behind a caret ---- */
-.lw-demo { --accent: #3d5e36; --gold: #cdbe96; font-family: "IBM Plex Sans", sans-serif; }
+.lw-demo { --accent: #3d5e36; --gold: #cdbe96; font-family: "Instrument Sans", sans-serif; }
 .live-work {
   max-width: 760px;
   padding: 20px 22px 22px;
@@ -387,9 +387,9 @@
 .live-steps li { animation: line-in 0.3s var(--ease); }
 @keyframes line-in { from { opacity: 0; transform: translateY(4px); } }
 .live-draft { padding: 16px 18px; background: var(--paper-warm); border-radius: 12px; min-height: 150px; }
-.live-draft h3 { margin: 0 0 8px; font-family: "Lora", serif; font-weight: 500; font-size: 19px; color: var(--ink); }
-.lw-text { margin: 0; font-family: "Lora", serif; font-size: 17.5px; line-height: 1.65; color: var(--ink); }
-.lw-cites { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hairline); list-style: none; font-family: "IBM Plex Sans", sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); animation: line-in 0.5s var(--ease); }
+.live-draft h3 { margin: 0 0 8px; font-family: "Newsreader", serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+.lw-text { margin: 0; font-family: "Newsreader", serif; font-size: 17.5px; line-height: 1.65; color: var(--ink); }
+.lw-cites { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hairline); list-style: none; font-family: "Instrument Sans", sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); animation: line-in 0.5s var(--ease); }
 .lw-cites[hidden] { display: none; }
 .lw-cite-n { margin-right: 4px; color: var(--accent); font-weight: 600; }
 .lw-cites a { color: inherit; text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
@@ -404,7 +404,7 @@
   padding: 7px 16px;
   border-radius: 999px;
   border: 1px solid var(--accent);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-size: 14px;
   font-weight: 500;
   color: var(--accent);
