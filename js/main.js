@@ -46,10 +46,12 @@ const ORBITS = [
     speed: 0.26,  phase: 1.1,
   },
   {
+    // Oak's sphere: unlisted while it is being built (its page stays at
+    // pages/offerings/oak.html, reachable only by its URL). No href, so it
+    // neither swells nor opens anything; hovering shows only its label.
     id: "education",
-    name: "Oak",
-    status: "Explore",
-    href: "pages/offerings/oak.html",
+    name: "Work in Progress",
+    status: "",
     radius: 4.5,  radius2D: 6.5,  ellipseX: 1,  ringTube: 0.045,
     planetSize: 0.42, planetColor: PASTEL_EDU,
     tilt: [Math.PI / 3.2, Math.PI / 5 + Math.PI / 2, 0],
@@ -251,7 +253,7 @@ function labelTexture(name, status, night, flip) {
     if (nameW > 960) g.font = `${Math.floor(58 * 960 / nameW)}px 'Major Mono Display', monospace`;
     g.fillText(label, 512, nameY);
     if (status) {
-      g.font = "italic 44px 'Lora', serif";
+      g.font = "italic 44px 'Newsreader', serif";
       if ("letterSpacing" in g) g.letterSpacing = "3px";
       g.fillStyle = soft;
       g.fillText(status, 512, statusY);
@@ -630,12 +632,18 @@ canvas.addEventListener("click", () => {
   }
 });
 
-// ── The waitlist drawer — on the 3D landing the page doesn't scroll: swiping
-// down, or "Join the waitlist" in the hint, slides the waitlist (#waitlist) up
-// over the cosmos, which lifts away with it. The drawer scrolls on its own and
-// ends with the site's footer: the footer lives in it in the 3D view, and
-// returns under the letter in the orbit view. Swiping up at the drawer's top,
-// or Escape, slides it away again.
+// ── The waitlist drawer — on the 3D landing the page itself doesn't scroll:
+// the waitlist (#waitlist) rises over the cosmos instead, and the cosmos
+// lifts away with it. The drawer follows the wheel, the trackpad and the
+// finger continuously, as a page scrolls, so a scroll can carry straight
+// from the cosmos through the pitch (and back up again) without stopping:
+// there is no one-gesture snap and no lock. `lift` is how far it has risen,
+// 0 (closed) to the screen's height (open); past that, the same scroll moves
+// on through the drawer's own content, which ends with the site's footer
+// (the footer lives in it in the 3D view, and returns under the letter in
+// the orbit view). Over halfway up it counts as open: the navbar replaces
+// the landing's navigation and the cosmos stops answering the pointer.
+// Escape, the arrow at its top, or scrolling up past its top lowers it.
 const drawer     = document.getElementById("waitlist");
 const siteFooter = document.getElementById("site-footer");
 const footerHome = siteFooter ? siteFooter.parentNode : null;
@@ -652,93 +660,210 @@ function setFooterHeight() {
 // The waitlist, arriving under the loading screen, grows with its window
 // (js/ls.js), with the navbar that comes with it
 const waitlistZoom = () => [drawer, navbar];
-// force: open under cover of the loading screen (index.html#waitlist)
+
+const lift = { y: 0, target: 0, h: window.innerHeight, slow: false, raf: 0, last: 0, glide: 0 };
+const OPEN_AT = 0.5; // the share of the way up at which the drawer counts as open
+if (drawer) { drawer.style.transition = "none"; canvasWrap.style.transition = "none"; }
+
+// Open or closed, as the drawer crosses halfway
+function setOpen(open) {
+  if (open === footerOpen) return;
+  footerOpen = open;
+  body.classList.toggle("footer-open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  if (open) {
+    // The landing's line of words gives way to the classic navbar
+    navbar.classList.add("visible");
+    navbar.setAttribute("aria-hidden", "false");
+    drawer.focus({ preventScroll: true }); // the keys scroll it from here
+    labelVisTarget = 0;
+  } else {
+    if (state.mode === "3d") {
+      navbar.classList.remove("visible", "menu-open");
+      navbar.setAttribute("aria-hidden", "true");
+    }
+    if (document.activeElement && drawer.contains(document.activeElement)) canvas.focus({ preventScroll: true });
+  }
+}
+
+// Paint the drawer and the cosmos at the current lift
+function paintLift() {
+  const y = lift.y, h = lift.h;
+  if (y <= 0.5) {
+    drawer.style.transform = "";
+    drawer.style.visibility = "";
+    canvasWrap.style.transform = "";
+  } else {
+    drawer.style.transform = `translate3d(0, ${(h - y).toFixed(1)}px, 0)`;
+    drawer.style.visibility = "visible";
+    canvasWrap.style.transform = `translate3d(0, ${(-y * 0.55).toFixed(1)}px, 0)`;
+  }
+  setOpen(y >= h * OPEN_AT);
+}
+
+// Ease the lift toward its target: quickly for a scroll (a mouse wheel's
+// notches arrive as jumps, smoothed here), gently for the buttons' and keys'
+// own moves; a finger's drag is followed exactly (step())
+function tickLift(ts) {
+  const dt = lift.last ? Math.min(0.05, (ts - lift.last) / 1000) : 1 / 60;
+  lift.last = ts;
+  const k = 1 - Math.pow(lift.slow ? 2e-5 : 3e-8, dt);
+  lift.y += (lift.target - lift.y) * k;
+  if (Math.abs(lift.target - lift.y) < 0.5) lift.y = lift.target;
+  paintLift();
+  if (lift.y !== lift.target) lift.raf = requestAnimationFrame(tickLift);
+  else {
+    lift.raf = 0; lift.last = 0; lift.slow = false;
+    if (lift.y === 0 && drawer.scrollTop) drawer.scrollTop = 0; // closed: it opens at its start again
+  }
+}
+function moveLift(target, slow) {
+  lift.target = Math.max(0, Math.min(lift.h, target));
+  lift.slow = !!slow;
+  if (!lift.raf) lift.raf = requestAnimationFrame(tickLift);
+}
+// Set the lift at once (a drag, or under cover of the loading screen)
+function setLift(y) {
+  if (lift.raf) { cancelAnimationFrame(lift.raf); lift.raf = 0; lift.last = 0; }
+  lift.y = lift.target = Math.max(0, Math.min(lift.h, y));
+  paintLift();
+}
+// A scroll of dy pixels from where the lift is heading: it raises or lowers
+// the drawer, and whatever is left over moves through its content
+function scrollThrough(dy, now) {
+  let t = lift.target + dy;
+  if (dy > 0 && t > lift.h) { drawer.scrollTop += t - lift.h; t = lift.h; }
+  if (now) setLift(t); else moveLift(t);
+}
+
+// force: open at once, under cover of the loading screen (index.html#waitlist)
 function openFooter(force) {
   if (!drawer || state.mode !== "3d" || (lsActive && !force) || !body.classList.contains("cosmos-only")) return;
-  if (footerOpen) { drawer.scrollTo({ top: 0, behavior: motionOK ? "smooth" : "auto" }); return; }
   setFooterHeight();
-  footerOpen = true;
-  body.classList.add("footer-open");
-  // The landing's line of words gives way to the classic navbar
-  navbar.classList.add("visible");
-  navbar.setAttribute("aria-hidden", "false");
-  drawer.setAttribute("aria-hidden", "false");
-  drawer.focus({ preventScroll: true }); // the keys scroll it from here
-  labelVisTarget = 0;
+  if (lift.target >= lift.h && footerOpen) { drawer.scrollTo({ top: 0, behavior: motionOK ? "smooth" : "auto" }); return; }
+  if (force || !motionOK) setLift(lift.h); else moveLift(lift.h, true);
 }
-function closeFooter() {
-  if (!footerOpen) return;
-  footerOpen = false;
-  body.classList.remove("footer-open");
-  if (state.mode === "3d") {
-    navbar.classList.remove("visible", "menu-open");
-    navbar.setAttribute("aria-hidden", "true");
-  }
-  drawer.setAttribute("aria-hidden", "true");
-  canvas.focus({ preventScroll: true });
+// now: lower it at once (mode changes made under cover of the loading screen)
+function closeFooter(now) {
+  if (!drawer) return;
+  stopGlide();
+  if (now || !motionOK) { setLift(0); drawer.scrollTop = 0; } else moveLift(0, true);
 }
-window.addEventListener("resize", setFooterHeight);
+window.addEventListener("resize", () => {
+  setFooterHeight();
+  const h = window.innerHeight;
+  if (h === lift.h) return;
+  const open = lift.target >= lift.h - 1;
+  lift.h = h;
+  setLift(open ? h : Math.min(lift.target, h));
+});
+
+// A finger's fling glides on after it lifts, slowing as a page does
+function stopGlide() { if (lift.glide) { cancelAnimationFrame(lift.glide); lift.glide = 0; } }
+function glide(v) { // v: px/ms, positive scrolling down
+  stopGlide();
+  let last = 0;
+  const step = (ts) => {
+    const dt = last ? Math.min(50, ts - last) : 16;
+    last = ts;
+    v *= Math.pow(0.996, dt);
+    if (Math.abs(v) < 0.03) { lift.glide = 0; return; }
+    if (v < 0 && lift.target <= 0) { lift.glide = 0; return; }
+    if (v > 0 && lift.target >= lift.h) {
+      // fully up: the glide carries on through the drawer's content
+      drawer.scrollTop += v * dt;
+      if (drawer.scrollTop + drawer.clientHeight >= drawer.scrollHeight - 1) { lift.glide = 0; return; }
+    } else scrollThrough(v * dt, true);
+    lift.glide = requestAnimationFrame(step);
+  };
+  lift.glide = requestAnimationFrame(step);
+}
+
 {
-  // Closed: one gesture, one move (a burst of wheel events counts once).
-  // Open: the wheel scrolls the drawer; only a fresh upward gesture at its
-  // very top slides it away, never the momentum of a scroll that reached it.
-  let wheelLock = 0, lastWheel = 0, drawerMoved = 0;
-  if (drawer) drawer.addEventListener("scroll", () => { drawerMoved = performance.now(); }, { passive: true });
+  // Wheel and trackpad: each event's distance moves the drawer, exactly as
+  // it would move a page. Once the drawer is all the way up, scrolling over
+  // it is its own native scroll; only at its very top does scrolling up
+  // lower it again. ctrl/⌘ + wheel (a pinch) is the cosmos's zoom.
+  const LINE = 16;
   window.addEventListener("wheel", (e) => {
-    if (!body.classList.contains("cosmos-only") || e.ctrlKey) return;
-    const now = performance.now();
-    const fresh = now - lastWheel > 220;
-    lastWheel = now;
-    if (footerOpen) {
-      if (e.deltaY >= 0 || drawer.scrollTop > 0) return;
-      e.preventDefault();
-      if (!fresh || now < wheelLock || now - drawerMoved < 300) return;
-      closeFooter(); wheelLock = now + 650;
+    if (!drawer || !body.classList.contains("cosmos-only") || e.ctrlKey) return;
+    if (e.target.closest && e.target.closest(".nav-item.open, .lnav-sub")) return;
+    const dy = e.deltaY * (e.deltaMode === 1 ? LINE : e.deltaMode === 2 ? lift.h : 1);
+    if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return;
+    stopGlide();
+    const up = lift.target >= lift.h, over = drawer.contains(e.target);
+    if (up && (dy > 0 || drawer.scrollTop > 0)) {
+      // all the way up: the drawer scrolls itself; from elsewhere (the
+      // navbar over it) the scroll is passed on to it
+      if (!over) { e.preventDefault(); drawer.scrollTop += dy; }
       return;
     }
     e.preventDefault();
-    if (now < wheelLock || Math.abs(e.deltaY) < 4) return;
-    if (e.deltaY > 0) { openFooter(); wheelLock = now + 650; }
+    if (dy < 0 && drawer.scrollTop > 0) { drawer.scrollTop += dy; return; }
+    scrollThrough(dy);
   }, { passive: false });
 
-  // Touch: swipe up on the cosmos opens it; swipe down closes it when the
-  // drawer was already at its top as the finger went down
-  let touchY = null, touchX = null, touchTop = false;
+  // Touch: a vertical drag on the cosmos, or on the drawer while it is
+  // rising (or pulled down from its top), moves it under the finger, and a
+  // fling glides on. A drag inside the open drawer is its own native scroll.
+  let y0 = null, x0 = 0, lift0 = 0, scroll0 = 0, mode = null, vy = 0, lastY = 0, lastT = 0;
   const onStart = (e) => {
-    if (e.touches.length !== 1) { touchY = null; return; }
-    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
-    touchTop = !drawer || drawer.scrollTop <= 0;
+    if (e.touches.length !== 1 || !body.classList.contains("cosmos-only")) { y0 = null; return; }
+    stopGlide();
+    y0 = lastY = e.touches[0].clientY; x0 = e.touches[0].clientX;
+    lift0 = lift.target; scroll0 = drawer.scrollTop; mode = null; vy = 0; lastT = performance.now();
   };
-  const onEnd = (e) => {
-    if (touchY === null || !body.classList.contains("cosmos-only")) return;
-    const dy = e.changedTouches[0].clientY - touchY, dx = e.changedTouches[0].clientX - touchX;
-    touchY = null;
-    if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy)) return;
-    if (dy < 0 && !footerOpen) openFooter();
-    else if (dy > 0 && footerOpen && touchTop && drawer.scrollTop <= 0) closeFooter();
+  const onMove = (e) => {
+    if (y0 === null) return;
+    if (e.touches.length !== 1) { y0 = null; return; }
+    const y = e.touches[0].clientY, x = e.touches[0].clientX, dy = y0 - y;
+    if (!mode) {
+      if (Math.abs(dy) < 6 && Math.abs(x - x0) < 6) return;
+      if (Math.abs(x - x0) > Math.abs(dy)) { y0 = null; return; } // sideways: not ours (the institutions' rows)
+      const inDrawer = drawer.contains(e.target);
+      mode = (!inDrawer || lift0 < lift.h || (dy < 0 && scroll0 <= 0)) ? "lift" : "native";
+    }
+    if (mode !== "lift") return;
+    if (e.cancelable) e.preventDefault();
+    const now = performance.now(), dt = now - lastT;
+    if (dt > 0) vy = 0.7 * ((lastY - y) / dt) + 0.3 * vy;
+    lastY = y; lastT = now;
+    // Up to the top of the drawer it rises; past it, its content moves
+    let t = lift0 + dy;
+    if (t > lift.h) { drawer.scrollTop = scroll0 + (t - lift.h); t = lift.h; }
+    setLift(t);
   };
-  canvas.addEventListener("touchstart", onStart, { passive: true });
-  canvas.addEventListener("touchend", onEnd, { passive: true });
-  if (drawer) {
-    drawer.addEventListener("touchstart", onStart, { passive: true });
-    drawer.addEventListener("touchend", onEnd, { passive: true });
+  const onEnd = () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (mode === "lift" && performance.now() - lastT < 80 && Math.abs(vy) > 0.1) glide(vy);
+    mode = null;
+  };
+  for (const el of [canvas, drawer, document.getElementById("hero-statements"), cosmosHint]) {
+    if (!el) continue;
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd, { passive: true });
+    el.addEventListener("touchcancel", onEnd, { passive: true });
   }
 
-  // Keys: down opens it; once open they scroll it, and up at its top (or
-  // Escape) closes it. Keys typed into a field stay the field's.
+  // Keys: down raises it; once it is up they scroll it, and up at its top
+  // (or Escape) lowers it. Keys typed into a field stay the field's.
   window.addEventListener("keydown", (e) => {
-    if (!body.classList.contains("cosmos-only")) return;
+    if (!drawer || !body.classList.contains("cosmos-only")) return;
+    const typing = e.target.closest && e.target.closest("input, textarea, select, button, a");
     if (footerOpen) {
-      const typing = e.target.closest && e.target.closest("input, textarea, select");
-      if (e.key === "Escape" || (!typing && ["ArrowUp", "PageUp", "Home"].includes(e.key) && drawer.scrollTop <= 0)) {
+      const field = e.target.closest && e.target.closest("input, textarea, select");
+      if (e.key === "Escape" || (!field && ["ArrowUp", "PageUp", "Home"].includes(e.key) && drawer.scrollTop <= 0)) {
         e.preventDefault(); closeFooter();
       }
       return;
     }
-    if (["ArrowDown", "PageDown", "End"].includes(e.key)) { e.preventDefault(); openFooter(); }
+    if (["ArrowDown", "PageDown", "End"].includes(e.key) || (e.key === " " && !typing)) { e.preventDefault(); openFooter(); }
+    else if (["ArrowUp", "PageUp", "Home"].includes(e.key) && lift.target > 0) { e.preventDefault(); closeFooter(); }
   });
 
-  // "Join the waitlist", beside "Click a sphere."
+  // "Join the waitlist", in the hint at the cosmos's foot
   const join = document.querySelector(".hint-join");
   if (join) join.addEventListener("click", (e) => { e.stopPropagation(); openFooter(); });
 }
@@ -793,7 +918,9 @@ canvas.setAttribute("role", "application");
 canvas.setAttribute("aria-label", "Mulvium cosmos. Click or tap a planet to explore. Click or tap the center to enter.");
 if (('ontouchstart' in window) || navigator.maxTouchPoints > 0) {
   const hint = document.querySelector("#cosmos-hint .hint-tap");
-  if (hint) hint.textContent = "Tap a sphere";
+  if (hint) hint.textContent = "Tap a sphere to explore";
+  const alt = document.querySelector(".hero-alt");
+  if (alt) alt.textContent = "or tap a sphere to explore";
 }
 canvas.addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && state.mode === "3d") { goTo2D(); e.preventDefault(); }
@@ -906,13 +1033,8 @@ function snapTo3D() {
 // Instantly sets the overhead orbit view (the 2D state), skipping the 3D
 // landing. Used under cover of the loading screen when arriving at
 // index.html#orbit, i.e. from "Dear Leader" on another page.
-// A jump the page makes itself (to the top, to the letter) is not a fling:
-// the touch fling catcher (below) ignores the page's scrolling until then
-let quietScrollUntil = 0;
-
 function jumpTo2D() {
-  quietScrollUntil = performance.now() + 900;
-  closeFooter();
+  closeFooter(true);
   targetFov = camera.fov = FOV_DEFAULT;
   camera.updateProjectionMatrix();
   state.t      = 1;
@@ -992,7 +1114,6 @@ function toLetter() {
   const place = () => {
     const letter = document.getElementById("letter-section");
     if (moved || !letter) return;
-    quietScrollUntil = performance.now() + 400;
     window.scrollTo(0, letter.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1);
     resetCinematicScroll();
   };
@@ -1461,40 +1582,6 @@ window.addEventListener("resize", () => {
   if (body.classList.contains("expansion-active")) updateExpansionScroll();
 });
 
-// ── The letter's opening, at a reading pace ─────────────────────────────────
-// Readers tended to scroll straight past the start of the letter. Through its
-// first paragraphs the wheel and trackpad move no faster than READ_SPEED, and
-// a fast touch fling that would carry past a reading stop (the paragraphs
-// marked data-read-stop) is caught and eased to rest with that paragraph near
-// the top of the screen. Drags are the reader's own and are left alone.
-const readStops = [...document.querySelectorAll("#letter-section [data-read-stop]")];
-const READ_SPEED = 720; // px/s
-const STOP_AT = 0.18;   // a stopped paragraph rests this far down the screen
-
-// Where each stop rests (as page scroll), and the stretch the limit covers:
-// from the first stop's top entering the screen to the last stop's end.
-// Measured from layout, so a paragraph still rising into view (.rv) counts
-// where it will settle.
-function pageTop(el) {
-  let y = 0;
-  for (let e = el; e; e = e.offsetParent) y += e.offsetTop;
-  return y;
-}
-function readingLayout() {
-  const vh = window.innerHeight;
-  const tops = readStops.map(pageTop);
-  const last = readStops[readStops.length - 1];
-  const end = pageTop(last) + last.offsetHeight;
-  return { vh, stops: tops.map((t) => t - vh * STOP_AT), from: tops[0] - vh, to: end - vh * 0.5 };
-}
-
-// How firmly the opening holds the pace at scroll position y, from 0 to 1,
-// easing in and out over half a screen at either end
-function readingHold(y, L) {
-  const ease = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  return ease(L.from - L.vh * 0.5, L.from, y) * (1 - ease(L.to, L.to + L.vh * 0.5, y));
-}
-
 // Cinematic scroll — intercept wheel events and apply smooth inertia
 // resetCinematicScroll is called by mode transitions (snapTo3D, goTo3D, …)
 // after their programmatic window.scrollTo: it cancels any in-flight inertia
@@ -1522,11 +1609,7 @@ if (finePointer) {
       lastStep = 0;
       return;
     }
-    let step = diff * 0.10;
-    // Down through the letter's opening, no faster than a reading pace
-    const cap = READ_SPEED * dt;
-    if (step > cap && readStops.length) step -= (step - cap) * readingHold(cur, readingLayout());
-    window.scrollBy(0, step);
+    window.scrollBy(0, diff * (1 - Math.pow(0.0018, dt)));
     scrollRafId = requestAnimationFrame(cinematicStep);
   }
 
@@ -1536,53 +1619,12 @@ if (finePointer) {
     e.preventDefault();
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     scrollTarget    = Math.max(0, Math.min(maxScroll, scrollTarget + e.deltaY * 1.6));
-    // In the opening, a burst of wheel events can't bank distance to coast
-    // through later: the page runs at most half a screen ahead of itself
-    if (e.deltaY > 0 && readStops.length) {
-      const L = readingLayout(), hold = readingHold(window.scrollY, L);
-      if (hold > 0) scrollTarget = Math.min(scrollTarget, window.scrollY + lerp(maxScroll, L.vh * 0.5, hold));
-    }
     if (!scrollRafId) scrollRafId = requestAnimationFrame(cinematicStep);
   }, { passive: false });
 
   // Keep scrollTarget in sync when scrolled by other means (anchor links, etc.)
   window.addEventListener("scroll", () => {
     if (!scrollRafId) scrollTarget = window.scrollY;
-  }, { passive: true });
-} else if (readStops.length) {
-  // Touch: a fling faster than FLING whose glide would pass the next stop is
-  // halted (a page that can't be scrolled by hand stops gliding) and eased on
-  // to the stop, leaving at the fling's own speed
-  const FLING = 1.4; // px/ms
-  const GLIDE = 450; // ms: roughly how far a fling of a given speed carries
-  const root = document.documentElement;
-  let touching = false, lastY = window.scrollY, lastT = 0, v = 0, easing = 0;
-  const release = () => {
-    if (easing) cancelAnimationFrame(easing);
-    easing = 0;
-    root.style.overflow = "";
-  };
-  window.addEventListener("touchstart", () => { touching = true; release(); }, { passive: true });
-  window.addEventListener("touchend", () => { touching = false; }, { passive: true });
-  window.addEventListener("touchcancel", () => { touching = false; }, { passive: true });
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY, t = performance.now(), dt = t - lastT;
-    if (t < quietScrollUntil) { lastY = y; lastT = 0; v = 0; return; }
-    v = lastT && dt > 0 && dt < 100 ? 0.6 * ((y - lastY) / dt) + 0.4 * v : 0;
-    lastY = y; lastT = t;
-    if (touching || easing || v < FLING || !body.classList.contains("expansion-active")) return;
-    const L = readingLayout();
-    const stop = L.stops.find((s) => s > y + 1);
-    if (stop === undefined || y + v * GLIDE < stop) return;
-    root.style.overflow = "hidden";
-    window.scrollTo(0, y);
-    const dist = stop - y, dur = Math.min(900, Math.max(220, (3 * dist) / v));
-    const ease = (now) => {
-      const k = Math.min(1, (now - t) / dur);
-      window.scrollTo(0, y + dist * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) easing = requestAnimationFrame(ease); else release();
-    };
-    easing = requestAnimationFrame(ease);
   }, { passive: true });
 }
 

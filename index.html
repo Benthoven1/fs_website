@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+SC:wght@500&family=Inter:wght@600&family=Italiana&family=Playfair+Display:wght@500&text=MULViuM&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Major+Mono+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
   <link rel="modulepreload" href="https://unpkg.com/three@0.161.0/build/three.module.min.js" crossorigin />
 </head>
 <body data-page="waitlist">
@@ -100,11 +100,6 @@
             <span class="offer-art"><img src="images/offer-fsos.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="offer-name">MulviumSOS</span>
             <span class="offer-line">The operating system that builds an institution and makes it known</span>
-          </a></li>
-          <li style="--i:2"><a class="offer-card" href="pages/offerings/oak.html">
-            <span class="offer-art"><img src="images/offer-oak.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="offer-name">Oak</span>
-            <span class="offer-line">Keep what mattered. Let the rest go.</span>
           </a></li>
         </ul>
       </li>
@@ -152,7 +147,6 @@
         <li><a href="#orbit" data-orbit-link data-sphere="star">Dear Leader</a></li>
         <li><a href="pages/offerings/fiscal-sponsorship.html" data-sphere="castles">Fiscal Sponsorship</a></li>
         <li><a href="pages/offerings/msos.html" data-sphere="ifo">MulviumSOS</a></li>
-        <li><a href="pages/offerings/oak.html" data-sphere="education">Oak</a></li>
       </ul>
       <ul class="lnav-list lnav-list--end">
         <li class="lnav-about">
@@ -182,10 +176,19 @@
             <h1 class="hero-brand-goo"><span class="hero-brand" id="hero-brand">Mulvium</span></h1>
           </div>
         </div>
-        <!-- The statement and the mission flank the cosmos on wide screens
-             and sit above and below it on narrow ones -->
+        <!-- The lead (headline, subhead, the waitlist button) and the mission
+             flank the cosmos on wide screens and sit above and below it on
+             narrow ones, where the button moves to the hint at the foot -->
         <div class="hero-statements" id="hero-statements">
-          <p class="hero-statement">Beautify the world around you through a new kind of institution</p>
+          <div class="hero-lead" id="hero-lead">
+            <h2 class="hero-statement">Start something that matters.</h2>
+            <p class="hero-sub">A charitable home for your idea, the capital of patrons, and the organization to make it&nbsp;real.</p>
+            <div class="hero-actions">
+              <a class="hero-cta" href="#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+              <span class="hero-alt">or click a sphere to explore</span>
+            </div>
+            <p class="hero-micro">Free. No commitment. US-based projects, for now.</p>
+          </div>
           <p class="hero-mission">Mulvium&rsquo;s mission is to advance charitable, educational, artistic, scientific, and other public-benefit endeavors by providing emerging projects with fiscal sponsorship, organizational infrastructure, and by mobilizing the power of patronage.</p>
         </div>
         <div id="cosmos-hint" class="cosmos-hint">
@@ -199,9 +202,8 @@
     <!-- Letter by Benjamin -->
     <section id="letter-section">
       <article class="letter-article">
-        <!-- data-read-stop: paragraphs a fast scroll comes to rest on (js/main.js) -->
         <div class="letter-body">
-          <p data-read-stop>
+          <p>
             When we think of &ldquo;institutions,&rdquo; we tend to think of two
             things. They&rsquo;re either large organizations with stature that do
             things of consequence. Think of universities with billion-dollar
@@ -218,7 +220,7 @@
           </p>
           <p>Institutions change the world.</p>
 
-          <p data-read-stop>
+          <p>
             Be that as it may, we actually believe that changing the world starts
             with helping your neighbor. A neighbor is not just someone you live
             next to. It is anyone who is in need or whom you encounter, regardless
@@ -230,7 +232,7 @@
             Why don&rsquo;t we celebrate the beautiful and the authentic over the
             grotesque and the artificial?
           </p>
-          <p data-read-stop>
+          <p>
             Institutions are simply a series of norms organized by a system of
             functions. If these norms centered around improving other
             people&rsquo;s lives physically, emotionally, spiritually,
@@ -290,7 +292,8 @@
     <footer id="site-footer" class="site-footer">
       <div class="sf-inner">
         <div class="sf-brand">
-          <a class="sf-wordmark" aria-label="Mulvium home" href="index.html">Mulvium<sup class="sf-tm" aria-hidden="true">&trade;</sup></a>
+          <p class="sf-line">Start something that matters.</p>
+          <a class="sf-join" href="#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
         </div>
         <nav class="sf-cols" aria-label="Site">
           <div class="sf-col">
@@ -304,7 +307,6 @@
             <ul>
               <li><a href="pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a></li>
               <li><a href="pages/offerings/msos.html">MulviumSOS</a></li>
-              <li><a href="pages/offerings/oak.html">Oak</a></li>
               <li><a href="#waitlist">Join the waitlist</a></li>
             </ul>
           </div>
@@ -321,15 +323,20 @@
           </div>
         </nav>
       </div>
+      <!-- The wordmark, as wide as the page: as it comes into view its letters
+           run through many faces and settle on their own, as at the end of the
+           launch film (js/footer.js); pointing at a letter turns it over again -->
+      <a class="sf-mark" href="index.html" aria-label="Mulvium home"><span class="sf-mark-word" aria-hidden="true">MULVIUM</span><sup class="sf-tm" aria-hidden="true">&trade;</sup></a>
       <div class="footer-copy">
         <p>&copy; <span id="year"></span> Mulvium Foundation. All rights reserved. &middot; <a href="privacy/">Privacy</a></p>
+        <p><a href="mailto:hello@mulvium.org">hello@mulvium.org</a></p>
       </div>
     </footer>
   </main>
 
-  <!-- The waitlist drawer: on the 3D landing, swiping down (or "Join the
-       waitlist" or the arrow in the hint) slides it up over the cosmos
-       (js/main.js: openFooter). It scrolls on its own and ends with the
+  <!-- The waitlist drawer: on the 3D landing, scrolling raises it over the
+       cosmos, following the scroll continuously ("Join the waitlist" and the
+       arrow in the hint raise it all the way; js/main.js: openFooter). It scrolls on its own and ends with the
        site's footer, which main.js moves in here for the 3D view and back
        under the letter for the orbit view; the arrow at its top slides it
        away again. It is the pitch, in short slides that animate as they
@@ -525,7 +532,7 @@
         <section class="pt-band" aria-labelledby="pt-vision">
           <div class="pt-band-in">
             <p class="pt-vision-lead" data-pt>Philanthropy has always funded institutions that already exist. Mulvium lets it fund the creation of new&nbsp;ones.</p>
-            <h2 class="pt-vision" id="pt-vision" data-pt>The next great expansion of human creativity won&rsquo;t come from making it easier to create content. It will come from making it easier to create <em>institutions</em>.</h2>
+            <h2 class="pt-vision" id="pt-vision" data-pt>Beautify the world around you through a new kind of <em>institution</em>.</h2>
           </div>
         </section>
 
@@ -727,5 +734,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+  <script src="js/footer.js" defer></script>
 </body>
 </html>

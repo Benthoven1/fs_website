@@ -170,7 +170,7 @@ html:has(body.values-page) { scroll-behavior: smooth; }
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: "Lora", serif;
+  font-family: "Newsreader", serif;
   font-size: clamp(24px, 3vw, 36px);
   letter-spacing: 0.04em;
   text-transform: uppercase;

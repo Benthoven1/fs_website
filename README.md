@@ -11,13 +11,18 @@ be announced.
 - `index.html` — landing page. A 3D clay-colored solar system on paper: the star is
   Mulvium and each planet is one of its companies. The statement and the mission
   sit beside the cosmos on wide screens and above and below it on narrow ones.
-  Hover a planet for its name; click one to open its company's page. Click the
-  star to enter the overhead orbit view and night sky, then scroll to the
-  founder's letter. On the landing the page doesn't scroll: swiping down (or
-  "Join the waitlist" beside "Click a sphere" at its foot) slides the
-  waitlist drawer up over the cosmos, which lifts away with it; the drawer
-  scrolls on its own, ends with the site's footer, and slides away when swiped
-  up at its top (or on Escape). Pinching (or ctrl/⌘ + wheel) zooms, within
+  Hover a planet for its name; click one to open its company's page (Oak's
+  sphere reads "Work in Progress" and opens nothing). Click the star to enter
+  the overhead orbit view and night sky, then scroll to the founder's letter.
+  The hero: the headline ("Start something that matters."), a subhead and
+  the one filled button, "Join the waitlist", left of the cosmos, with the
+  mission to its right; on phones the lead sits under the wordmark and the
+  button at the foot. On the landing the page itself doesn't scroll:
+  scrolling (wheel, trackpad, a finger's drag or fling, the keys) raises the
+  waitlist drawer over the cosmos, which lifts away with it, following the
+  scroll continuously, with no snap; past its top the same scroll carries on
+  through the drawer, which ends with the site's footer, and scrolling back
+  up past its top lowers it again (as do Escape and the arrow at its top). Pinching (or ctrl/⌘ + wheel) zooms, within
   limits. `index.html#orbit`, the nav's Dear Leader link, opens straight onto
   the orbit view; `#letter` onto the founder's letter; `#waitlist`, every
   footer's "Join the waitlist", onto the drawer. A quiet arrow under the hint
@@ -34,7 +39,8 @@ be announced.
   institutions drifting past), everything between an idea and reality (a
   slice of the M.SOS word globe, drawn from `js/fsos-cloud.js` and turning
   slowly), the answer (you, patrons and Mulvium), how it works, what a
-  founder receives, $0 upfront, and the vision under a night sky; then plain
+  founder receives, $0 upfront, and the vision under a night sky ("Beautify
+  the world around you through a new kind of institution."); then plain
   answers, and the close with the second form. "Why build an institution?"
   and three lines from the founder's letter float beside it as thought
   bubbles, each linking to the letter in its own words.
@@ -61,12 +67,16 @@ be announced.
 - `css/style.css` — the stylesheet every page shares; `css/fiscal.css`, `css/oak.css`,
   `css/values.css` and `css/about.css` hold rules only one page needs, and only that page
   loads them.
-- Type: three faces from Google Fonts. Lora for headings and prose; IBM Plex Sans for the
-  interface (navigation, footers, buttons, forms, the M.SOS demonstrations); Major
-  Mono Display for small labels, always set lowercase. The one exception is the wordmark
-  at the top left, whose letters keep their own faces (Cinzel, Playfair Display, Italiana,
-  Inter, Cormorant SC), loaded for those letters alone. The footer's wordmark carries ™.
-- The main menu: Dear Leader, Offerings, About Us, and "Join the waitlist", a clay pill
+- Type: three faces from Google Fonts. Newsreader for headings and prose (display
+  headings at 400 to 500); Instrument Sans for the interface (navigation, footers,
+  buttons, forms, the M.SOS demonstrations); Major Mono Display for small labels, always
+  set lowercase. The MULVIUM wordmark (the hero's and the footer's) stays in Lora, as in
+  the press kit and the film, and the M.SOS word globe keeps Lora and IBM Plex Sans,
+  since its words are packed by the shape of those letters. The wordmark at the top left
+  keeps its own faces (Cinzel, Playfair Display, Italiana, Inter, Cormorant SC), loaded
+  for those letters alone.
+- The main menu: Dear Leader, Offerings (Fiscal Sponsorship and MulviumSOS), About Us,
+  and "Join the waitlist", a clay pill
   that opens the waitlist drawer on the home page. `font-size-adjust` on `html` scales every face to one x-height,
   so sizes set in px keep the layout's measure.
 - `css/editorial.css` and `js/fiscal.js` — the type and motion the Fiscal Sponsorship,
@@ -97,6 +107,9 @@ be announced.
   with one of the loading screen's four pictures.
 - `js/fiscal.js` — the Fiscal Sponsorship page's text motion: rising headings, a turning
   word, reveals, the steps' timeline, and the plain-terms rows that open.
+- Oak is unlisted while it is a work in progress: no menu, footer or sphere
+  leads to `pages/offerings/oak.html`, it is out of the sitemap and marked
+  noindex, and it opens only from its URL.
 - `js/oak.js` — the Oak page: the planet becomes an acorn among leaves, and
   scrolling pulls back to the whole oak on its esplanade. The tree's shaders,
   buffers and textures are readied while the acorn forms, before scrolling is
@@ -113,7 +126,7 @@ be announced.
   four hypothetical projects, each set beside one of Mulvium's four beautiful things:
   the aesthetic > the grotesque, the sublime > the spectacle, role models >
   parasocial icons, myth & epic > conspiracy), MulviumSOS (Atelier and Grove, the two parts of one
-  operating system, and how people approve each step; `css/msos.css`), and Oak.
+  operating system, and how people approve each step; `css/msos.css`), and Oak (unlisted).
   `fsos.html` forwards old links to `msos.html`. Each of the four projects is shown with one
   of the loading screen's pictures (`Musical.webp`, `Batad.webp`, `Luxor.webp`,
   `Pictorial.webp`), the same files the loading screen uses: replace a file and both follow.
@@ -129,8 +142,14 @@ be announced.
   comes wide and tall (for phones); its source is `brand/film/`: a page that
   draws any frame of either on demand (and plays it, with its score, in a
   browser), the cue sheet, the score's generator and the renderer.
-- Every page's footer links to the waitlist (Offerings), the press kit
-  (About Us) and the privacy policy (beside the copyright).
+- Every page's footer (`js/footer.js`): a closing line and the waitlist, the
+  site's links in three columns (the press kit under About Us), then MULVIUM
+  as wide as the page. As it comes into view its letters run through the
+  film's many faces, faster and then slower, and settle on their own with a
+  small pop, as at the end of the launch film; pointing at a letter turns it
+  over again. The faces are fetched only as the footer nears, cut down to
+  the letters of MULVIUM. Under it, the copyright and privacy policy, and
+  the email address.
 - `images/` — stills of each company's animation, shown in the Offerings menu.
   `offer-fiscal.webp` is the Fiscal Sponsorship page's bowl, rendered at 960 × 720 from
   the page itself, so it shows the four current pictures; render it again when one changes.
