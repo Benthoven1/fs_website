@@ -27,14 +27,14 @@
   <div id="nav-cap" aria-hidden="true"></div>
   <nav class="navbar visible" aria-hidden="false">
     <div class="nav-brand">
-      <a href="../../index.html" id="brand-link"><span class="bl bl-1">M</span><span class="bl bl-2">U</span><span class="bl bl-3">L</span><span class="bl bl-4">V</span><span class="bl bl-5">i</span><span class="bl bl-6">u</span><span class="bl bl-7">M</span></a>
+      <a href="../../" id="brand-link"><span class="bl bl-1">M</span><span class="bl bl-2">U</span><span class="bl bl-3">L</span><span class="bl bl-4">V</span><span class="bl bl-5">i</span><span class="bl bl-6">u</span><span class="bl bl-7">M</span></a>
     </div>
     <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
     </button>
     <ul class="nav-links">
       <li class="nav-item">
-        <a href="../../index.html#orbit" class="nav-trigger">Dear Leader</a>
+        <a href="../../#orbit" class="nav-trigger">Dear Leader</a>
       </li>
       <li class="nav-item has-dropdown has-panel">
         <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">Offerings</button>
@@ -70,7 +70,7 @@
         </ul>
       </li>
       <li class="nav-item nav-item--cta">
-        <a href="../../index.html#waitlist" class="nav-trigger nav-cta">Join the waitlist</a>
+        <a href="../../#waitlist" class="nav-trigger nav-cta">Join the waitlist</a>
       </li>
     </ul>
   </nav>
@@ -97,48 +97,8 @@
     <section class="about-section" id="contact">
       <h2 class="contact-title ar" style="--ard:.34s">Contact Us</h2>
 
-      <section id="card-section">
-      <div class="card" id="card">
-        <div class="card-page card-page--left">
-          <p class="ci-salutation">Dear Mulvium,</p>
-          <div class="ci-field ci-field--fill">
-            <textarea class="ci-input ci-textarea" id="ci-message" aria-label="Message"></textarea>
-          </div>
-        </div>
-        <div class="card-spine" aria-hidden="true"></div>
-        <div class="card-page card-page--right">
-          <form id="card-form" class="card-form" novalidate>
-            <div class="ci-field">
-              <label class="ci-label" for="ci-name">Name</label>
-              <input class="ci-input" id="ci-name" name="name" type="text" autocomplete="name" />
-            </div>
-            <div class="ci-field">
-              <label class="ci-label" for="ci-email">Email</label>
-              <input class="ci-input" id="ci-email" name="email" type="email" autocomplete="email" />
-            </div>
-            <div class="ci-field">
-              <label class="ci-label" for="ci-interest">Subject</label>
-              <select class="ci-input ci-select" id="ci-interest" name="interest">
-                <option value="" selected disabled hidden></option>
-                <option>Collaboration</option>
-                <option>Press</option>
-                <option>Careers</option>
-                <option>Patronage</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="ci-actions">
-              <button class="ci-submit" type="submit"><span>Send</span><span class="ci-arrow">&rarr;</span></button>
-            </div>
-          </form>
-          <div class="ci-success" id="ci-success" role="status">
-            <div class="ci-success-icon">&#10022;</div>
-            <p class="ci-success-title">Message sent</p>
-            <p class="ci-success-msg">We will respond shortly.</p>
-          </div>
-        </div>
-      </div>
-      </section>
+      <!-- Just the address: write to it from your own mail -->
+      <p class="contact-email ar" style="--ard:.44s"><a href="mailto:hello@mulvium.org">hello@mulvium.org</a></p>
     </section>
   </main>
 
@@ -146,13 +106,13 @@
     <div class="sf-inner">
       <div class="sf-brand">
         <p class="sf-line">Start something that matters.</p>
-        <a class="sf-join" href="../../index.html#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+        <a class="sf-join" href="../../#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
       </div>
       <nav class="sf-cols" aria-label="Site">
         <div class="sf-col">
           <p class="sf-head">Mulvium</p>
           <ul>
-            <li><a href="../../index.html#orbit">Dear Leader</a></li>
+            <li><a href="../../#orbit">Dear Leader</a></li>
           </ul>
         </div>
         <div class="sf-col">
@@ -202,8 +162,8 @@
   <script src="../../js/cursor.js" defer></script>
   <script src="../../js/nav.js"></script>
   <script src="../../js/page-transition.js"></script>
-  <script src="../../js/card.js" defer></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script src="../../js/footer.js" defer></script>
+  <script src="../../js/waitlist-state.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    download these rules. */
 
 /* =====================================================================
-   CONTACT PAGE — mesh-network constellation + greeting card
+   CONTACT PAGE — mesh-network constellation and the address
    ===================================================================== */
 #mesh-bg {
   position: fixed;
@@ -28,7 +28,7 @@
   pointer-events: none;
 }
 
-body.contact-page #card-section { pointer-events: auto; }
+body.contact-page .contact-email { pointer-events: auto; }
 
 /* Consolidated About sections — People, Careers, Contact Us, top down */
 .about-section {
@@ -38,7 +38,9 @@ body.contact-page #card-section { pointer-events: auto; }
   text-align: center;
   width: 100%;
   padding-bottom: clamp(56px, 9vh, 110px);
-  scroll-margin-top: calc(var(--nav-h) + 36px);
+  /* a link to a section leaves it under the star crowning the page, as
+     the page itself opens */
+  scroll-margin-top: calc(var(--nav-h) + clamp(120px, 21vh, 200px));
 }
 
 .about-section:last-of-type { padding-bottom: clamp(40px, 6vh, 72px); }
@@ -73,11 +75,23 @@ html:has(body.contact-page) { scroll-behavior: smooth; }
   margin: 10px 0 clamp(22px, 3.5vh, 36px);
 }
 
-/* The card floats directly on the constellation */
-body.contact-page #card-section {
-  background: transparent;
-  padding: 0;
+/* Contact: the address alone, set large, on the constellation */
+.contact-email {
+  margin: 6px 0 0;
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.2;
 }
+.contact-email a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.16s var(--ease-out, ease);
+}
+.contact-email a:hover { color: var(--clay-deep); }
 
 body.contact-page #site-footer {
   position: relative;

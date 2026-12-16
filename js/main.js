@@ -693,9 +693,14 @@ window.addEventListener("resize", paintLift);
 
 // To the pitch's start (force: at once, under cover of the loading screen,
 // for index.html#waitlist)
+// Once the questionnaire is under way, to it instead (js/waitlist.js puts
+// it, or the card asking for the emailed code, in its form's place)
 function openFooter(force) {
   if (!drawer || state.mode !== "3d" || (lsActive && !force) || !body.classList.contains("cosmos-only")) return;
-  window.scrollTo(force || !motionOK ? { top: pitchTop(), ...jump } : { top: pitchTop(), behavior: "smooth" });
+  const now = force || !motionOK;
+  const card = drawer.querySelector(".wl-panel, .wl-verify");
+  if (card) card.scrollIntoView({ block: "start", behavior: now ? jump.behavior : "smooth" });
+  else window.scrollTo(now ? { top: pitchTop(), ...jump } : { top: pitchTop(), behavior: "smooth" });
   paintLift();
 }
 // Back up to the cosmos (now: at once, for mode changes made under cover)
