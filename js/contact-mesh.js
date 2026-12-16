@@ -1,4 +1,4 @@
-// contact-mesh.js — mesh network behind the contact card.
+// contact-mesh.js — mesh network behind the About page and its address.
 // An explicit graph: the five cosmos spheres are the principal vertices,
 // held in the side margins where the card never covers them, surrounded by
 // a shell of small vertices distributed by golden angle and banded away
@@ -6,9 +6,9 @@
 // neighbours, edge weight falls off with length, and signal pulses travel
 // the edges. As the loading screen opens, every sphere appears gathered
 // together in the middle, then they separate into the network, its edges
-// stretching out between them. Focusing a form field energizes the graph: a
-// ripple spreads outward through the edges and sparks stream from the
-// field's vertex.
+// stretching out between them. Pointing at the email address energizes the
+// graph: a ripple spreads outward through the edges and sparks stream from
+// its vertex.
 import * as THREE from "three";
 
 const canvas = document.getElementById("mesh-bg");
@@ -279,76 +279,21 @@ function energize(node, strength = 1) {
   }, 140);
 }
 
-// ── Field ↔ vertex binding ────────────────────────────────────────────────────
-const FIELD_NODE = {
-  "ci-name":     nMusic,
-  "ci-email":    nArt,
-  "ci-interest": nArch,
-  "ci-message":  nHort,
-};
+// ── The address ↔ its vertex: pointing at the email address (or focusing
+// it) lights its sphere and sends sparks along the graph
 let focusNode = null;
-const completed = new Set();
-
-// A completed field inserts a new vertex, threaded to that field's sphere and
-// to its nearest existing neighbour — the graph grows as the form is filled.
-function insertVertex(near) {
-  const dir = new THREE.Vector3(
-    (Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5) * 0.4
-  ).normalize().multiplyScalar(1.4 + Math.random() * 0.9);
-  const pos = near.base.clone().add(dir);
-  const te = clock.getElapsedTime() - (isFinite(entranceT0) ? entranceT0 : 0);
-  const v = addNode(pos, 0.09, VERTEX_TINT, false);
-  v.scaleDelay = te + 0.3; // vertex pops after its edge arrives
-  const e1 = addEdge(near, v, 0.5);
-  if (e1) e1.drawDelay = te;
-  const nearest = nodes
-    .filter((n) => n !== v && n !== near)
-    .sort((p, q) => p.base.distanceTo(v.base) - q.base.distanceTo(v.base))[0];
-  const e2 = addEdge(v, nearest);
-  if (e2) e2.drawDelay = te + 0.35;
-  energize(near, 1);
+{
+  const link = document.querySelector(".contact-email a");
+  const node = nArt;
+  const on = () => { focusNode = node; node.glowTarget = 1; energize(node, 0.8); };
+  const off = () => { node.glowTarget = 0; if (focusNode === node) focusNode = null; };
+  if (link) {
+    link.addEventListener("pointerenter", on);
+    link.addEventListener("focus", on);
+    link.addEventListener("pointerleave", off);
+    link.addEventListener("blur", off);
+  }
 }
-
-function wireField(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const node = FIELD_NODE[id];
-  el.addEventListener("focus", () => {
-    focusNode = node;
-    node.glowTarget = 1;
-    energize(node, 0.8);
-  });
-  el.addEventListener("blur", () => {
-    node.glowTarget = 0;
-    if (focusNode === node) focusNode = null;
-    if (el.value.trim() && !completed.has(id)) {
-      completed.add(id);
-      insertVertex(node);
-    }
-  });
-  el.addEventListener("input", () => {
-    if (!motionOK) return;
-    node.pulse = Math.min(1.2, node.pulse + 0.25);
-    flashEdges(node, 0.35);
-    emitSpark(node);
-  });
-  el.addEventListener("change", () => energize(node, 0.6));
-}
-Object.keys(FIELD_NODE).forEach(wireField);
-
-// Submission — sequential activation across the principal vertices plus two
-// new cross-edges between the pillars
-document.addEventListener("mulvium:card-sent", () => {
-  mains.forEach((n, i) => setTimeout(() => energize(n, 1.4), i * 130));
-  setTimeout(() => {
-    insertVertex(star);
-    const te = clock.getElapsedTime() - (isFinite(entranceT0) ? entranceT0 : 0);
-    const e = addEdge(nMusic, nHort, 0.4);
-    if (e) e.drawDelay = te;
-    const e2 = addEdge(nArt, nArch, 0.4);
-    if (e2) e2.drawDelay = te + 0.3;
-  }, 600);
-});
 
 // ── Pointer parallax + star hover ─────────────────────────────────────────────
 const drift = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -371,7 +316,7 @@ function goHome() {
   sessionStorage.setItem("ls-entering", "1");
   document.body.style.transition = "opacity 350ms ease";
   document.body.style.opacity = "0";
-  setTimeout(() => { window.location.href = "../../index.html"; }, 350);
+  setTimeout(() => { window.location.href = "../../"; }, 350);
 }
 
 canvas.addEventListener("click", () => { if (starHover) goHome(); });

@@ -2,9 +2,8 @@
 
 Landing site for Mulvium, the parent organization of four companies: Fiscal
 Sponsorship (the nonprofit arm), MulviumSOS or M.SOS (the Mulvium Sponsorship
-Operating System of the for-profit arm, with two products: Atelier, which builds an
-institution and, with PR inside every project, makes it known, and Life, which
-gives a household its own team for everyday life), Oak, and a fourth to
+Operating System of the for-profit arm, which builds an institution and, with PR inside
+every project, makes it known), Oak, and a fourth to
 be announced.
 
 ## Structure
@@ -23,7 +22,9 @@ be announced.
   browser's own scroll (wheel, trackpad, touch, keys) carries it up over the
   cosmos, which drifts up behind it at a little over half the pace. Nothing
   snaps or eases; Escape and the arrow at the pitch's top scroll back up.
-  Pinching (or ctrl/⌘ + wheel) zooms, within limits. `index.html#orbit`, the nav's Dear Leader link, opens straight onto
+  Pinching (or ctrl/⌘ + wheel) zooms, within limits. The home page's address
+  is the site's root (`mulvium.org/`): every link to it says `../../` or `/`,
+  never `index.html`, and a visit to `/index.html` is shown as `/`. `/#orbit`, the nav's Dear Leader link, opens straight onto
   the orbit view; `#letter` onto the founder's letter; `#waitlist`, every
   footer's "Join the waitlist", onto the pitch. A quiet arrow under the hint
   scrolls to the pitch; one at its top scrolls back.
@@ -89,11 +90,11 @@ be announced.
   per layout, the hero, the 2D night transition, and interactions.
 - `js/fsos.js` — the MulviumSOS page (`pages/offerings/msos.html`; MulviumSOS was called
   FSOS, and its files and CSS classes keep the `fsos` prefix): the green planet dissolves
-  into a sphere made only of words (the agents of Atelier and its PR and the work they
+  into a sphere made only of words (the agents that build the institution and those of its PR, and the work they
   handle) as a porcelain figure grows beneath it; the
   sphere is its head. The page's text then scrolls up over the scene, as on the Oak page.
 - `js/msos.js` — the MulviumSOS page, told as a pitch (the problem, the market with its
-  sources, the solution, the two products, why it is hard to copy). Its two animations are
+  sources, the solution, what it does, why it is hard to copy). Its two animations are
   M.SOS's own, brought from its web app (Benthoven1/MulviumSOS) with its colours: the
   workspace canvas, where work flows from the blueprint to the agents and on to review,
   and an agent at work, its steps and draft arriving behind a caret until a person
@@ -128,12 +129,13 @@ be announced.
 - `pages/offerings/` — Fiscal Sponsorship (what a fiscal sponsor is, how it works, and
   four hypothetical projects, each set beside one of Mulvium's four beautiful things:
   the aesthetic > the grotesque, the sublime > the spectacle, role models >
-  parasocial icons, myth & epic > conspiracy), MulviumSOS (Atelier with its PR, and Life, on one
+  parasocial icons, myth & epic > conspiracy), MulviumSOS (building the institution and its PR, on one
   operating system, and how people approve each step; `css/msos.css`), and Oak (unlisted).
   `fsos.html` forwards old links to `msos.html`. Each of the four projects is shown with one
   of the loading screen's pictures (`Musical.webp`, `Batad.webp`, `Luxor.webp`,
   `Pictorial.webp`), the same files the loading screen uses: replace a file and both follow.
-- `pages/about/` — People, Careers, Contact Us, On the Name, and Values, drawn from the
+- `pages/about/` — People, Careers, Contact Us (the email address alone, over
+  the mesh of `js/contact-mesh.js`), On the Name, and Values, drawn from the
   founder's vision deck: beauty (in anything, not only art) is vanishing, the four
   values as inequalities, and the patron, maker and citizen as three spheres
   (`css/values.css`, `js/values.js`, pictures in `images/values/`).
@@ -145,9 +147,13 @@ be announced.
   comes wide and tall (for phones); its source is `brand/film/`: a page that
   draws any frame of either on demand (and plays it, with its score, in a
   browser), the cue sheet, the score's generator and the renderer.
+- Every "Join the waitlist" on the site (`js/waitlist-state.js`) follows the
+  visit's place in it, from waitlist.js's record in sessionStorage: once an
+  email is given it reads "Continue the questionnaire" and leads to the
+  questionnaire; once the questions are done, "You're on the list".
 - Every page's footer (`js/footer.js`): a closing line and the waitlist, the
   site's links in three columns (the press kit under About Us), then MULVIUM
-  as wide as the page. As it comes into view its letters run through the
+  across the page (three quarters of its width on wider screens). As it comes into view its letters run through the
   film's many faces, faster and then slower, and settle on their own with a
   small pop, as at the end of the launch film; pointing at a letter turns it
   over again. The faces are fetched only as the footer nears, cut down to

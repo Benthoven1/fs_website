@@ -607,204 +607,6 @@ body.night-mode .letter-reply { color: #ffffff; }
   color: var(--ink);
 }
 
-/* ========== Contact card — an open two-page spread ========== */
-
-#card-section {
-  display: flex;
-  justify-content: center;
-}
-
-.card {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  width: min(880px, 94vw);
-  min-height: 396px;
-  background: var(--paper-warm);
-  border: 1px solid var(--hairline);
-  border-radius: 2px;
-  box-shadow:
-    0 1px 2px rgba(27, 22, 19, 0.05),
-    0 12px 32px rgba(27, 22, 19, 0.10),
-    0 32px 80px rgba(27, 22, 19, 0.10);
-  opacity: 0;
-}
-
-body.ls-done .card { animation: pageRise 0.9s var(--ease) 0.28s both; }
-
-.card-page {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  position: relative;
-  padding: clamp(26px, 4vw, 44px) clamp(24px, 3.4vw, 40px);
-}
-
-/* Centre fold — hairline spine with soft shading on both pages */
-.card-spine {
-  background: rgba(27, 22, 19, 0.12);
-  position: relative;
-}
-
-.card-spine::before {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0; right: 100%;
-  width: 22px;
-  background: linear-gradient(to left, rgba(27, 22, 19, 0.05), transparent);
-}
-
-.card-spine::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0; left: 100%;
-  width: 22px;
-  background: linear-gradient(to right, rgba(27, 22, 19, 0.04), transparent);
-}
-
-.ci-salutation {
-  font-family: "Newsreader", serif;
-  font-weight: 400;
-  font-size: clamp(18px, 1.8vw, 23px);
-  color: var(--ink);
-  margin: 0 0 12px;
-  line-height: 1.2;
-}
-
-.card-form {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.ci-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.ci-field--fill {
-  flex: 1;
-  min-height: 0;
-  margin-bottom: 0;
-}
-
-.ci-field--fill .ci-textarea {
-  flex: 1;
-  min-height: 96px;
-  resize: none;
-  line-height: 1.65;
-}
-
-.ci-label {
-  font-family: "Major Mono Display", monospace;
-  text-transform: lowercase;
-  font-size-adjust: none;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
-}
-
-.ci-input {
-  font-family: "Newsreader", serif;
-  font-size: 17px;
-  color: var(--ink);
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--hairline);
-  border-radius: 0;
-  padding: 6px 0;
-  outline: none;
-  width: 100%;
-  -webkit-appearance: none;
-  transition: border-color 0.25s ease;
-}
-
-.ci-input:focus { border-bottom-color: var(--ink); }
-.ci-input::placeholder { color: rgba(27, 22, 19, 0.30); }
-.ci-input--error { border-bottom-color: #b94040; }
-
-.ci-select {
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0l4.5 5L9 0z' fill='%233b332f' fill-opacity='.45'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 2px center;
-  padding-right: 18px;
-}
-
-.ci-actions {
-  margin-top: auto;
-  padding-top: 18px;
-}
-
-.ci-submit {
-  font-family: "Major Mono Display", monospace;
-  text-transform: lowercase;
-  font-size-adjust: none;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid rgba(27, 22, 19, 0.30);
-  border-radius: 1px;
-  padding: 11px 26px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
-}
-
-.ci-submit:hover:not(:disabled) {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper-warm);
-}
-
-.ci-submit:disabled { opacity: 0.55; cursor: not-allowed; }
-
-.ci-arrow { transition: transform 0.22s ease; }
-.ci-submit:hover:not(:disabled) .ci-arrow { transform: translateX(4px); }
-
-.ci-submit:focus-visible,
-.ci-input:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-
-/* Success — replaces the right page content */
-.ci-success {
-  display: none; /* JS sets display:flex */
-  position: absolute;
-  inset: 0;
-  background: var(--paper-warm);
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px 24px;
-  gap: 6px;
-}
-
-.ci-success-icon {
-  font-size: 20px;
-  color: var(--ink);
-  margin-bottom: 8px;
-}
-
-.ci-success-title {
-  font-family: "Newsreader", serif;
-  font-weight: 500;
-  font-size: 24px;
-  color: var(--ink);
-  margin: 0;
-}
-
-.ci-success-msg {
-  font-family: "Newsreader", serif;
-  font-size: 15px;
-  color: var(--ink-soft);
-  margin: 0;
-}
-
 /* ---------- Site Footer ----------
    A mega footer on warm paper with a film grain of its own: a closing line
    and the waitlist, the site's links in three columns, then MULVIUM as wide
@@ -887,7 +689,7 @@ body.ls-done .card { animation: pageRise 0.9s var(--ease) 0.28s both; }
 
 .sf-col a:hover { background-size: 100% 1px; color: var(--clay-deep); }
 
-/* The wordmark: one line as wide as the page (js/footer.js sets its size
+/* The wordmark: one line across the page (js/footer.js sets its size
    and each letter's cell). Every face keeps its own natural size, as in the
    film, so font-size-adjust is off here. */
 .sf-mark {
@@ -898,6 +700,10 @@ body.ls-done .card { animation: pageRise 0.9s var(--ease) 0.28s both; }
   color: var(--ink);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+}
+/* a little short of the full width on wider screens, centred */
+@media (min-width: 721px) {
+  .sf-mark { width: 76%; margin-left: auto; margin-right: auto; }
 }
 .sf-mark-word {
   display: block;
@@ -1058,27 +864,6 @@ body.hero-reset .hero-statement .hw > span { transition: none !important; }
   .nav-trigger { font-size: 11px; letter-spacing: 0.10em; }
   .dropdown { min-width: 220px; }
   #letter-section { padding: 72px clamp(20px, 7vw, 80px); }
-}
-
-/* Card responsive — pages stack on narrow screens */
-@media (max-width: 700px) {
-  .card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1px auto;
-    min-height: 0;
-  }
-  .card-spine { width: auto; height: 1px; }
-  .card-spine::before {
-    top: auto; bottom: 100%; left: 0; right: 0;
-    width: auto; height: 16px;
-    background: linear-gradient(to top, rgba(27, 22, 19, 0.05), transparent);
-  }
-  .card-spine::after {
-    top: 100%; bottom: auto; left: 0; right: 0;
-    width: auto; height: 14px;
-    background: linear-gradient(to bottom, rgba(27, 22, 19, 0.04), transparent);
-  }
-  .ci-field--fill .ci-textarea { min-height: 140px; flex: none; }
 }
 
 /* Small phone (≤ 480px) */
@@ -1288,8 +1073,6 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
 .eyebrow            { letter-spacing: 0.06em; }
 .page-shell .back   { letter-spacing: 0.04em; }
 .static-nav .back-home { letter-spacing: 0.04em; }
-.ci-label           { letter-spacing: 0.04em; }
-.ci-submit          { letter-spacing: 0.04em; }
 
 /* ---------- Accessibility font-size bumps ---------- */
 .nav-trigger          { font-size: 17px; }
@@ -1301,8 +1084,6 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
 .eyebrow              { font-size: 14px; }
 .page-shell .back     { font-size: 14px; }
 .static-nav .back-home { font-size: 14px; }
-.ci-label             { font-size: 12px; }
-.ci-submit            { font-size: 13px; }
 
 /* ---------- Mobile nav: hamburger menu (≤ 720px) ---------- */
 @media (max-width: 720px) {
@@ -1795,6 +1576,8 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
 /* Narrow screens: the lead is the headline alone; the button stands in the
    hint at the foot, in the thumb's reach */
 html:not([data-hero-layout="side"]) .hero-actions { display: none; }
+/* once the questionnaire is under way, its terms have been read */
+html:not([data-waitlist="new"]) .hero-micro { display: none; }
 
 html[data-hero-layout="side"] .hero-lead,
 html[data-hero-layout="side"] .hero-mission {
@@ -1993,7 +1776,7 @@ body.night-mode ::selection { background: rgba(124, 92, 232, 0.45); color: #ffff
 /* ---------- Reduced motion — settle everything instantly ---------- */
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; transition: none; }
-  .ar, body.contact-page .card { opacity: 1; animation: none !important; }
+  .ar { opacity: 1; animation: none !important; }
   .letter-sig-img { clip-path: none; transition: none; }
   .page-shell > * { animation: none; }
 }

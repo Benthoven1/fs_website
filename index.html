@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    // The home page's address is the site's root: mulvium.org/index.html shows as mulvium.org/
+    if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
   <script>document.documentElement.classList.add('ls-instant-cover', 'wl-js');</script>
   <title>Mulvium &mdash; A New Kind of Institution</title>
   <meta name="description" content="Mulvium makes it possible to start something that matters: a charitable home for your idea, the capital of patrons, and the organization to make it real. Join the waitlist." />
@@ -290,7 +292,7 @@
           <div class="sf-col">
             <p class="sf-head">Mulvium</p>
             <ul>
-              <li><a href="index.html#orbit" data-orbit-link>Dear Leader</a></li>
+              <li><a href="#orbit" data-orbit-link>Dear Leader</a></li>
             </ul>
           </div>
           <div class="sf-col">
@@ -758,5 +760,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="js/footer.js" defer></script>
+  <script src="js/waitlist-state.js" defer></script>
 </body>
 </html>

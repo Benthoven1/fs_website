@@ -26,6 +26,8 @@
   }
   function save(rec) {
     try { sessionStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) { /* private mode */ }
+    // every "Join the waitlist" on the page follows (js/waitlist-state.js)
+    document.dispatchEvent(new CustomEvent("mulvium:waitlist"));
   }
   var rec = load();
   if (!rec.sid) {

@@ -1,5 +1,5 @@
 // fsos-words.js — the MulviumSOS (M.SOS) word sphere's vocabulary and type.
-// Atelier's agents under one Chief of Staff: those who build and run the
+// M.SOS's agents under one Chief of Staff: those who build and run the
 // institution, and those of its PR, who make it known. For each agent, what it looks after and eight pieces
 // of everyday work it handles; plus the Chief of Staff's own words.
 // Shared by js/fsos.js and tools/pack-fsos-cloud.html: after changing a word

@@ -2,9 +2,8 @@
 // a mind made of the work. M.SOS's green planet arrives as the loading screen opens. Then it dissolves
 // into words: the solid planet falls away and leaves a sphere made only of
 // words fitted into one another like puzzle pieces, the vocabulary of building
-// and running an institution and of making it known: the agents of
-// Atelier, which builds the institution, and those of its PR, which make it
-// known, what each looks
+// and running an institution and of making it known: the agents that build
+// the institution, and those of its PR, which make it known, what each looks
 // after, and the everyday work between them. As it does, a porcelain figure grows beneath it and the camera
 // draws back: the word sphere is the figure's head. The figure thinks, its head
 // turning a little as words light up. The page's text then scrolls up over
@@ -393,7 +392,7 @@ window.addEventListener("pointermove", (e) => {
 }, { passive: true });
 
 canvas.setAttribute("role", "img");
-canvas.setAttribute("aria-label", "A porcelain figure, thinking, whose head is a sphere of words: the agents of MulviumSOS, those of Atelier, which builds the institution, and those of its PR, which make it known, and the work each one handles");
+canvas.setAttribute("aria-label", "A porcelain figure, thinking, whose head is a sphere of words: the agents of MulviumSOS, those that build the institution and those of its PR, which make it known, and the work each one handles");
 
 // ── Framing: close on the head, then the whole figure ────────────────────────
 // Both views fit their subject to the screen; tall screens step back.
