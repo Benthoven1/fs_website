@@ -1,7 +1,6 @@
 // fsos-words.js — the MulviumSOS (M.SOS) word sphere's vocabulary and type.
-// M.SOS's two tools under one Chief of Staff: the twelve agents of Atelier,
-// who build and run the institution, and the eight of Grove, its public
-// relations and communications agency. For each agent, what it looks after and eight pieces
+// Atelier's agents under one Chief of Staff: those who build and run the
+// institution, and those of its PR, who make it known. For each agent, what it looks after and eight pieces
 // of everyday work it handles; plus the Chief of Staff's own words.
 // Shared by js/fsos.js and tools/pack-fsos-cloud.html: after changing a word
 // or a style, re-run the packer to regenerate js/fsos-cloud.js.
@@ -21,8 +20,9 @@ export const WORKFORCE = [
   { agent: "Evaluation", focus: "Impact", work: ["logic model", "survey", "outcomes", "metrics", "impact report", "baseline", "feedback", "lessons learned"] },
 ];
 
-// Grove: brand and storytelling, media relations, content, social, the
-// mailing list, awards, crisis, and reporting, directed by an account lead
+// PR, inside every project: brand and storytelling, media relations,
+// content, social, the mailing list, awards, crisis, and reporting,
+// directed by the project's account lead
 export const AGENCY = [
   { agent: "Brand", focus: "Storytelling", work: ["brand voice", "messaging house", "boilerplate", "founder story", "key messages", "style guide", "tagline", "visual identity"] },
   { agent: "Media Relations", focus: "Reporters", work: ["pitch", "press kit", "embargo", "exclusive", "interview prep", "media directory", "coverage log", "spokesperson"] },

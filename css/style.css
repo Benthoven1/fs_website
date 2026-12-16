@@ -47,9 +47,12 @@ body::before {
   background-size: 200px 200px;
 }
 
-body.cosmos-only { overflow: hidden; height: 100vh; height: 100svh; overscroll-behavior: none; }
-/* iOS ignores overflow:hidden on body alone — lock html too */
-html:has(body.cosmos-only) { overflow: hidden; }
+/* The 3D landing is one ordinary page: the cosmos is fixed, and the
+   waitlist's pitch (#waitlist, css/waitlist.css) follows it in the flow, so
+   the browser's own scroll carries one into the other. The letter belongs to
+   the orbit view and waits there. */
+body.cosmos-only #letter-section,
+body.cosmos-only #expansion-space { display: none; }
 
 a { color: inherit; }
 
@@ -417,9 +420,9 @@ canvas#cosmos {
   -webkit-user-select: none;
 }
 
-/* In cosmos mode no scrolling is wanted — disable pan so iOS doesn't
-   hide the address bar and jump the viewport height */
-body.cosmos-only canvas#cosmos { touch-action: none; }
+/* In cosmos mode a vertical drag on the cosmos scrolls the page to the
+   pitch; pinches are the cosmos's own (js/main.js) */
+body.cosmos-only canvas#cosmos { touch-action: pan-y; }
 
 .cosmos-hint {
   position: absolute;
@@ -457,9 +460,10 @@ body.mode-2d .cosmos-hint { opacity: 0; }
 body.mode-2d .hint-join,
 body.footer-open .hint-join { pointer-events: none; }
 
-/* Wide screens: the button stands in the lead, so the hint is the arrow
-   alone, a quiet cue that the page goes on */
-html[data-hero-layout="side"] .cosmos-hint p { visibility: hidden; }
+/* Wide screens: the button stands in the lead, so the hint is "Click a
+   sphere to explore" over the arrow, a quiet cue that the page goes on */
+html[data-hero-layout="side"] .hint-sep,
+html[data-hero-layout="side"] .hint-join { display: none; }
 
 /* Narrow screens: "Tap a sphere", and under it the waitlist button */
 html:not([data-hero-layout="side"]) .cosmos-hint p {
@@ -943,10 +947,9 @@ body.night-mode .sf-col a:hover { color: #ffffff; }
   .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
 }
 
-/* On the 3D landing the page doesn't scroll; the waitlist drawer rises from
-   below instead (css/waitlist.css: .wl-drawer), the site's footer at its
-   end, and the cosmos lifts with it. Both follow the scroll continuously:
-   js/main.js sets their transforms (paintLift) */
+/* On the 3D landing the waitlist's pitch scrolls up over the cosmos
+   (css/waitlist.css: .wl-drawer), the site's footer at its end, while the
+   cosmos drifts up behind it (js/main.js: paintLift) */
 body.cosmos-only #site-footer .rv { opacity: 1; transform: none; }
 
 body.cosmos-only.footer-open .cosmos-hint { opacity: 0; }
@@ -954,9 +957,7 @@ body.cosmos-only.footer-open .cosmos-hint { opacity: 0; }
 /* Rewinds the hero without animating, so its entrance can replay */
 body.hero-reset .hero-wrap,
 body.hero-reset .hero-mission,
-body.hero-reset .hero-sub,
 body.hero-reset .hero-actions,
-body.hero-reset .hero-micro,
 body.hero-reset .hero-statement .hw > span { transition: none !important; }
 
 .footer-copy {
@@ -1729,23 +1730,13 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   text-wrap: balance;
 }
 
-.hero-sub {
-  margin: 12px auto 0;
-  max-width: 34ch;
-  text-wrap: balance;
-  font-family: "Newsreader", serif;
-  font-size: clamp(15px, 4vw, 18px);
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
 /* The waitlist button: one filled clay pill, the only one on the landing */
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  margin-top: 28px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: clamp(24px, 3.4vh, 36px);
 }
 .hero-cta {
   display: inline-flex;
@@ -1780,18 +1771,17 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
 .hero-cta:hover svg, .hero-cta:focus-visible svg { transform: translateX(3px); }
 .hero-cta:active { transform: scale(0.97); }
 .hero-cta:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
-.hero-alt {
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 15px;
-  color: rgba(59, 51, 47, 0.72);
-}
+/* Under the button, its two terms: a line each, never broken mid-term */
 .hero-micro {
-  margin: 16px 0 0;
+  margin: 0;
+  padding-left: 4px;
   font-family: "Instrument Sans", sans-serif;
   font-size: 14px;
-  line-height: 1.5;
-  color: rgba(59, 51, 47, 0.66);
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: rgba(59, 51, 47, 0.78);
 }
+.hero-micro span { display: block; white-space: nowrap; }
 
 .hero-mission {
   top: var(--mi-top, 72vh);
@@ -1802,10 +1792,9 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   color: var(--ink-soft);
 }
 
-/* Narrow screens: the lead is the headline and subhead alone; the button
-   stands in the hint at the foot, in the thumb's reach */
-html:not([data-hero-layout="side"]) .hero-actions,
-html:not([data-hero-layout="side"]) .hero-micro { display: none; }
+/* Narrow screens: the lead is the headline alone; the button stands in the
+   hint at the foot, in the thumb's reach */
+html:not([data-hero-layout="side"]) .hero-actions { display: none; }
 
 html[data-hero-layout="side"] .hero-lead,
 html[data-hero-layout="side"] .hero-mission {
@@ -1821,12 +1810,6 @@ html[data-hero-layout="side"] .hero-statement {
   line-height: 1.02;
   letter-spacing: -0.025em;
 }
-html[data-hero-layout="side"] .hero-sub {
-  margin: clamp(12px, 1.6vh, 20px) 0 0;
-  max-width: 30ch;
-  font-size: clamp(15px, min(1.25vw, 2.4vh), 20px);
-}
-
 html[data-hero-layout="side"] .hero-mission {
   left: auto;
   right: var(--hero-edge, 48px);
@@ -1845,19 +1828,15 @@ html[data-hero-layout="side"] .hero-mission::before {
 
 /* Subhead, button and mission fade in the way the wordmark does, a beat
    after the headline's words have risen */
-.hero-sub, .hero-actions, .hero-micro, .hero-mission {
+.hero-actions, .hero-mission {
   opacity: 0;
   translate: 0 8px;
   transition: opacity 1s var(--ease) var(--in, 0.25s), translate 1s var(--ease) var(--in, 0.25s);
 }
-.hero-sub { --in: 0.55s; }
-.hero-actions { --in: 0.75s; }
-.hero-micro { --in: 0.9s; }
+.hero-actions { --in: 0.6s; }
 .hero-mission { --in: 0.45s; }
 
-body.cosmos-intro .hero-sub,
 body.cosmos-intro .hero-actions,
-body.cosmos-intro .hero-micro,
 body.cosmos-intro .hero-mission { opacity: 1; translate: none; }
 
 /* The button answers only while the landing shows it */
@@ -1884,7 +1863,7 @@ body.cosmos-intro .hero-statement .hw > span { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-statement .hw > span { transform: none; transition: none; }
-  .hero-sub, .hero-actions, .hero-micro, .hero-mission { transition: none; translate: none; }
+  .hero-actions, .hero-mission { transition: none; translate: none; }
 }
 
 /* ---------- Scroll reveal — content rises in as it enters the viewport ---------- */

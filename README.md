@@ -2,8 +2,9 @@
 
 Landing site for Mulvium, the parent organization of four companies: Fiscal
 Sponsorship (the nonprofit arm), MulviumSOS or M.SOS (the Mulvium Sponsorship
-Operating System of the for-profit arm, with two tools: Atelier, which builds an
-institution, and Grove, which handles its public relations), Oak, and a fourth to
+Operating System of the for-profit arm, with two products: Atelier, which builds an
+institution and, with PR inside every project, makes it known, and Life, which
+gives a household its own team for everyday life), Oak, and a fourth to
 be announced.
 
 ## Structure
@@ -14,21 +15,20 @@ be announced.
   Hover a planet for its name; click one to open its company's page (Oak's
   sphere reads "Work in Progress" and opens nothing). Click the star to enter
   the overhead orbit view and night sky, then scroll to the founder's letter.
-  The hero: the headline ("Start something that matters."), a subhead and
-  the one filled button, "Join the waitlist", left of the cosmos, with the
-  mission to its right; on phones the lead sits under the wordmark and the
-  button at the foot. On the landing the page itself doesn't scroll:
-  scrolling (wheel, trackpad, a finger's drag or fling, the keys) raises the
-  waitlist drawer over the cosmos, which lifts away with it, following the
-  scroll continuously, with no snap; past its top the same scroll carries on
-  through the drawer, which ends with the site's footer, and scrolling back
-  up past its top lowers it again (as do Escape and the arrow at its top). Pinching (or ctrl/⌘ + wheel) zooms, within
-  limits. `index.html#orbit`, the nav's Dear Leader link, opens straight onto
+  The hero: the headline ("Start something that matters.") and the one
+  filled button, "Join the waitlist", with its terms beneath, left of the
+  cosmos, and the mission to its right; on phones the headline sits under the
+  wordmark and the button at the foot. The landing is one ordinary page: the
+  cosmos is fixed, and the pitch lies one screen below it in the flow, so the
+  browser's own scroll (wheel, trackpad, touch, keys) carries it up over the
+  cosmos, which drifts up behind it at a little over half the pace. Nothing
+  snaps or eases; Escape and the arrow at the pitch's top scroll back up.
+  Pinching (or ctrl/⌘ + wheel) zooms, within limits. `index.html#orbit`, the nav's Dear Leader link, opens straight onto
   the orbit view; `#letter` onto the founder's letter; `#waitlist`, every
-  footer's "Join the waitlist", onto the drawer. A quiet arrow under the hint
-  opens the drawer; one at the drawer's top closes it.
+  footer's "Join the waitlist", onto the pitch. A quiet arrow under the hint
+  scrolls to the pitch; one at its top scrolls back.
 - The waitlist drawer (`#waitlist` in `index.html`; `css/waitlist.css`,
-  `css/pitch.css`, `js/waitlist.js`, `js/pitch.js`; opened and closed by
+  `css/pitch.css`, `js/waitlist.js`, `js/pitch.js`; scrolled to by
   `js/main.js`, which also moves the site's footer into it for the 3D view and
   back under the letter for the orbit view) is the pitch. Phones get one
   column; from 960px the desktop has its own wider composition. It opens on
@@ -36,14 +36,17 @@ be announced.
   research, charity, initiative, passion, as on the fiscal sponsorship page)
   in a box as wide as the widest word, so no line ever reflows. Then short
   slides, each arriving as it scrolls into view: the problem (rows of
-  institutions drifting past), everything between an idea and reality (a
+  institutions drifting past in one italic ink, a short clay rule between
+  them), everything between an idea and reality (a
   slice of the M.SOS word globe, drawn from `js/fsos-cloud.js` and turning
-  slowly), the answer (you, patrons and Mulvium), how it works, what a
-  founder receives, $0 upfront, and the vision under a night sky ("Beautify
-  the world around you through a new kind of institution."); then plain
-  answers, and the close with the second form. "Why build an institution?"
-  and three lines from the founder's letter float beside it as thought
-  bubbles, each linking to the letter in its own words.
+  slowly), the answer (you, patrons and Mulvium), how it works, $0 upfront, and the vision under a night sky ("Beautify
+  the world around you through a new kind of institution."); then
+  questions founders ask (an accordion of thirteen, one open at a time, which
+  also says what a founder receives), and the close with the second form.
+  "Why build an institution?" and three lines from the founder's letter float
+  beside it as thought bubbles, alternately right and left (on wide screens
+  those by the two forms and the questions sit in the margin beside them),
+  each linking to the letter in its own words.
   `?for=festival|research|community|arts|education|film` fixes the headline's
   noun; `?v=b` shows the letter's line instead. Each email is checked: the
   page offers a fix for a mistyped domain (`suggest` in the config), and the
@@ -86,7 +89,7 @@ be announced.
   per layout, the hero, the 2D night transition, and interactions.
 - `js/fsos.js` — the MulviumSOS page (`pages/offerings/msos.html`; MulviumSOS was called
   FSOS, and its files and CSS classes keep the `fsos` prefix): the green planet dissolves
-  into a sphere made only of words (the twenty agents of Atelier and Grove and the work they
+  into a sphere made only of words (the agents of Atelier and its PR and the work they
   handle) as a porcelain figure grows beneath it; the
   sphere is its head. The page's text then scrolls up over the scene, as on the Oak page.
 - `js/msos.js` — the MulviumSOS page, told as a pitch (the problem, the market with its
@@ -94,7 +97,7 @@ be announced.
   M.SOS's own, brought from its web app (Benthoven1/MulviumSOS) with its colours: the
   workspace canvas, where work flows from the blueprint to the agents and on to review,
   and an agent at work, its steps and draft arriving behind a caret until a person
-  approves; and Grove's client dashboard (views, share of voice, message penetration),
+  approves; and a project's PR board (views, share of voice, message penetration),
   with example figures. Then the market's figures count up, and the operating-system
   figure lights each layer's counterpart.
 - `js/fsos-words.js` — the MulviumSOS vocabulary: each agent, its focus and its eight words,
@@ -125,7 +128,7 @@ be announced.
 - `pages/offerings/` — Fiscal Sponsorship (what a fiscal sponsor is, how it works, and
   four hypothetical projects, each set beside one of Mulvium's four beautiful things:
   the aesthetic > the grotesque, the sublime > the spectacle, role models >
-  parasocial icons, myth & epic > conspiracy), MulviumSOS (Atelier and Grove, the two parts of one
+  parasocial icons, myth & epic > conspiracy), MulviumSOS (Atelier with its PR, and Life, on one
   operating system, and how people approve each step; `css/msos.css`), and Oak (unlisted).
   `fsos.html` forwards old links to `msos.html`. Each of the four projects is shown with one
   of the loading screen's pictures (`Musical.webp`, `Batad.webp`, `Luxor.webp`,

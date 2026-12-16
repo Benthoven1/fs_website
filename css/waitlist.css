@@ -135,7 +135,16 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .wl-error { margin: 6px 0 0; font-size: 17px; color: #a3402a; min-height: 0; }
 .wl-error:empty { display: none; }
-.wl-micro { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); }
+/* The terms under the button: the same small sans as the landing's */
+.wl-micro {
+  margin: 14px 0 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: rgba(59, 51, 47, 0.78);
+}
+.wl-micro a { margin-left: 0.4em; }
 
 /* A suggestion for a mistyped domain, under the email field */
 .wl-suggest { margin: 6px 0 0; font-size: 17px; color: var(--ink-soft); }
@@ -580,33 +589,25 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 }
 
 /* -- The waitlist's content, below the hero */
-/* The drawer: on the home page's 3D view it rises over the cosmos as the
-   page is scrolled, following the scroll (js/main.js sets its transform;
-   body.footer-open once it is over halfway up), scrolls on its own, and ends
-   with the site's footer. Its paper carries the site's grain itself, since the
-   page's grain lies beneath it. */
+/* The pitch: on the home page's 3D view it lies one screen down in the
+   page's flow, so an ordinary scroll carries it up over the fixed cosmos,
+   linearly and with the browser's own momentum; it ends with the site's
+   footer. body.footer-open marks it over halfway up (js/main.js). In the
+   orbit view it is put away. Its paper carries the site's grain itself,
+   since the page's grain lies beneath the cosmos. */
 .wl-drawer {
-  position: fixed;
-  inset: 0;
+  position: relative;
   z-index: 25;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  margin-top: 100vh;
+  margin-top: 100svh;
+  overflow-x: clip;
   background-color: var(--paper);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   background-size: 200px 200px;
   box-shadow: 0 -12px 40px rgba(27, 22, 19, 0.08);
   outline: none;
-  transform: translateY(100%);
-  visibility: hidden;
-  transition: transform 0.75s cubic-bezier(0.65, 0.05, 0.25, 1), visibility 0s linear 0.75s;
 }
-body.footer-open .wl-drawer {
-  transform: none;
-  visibility: visible;
-  transition: transform 0.75s cubic-bezier(0.65, 0.05, 0.25, 1), visibility 0s;
-}
+body:not(.cosmos-only) .wl-drawer { display: none; }
 .wl-content { position: relative; padding: 0 20px; }
 /* The rotating noun and the full stop after it never part at a line end */
 .wl-nw { white-space: nowrap; }
@@ -626,6 +627,7 @@ body.footer-open .wl-drawer {
   line-height: 1.06;
   text-wrap: balance;
 }
+.wl-sec--lead .wl-h1 { margin-bottom: 30px; }
 .wl-for { font-style: italic; font-weight: 500; color: var(--clay-deep); }
 .wl-sub {
   margin: 0 0 22px;
@@ -642,20 +644,44 @@ body.footer-open .wl-drawer {
   text-wrap: balance;
 }
 
-/* Plain answers: a one-word question, then the answer */
-.wl-qa { margin: 0; }
-.wl-qa > div {
-  display: grid;
-  grid-template-columns: 7.2em 1fr;
-  gap: 12px;
-  padding: 13px 0;
-  border-top: 1px solid var(--hairline);
+/* Questions founders ask: a hairline list; each question opens its answer
+   (one at a time, by details name=) */
+.pt-faq { border-bottom: 1px solid var(--hairline); }
+.pt-faq details { border-top: 1px solid var(--hairline); }
+.pt-faq summary {
+  position: relative;
+  display: block;
+  padding: 17px 40px 17px 0;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.16s var(--ease-out, ease);
 }
-.wl-qa > div:last-child { border-bottom: 1px solid var(--hairline); }
-.wl-qa dt { font-weight: 600; font-size: 21px; line-height: 1.3; }
-.wl-qa dd { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
-@media (max-width: 559px) {
-  .wl-qa > div { grid-template-columns: 1fr; gap: 2px; }
+.pt-faq summary::-webkit-details-marker { display: none; }
+.pt-faq summary:hover { color: var(--clay-deep); }
+/* a plus that turns to a minus */
+.pt-faq summary::before,
+.pt-faq summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.18s var(--ease-out, ease), opacity 0.18s ease;
+}
+.pt-faq summary::after { transform: rotate(90deg); }
+.pt-faq details[open] summary::after { transform: rotate(0deg); opacity: 0; }
+.pt-faq-a { padding: 0 40px 22px 0; }
+.pt-faq-a p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
+.pt-faq-a a { white-space: nowrap; }
+.pt-faq details[open] .pt-faq-a { animation: pt-faq-in 0.32s var(--ease-out, ease); }
+@keyframes pt-faq-in { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pt-faq details[open] .pt-faq-a { animation: none; }
 }
 
 .wl-sec--close { padding-bottom: 24px; }

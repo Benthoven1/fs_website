@@ -94,12 +94,10 @@
           <li style="--i:0"><a class="offer-card" href="pages/offerings/fiscal-sponsorship.html">
             <span class="offer-art"><img src="images/offer-fiscal.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="offer-name">Fiscal Sponsorship</span>
-            <span class="offer-line">A legal and financial home for your project</span>
           </a></li>
           <li style="--i:1"><a class="offer-card" href="pages/offerings/msos.html">
             <span class="offer-art"><img src="images/offer-fsos.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="offer-name">MulviumSOS</span>
-            <span class="offer-line">The operating system that builds an institution and makes it known</span>
           </a></li>
         </ul>
       </li>
@@ -108,23 +106,18 @@
         <ul class="dropdown offer-grid offer-grid--text">
           <li style="--i:0"><a class="offer-card" href="pages/about/about.html#people">
             <span class="offer-name">People</span>
-            <span class="offer-line">The people building Mulvium</span>
           </a></li>
           <li style="--i:1"><a class="offer-card" href="pages/about/about.html#careers">
             <span class="offer-name">Careers</span>
-            <span class="offer-line">Build institutions with us</span>
           </a></li>
           <li style="--i:2"><a class="offer-card" href="pages/about/about.html#contact">
             <span class="offer-name">Contact Us</span>
-            <span class="offer-line">Founders, partners, and press</span>
           </a></li>
           <li style="--i:3"><a class="offer-card" href="pages/about/name.html">
             <span class="offer-name">On the Name</span>
-            <span class="offer-line">Many roads, one meeting place</span>
           </a></li>
           <li style="--i:4"><a class="offer-card" href="pages/about/values.html">
             <span class="offer-name">Values</span>
-            <span class="offer-line">Four things worth making more of</span>
           </a></li>
         </ul>
       </li>
@@ -176,23 +169,21 @@
             <h1 class="hero-brand-goo"><span class="hero-brand" id="hero-brand">Mulvium</span></h1>
           </div>
         </div>
-        <!-- The lead (headline, subhead, the waitlist button) and the mission
-             flank the cosmos on wide screens and sit above and below it on
-             narrow ones, where the button moves to the hint at the foot -->
+        <!-- The lead (headline and the waitlist button) and the mission flank
+             the cosmos on wide screens and sit above and below it on narrow
+             ones, where the button moves to the hint at the foot -->
         <div class="hero-statements" id="hero-statements">
           <div class="hero-lead" id="hero-lead">
             <h2 class="hero-statement">Start something that matters.</h2>
-            <p class="hero-sub">A charitable home for your idea, the capital of patrons, and the organization to make it&nbsp;real.</p>
             <div class="hero-actions">
               <a class="hero-cta" href="#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
-              <span class="hero-alt">or click a sphere to explore</span>
+              <p class="hero-micro"><span>Free. No commitment.</span> <span>US-based projects, for now.</span></p>
             </div>
-            <p class="hero-micro">Free. No commitment. US-based projects, for now.</p>
           </div>
           <p class="hero-mission">Mulvium&rsquo;s mission is to advance charitable, educational, artistic, scientific, and other public-benefit endeavors by providing emerging projects with fiscal sponsorship, organizational infrastructure, and by mobilizing the power of patronage.</p>
         </div>
         <div id="cosmos-hint" class="cosmos-hint">
-          <p><span class="hint-tap">Click a sphere</span><span class="hint-sep" aria-hidden="true">|</span><button type="button" class="hint-join">Join the waitlist</button></p>
+          <p><span class="hint-tap">Click a sphere to explore</span><span class="hint-sep" aria-hidden="true">|</span><button type="button" class="hint-join">Join the waitlist</button></p>
           <a class="hint-down" href="#waitlist" aria-label="Open the waitlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg></a>
         </div>
       </div>
@@ -307,7 +298,6 @@
             <ul>
               <li><a href="pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a></li>
               <li><a href="pages/offerings/msos.html">MulviumSOS</a></li>
-              <li><a href="#waitlist">Join the waitlist</a></li>
             </ul>
           </div>
           <div class="sf-col">
@@ -325,8 +315,9 @@
       </div>
       <!-- The wordmark, as wide as the page: as it comes into view its letters
            run through many faces and settle on their own, as at the end of the
-           launch film (js/footer.js); pointing at a letter turns it over again -->
-      <a class="sf-mark" href="index.html" aria-label="Mulvium home"><span class="sf-mark-word" aria-hidden="true">MULVIUM</span><sup class="sf-tm" aria-hidden="true">&trade;</sup></a>
+           launch film (js/footer.js); pointing at a letter turns it over again.
+           It is the brand's signature, not a link -->
+      <div class="sf-mark" role="img" aria-label="Mulvium"><span class="sf-mark-word" aria-hidden="true">MULVIUM</span><sup class="sf-tm" aria-hidden="true">&trade;</sup></div>
       <div class="footer-copy">
         <p>&copy; <span id="year"></span> Mulvium Foundation. All rights reserved. &middot; <a href="privacy/">Privacy</a></p>
         <p><a href="mailto:hello@mulvium.org">hello@mulvium.org</a></p>
@@ -334,19 +325,16 @@
     </footer>
   </main>
 
-  <!-- The waitlist drawer: on the 3D landing, scrolling raises it over the
-       cosmos, following the scroll continuously ("Join the waitlist" and the
-       arrow in the hint raise it all the way; js/main.js: openFooter). It scrolls on its own and ends with the
-       site's footer, which main.js moves in here for the 3D view and back
-       under the letter for the orbit view; the arrow at its top slides it
-       away again. It is the pitch, in short slides that animate as they
-       arrive (css/pitch.css, js/pitch.js): the problem, the M.SOS globe of
-       everything an institution takes, the answer, how it works, what a
-       founder receives, $0 upfront, the vision, plain answers. A question and
-       three lines from the founder's letter float beside it as thought
-       bubbles. Its forms, questions and sending are js/waitlist.js and
+  <!-- The waitlist's pitch: on the 3D landing it lies one screen below the
+       cosmos, so the page's own scroll carries it up over the cosmos ("Join
+       the waitlist" and the arrow in the hint scroll to it; js/main.js:
+       openFooter). It ends with the site's footer, which main.js moves in
+       here for the 3D view and back under the letter for the orbit view. It
+       is the pitch, in short slides that animate as they arrive
+       (css/pitch.css, js/pitch.js). Thought bubbles float beside it. Its
+       forms, questions and sending are js/waitlist.js and
        waitlist-config.js. -->
-  <section id="waitlist" class="wl-drawer" tabindex="-1" aria-label="Join the waitlist" aria-hidden="true">
+  <section id="waitlist" class="wl-drawer" tabindex="-1" aria-label="Join the waitlist">
       <div class="wl-content">
         <button type="button" class="pt-up" aria-label="Back to the cosmos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg></button>
 
@@ -373,8 +361,6 @@
             })();
           </script>
           <div class="pt-lead-body">
-            <p class="wl-sub">One person. One vision. No nonprofit of your own.</p>
-
             <div class="wl-signup" data-position="hero">
               <form class="wl-form" novalidate action="mailto:hello@mulvium.org?subject=Waitlist" method="post" enctype="text/plain">
                 <label class="wl-label" for="wl-email-hero">Email</label>
@@ -387,16 +373,16 @@
                 <p class="wl-suggest" aria-live="polite"></p>
               </form>
             </div>
-          </div>
 
-          <aside class="wl-bubble wl-bubble--r pt-ask">
-            <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
-            <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
-            <div class="wl-cloud">
-              <p>Why build an institution?</p>
-              <a class="wl-letter-link" href="#orbit" data-orbit-link>Our founder explains</a>
-            </div>
-          </aside>
+            <aside class="wl-bubble wl-bubble--r wl-bubble--side pt-ask">
+              <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
+              <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
+              <div class="wl-cloud">
+                <p>Why build an institution?</p>
+                <a class="wl-letter-link" href="#orbit" data-orbit-link>Our founder explains</a>
+              </div>
+            </aside>
+          </div>
         </section>
 
         <!-- The problem: the ideas are there -->
@@ -405,50 +391,50 @@
           <div class="pt-ideas" data-pt aria-label="For instance" role="group">
             <div class="pt-row">
               <ul class="pt-track">
-                <li style="--c:var(--pt-star)">an orchestra</li>
-                <li style="--c:var(--pt-green)">a film festival</li>
-                <li style="--c:var(--pt-blue)">a museum</li>
-                <li style="--c:var(--pt-rose)">a community garden</li>
-                <li style="--c:var(--pt-teal)">a scholarship fund</li>
-                <li style="--c:var(--pt-star)">a choir</li>
-                <li style="--c:var(--pt-green)">a research institute</li>
-                <li style="--c:var(--pt-blue)">a public library</li>
-                <li style="--c:var(--pt-rose)">a dance company</li>
-                <li style="--c:var(--pt-teal)">a poetry press</li>
-                <li style="--c:var(--pt-star)">a jazz series</li>
-                <li style="--c:var(--pt-green)">a science camp</li>
+                <li>an orchestra</li>
+                <li>a film festival</li>
+                <li>a museum</li>
+                <li>a community garden</li>
+                <li>a scholarship fund</li>
+                <li>a choir</li>
+                <li>a research institute</li>
+                <li>a public library</li>
+                <li>a dance company</li>
+                <li>a poetry press</li>
+                <li>a jazz series</li>
+                <li>a science camp</li>
               </ul>
             </div>
             <div class="pt-row pt-row--rev">
               <ul class="pt-track">
-                <li style="--c:var(--pt-blue)">a theater company</li>
-                <li style="--c:var(--pt-rose)">a food pantry</li>
-                <li style="--c:var(--pt-teal)">an art residency</li>
-                <li style="--c:var(--pt-star)">a youth sports league</li>
-                <li style="--c:var(--pt-green)">a historical society</li>
-                <li style="--c:var(--pt-blue)">a music school</li>
-                <li style="--c:var(--pt-rose)">a literacy program</li>
-                <li style="--c:var(--pt-teal)">a seed library</li>
-                <li style="--c:var(--pt-star)">a documentary</li>
-                <li style="--c:var(--pt-green)">a makerspace</li>
-                <li style="--c:var(--pt-blue)">a chamber ensemble</li>
-                <li style="--c:var(--pt-rose)">a botanical garden</li>
+                <li>a theater company</li>
+                <li>a food pantry</li>
+                <li>an art residency</li>
+                <li>a youth sports league</li>
+                <li>a historical society</li>
+                <li>a music school</li>
+                <li>a literacy program</li>
+                <li>a seed library</li>
+                <li>a documentary</li>
+                <li>a makerspace</li>
+                <li>a chamber ensemble</li>
+                <li>a botanical garden</li>
               </ul>
             </div>
             <div class="pt-row">
               <ul class="pt-track">
-                <li style="--c:var(--pt-teal)">a conservation trust</li>
-                <li style="--c:var(--pt-star)">an oral history project</li>
-                <li style="--c:var(--pt-green)">a mural project</li>
-                <li style="--c:var(--pt-blue)">a writers&rsquo; workshop</li>
-                <li style="--c:var(--pt-rose)">a community radio station</li>
-                <li style="--c:var(--pt-teal)">an after-school program</li>
-                <li style="--c:var(--pt-star)">a heritage festival</li>
-                <li style="--c:var(--pt-green)">a bird sanctuary</li>
-                <li style="--c:var(--pt-blue)">a summer academy</li>
-                <li style="--c:var(--pt-rose)">a reading room</li>
-                <li style="--c:var(--pt-teal)">a folk archive</li>
-                <li style="--c:var(--pt-star)">a new cultural institution</li>
+                <li>a conservation trust</li>
+                <li>an oral history project</li>
+                <li>a mural project</li>
+                <li>a writers&rsquo; workshop</li>
+                <li>a community radio station</li>
+                <li>an after-school program</li>
+                <li>a heritage festival</li>
+                <li>a bird sanctuary</li>
+                <li>a summer academy</li>
+                <li>a reading room</li>
+                <li>a folk archive</li>
+                <li>a new cultural institution</li>
               </ul>
             </div>
           </div>
@@ -469,7 +455,7 @@
         <!-- The answer -->
         <section class="pt-sec pt-answer" aria-labelledby="pt-answer">
           <h2 class="pt-h2" id="pt-answer" data-pt>Mulvium gives your idea the institution from day&nbsp;one.</h2>
-          <aside class="wl-bubble wl-bubble--r">
+          <aside class="wl-bubble wl-bubble--l">
             <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
             <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
             <div class="wl-cloud">
@@ -499,29 +485,6 @@
           </ol>
         </section>
 
-        <!-- What a founder receives, in short statements -->
-        <section class="wl-sec pt-gets-sec" aria-labelledby="wl-what">
-          <h2 class="wl-h2" id="wl-what" data-pt><span class="pt-nb">No board.</span> <span class="pt-nb">No bylaws.</span> <span class="pt-nb">No IRS wait.</span></h2>
-          <aside class="wl-bubble wl-bubble--r">
-            <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
-            <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
-            <div class="wl-cloud">
-              <p>You don&rsquo;t need an army of employees under you.</p>
-              <a class="wl-letter-link" href="#orbit" data-orbit-link>Continue in the letter</a>
-            </div>
-          </aside>
-          <ul class="pt-gets">
-            <li data-pt style="--i:0"><strong>A legal home.</strong> <span>Mulvium holds the fund, accepts gifts, signs contracts.</span></li>
-            <li data-pt style="--i:1"><strong>A blueprint.</strong> <span>Mission, programs, budget, funders, timeline. Every line sourced.</span></li>
-            <li data-pt style="--i:2"><strong>A lead beside you.</strong> <span>One person at Mulvium. Every draft reviewed first.</span></li>
-            <li data-pt style="--i:3"><strong>A team beneath you.</strong> <span>The work of an organization, done for you. People decide.</span></li>
-            <li data-pt style="--i:4"><strong>Help reaching patrons.</strong> <span>Appeals and sponsorship tiers, for your approval.</span></li>
-            <li data-pt style="--i:5"><strong>Your yes, first.</strong> <span>Nothing signed, spent or submitted without it.</span></li>
-            <li data-pt style="--i:6"><strong>No software.</strong> <span>No logins. Finished work, in person.</span></li>
-            <li data-pt style="--i:7"><strong>One fee.</strong> <span>10% of gifts. Never billed for the building.</span></li>
-          </ul>
-        </section>
-
         <!-- Nothing upfront -->
         <section class="pt-sec pt-zero-sec" aria-labelledby="pt-model">
           <h2 class="pt-h2" id="pt-model" data-pt>You pay <em class="pt-zero">$0</em> upfront.</h2>
@@ -536,16 +499,76 @@
           </div>
         </section>
 
-        <!-- Plain answers -->
-        <section class="wl-sec pt-qa-sec" aria-labelledby="wl-answers">
-          <h2 class="wl-h2" id="wl-answers" data-pt>Plain answers</h2>
-          <dl class="wl-qa" data-pt>
-            <div><dt>Fit?</dt><dd>Public benefit: charitable, educational, artistic, scientific. US-based. No track record needed.</dd></div>
-            <div><dt>Not for?</dt><dd>Private profit. Political campaigns.</dd></div>
-            <div><dt>The money?</dt><dd>Held by the Mulvium Foundation, in a fund for your project. Spent only on its purpose.</dd></div>
-            <div><dt>Who?</dt><dd>Only Mulvium.</dd></div>
-            <div><dt>Open?</dt><dd>Not yet. This list tells us when. No gifts accepted until then.</dd></div>
-          </dl>
+        <!-- Questions founders ask: an accordion, one answer open at a time
+             (details name=), with what a founder receives among them; a line
+             from the letter floats beside it -->
+        <section class="wl-sec pt-faq-sec" aria-labelledby="pt-faq">
+          <h2 class="wl-h2" id="pt-faq" data-pt>Questions founders ask</h2>
+          <div class="pt-faq-col">
+            <div class="pt-faq" data-pt>
+              <details name="pt-faq" open>
+                <summary>What does Mulvium actually do?</summary>
+                <div class="pt-faq-a"><p>It gives your idea the institution beneath it: a legal home, a plan, a lead beside you and a team beneath you. You start without forming a nonprofit of your own. No board to recruit, no bylaws to draft, no wait for the IRS.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>What is the legal home?</summary>
+                <div class="pt-faq-a"><p>Your project becomes a project of the Mulvium Foundation, which holds its fund, accepts gifts for it and signs its contracts. This is fiscal sponsorship: you lead the work, and Mulvium carries the legal and financial responsibilities. <a href="pages/offerings/fiscal-sponsorship.html">How fiscal sponsorship works</a></p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>What will I have to start with?</summary>
+                <div class="pt-faq-a"><p>A blueprint for the institution: its mission, programs, budget, likely funders and timeline, with every line sourced. The work follows it from there.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Who will I work with?</summary>
+                <div class="pt-faq-a"><p>One person at Mulvium, your lead, who reviews every draft before it reaches you. Beneath them, a team does the work of an organization for you: the filings, budgets, reports and outreach. People make every decision.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Do I need staff of my own?</summary>
+                <div class="pt-faq-a"><p>No. You don&rsquo;t need employees, a back office or a board to begin. You do the work only you can do; Mulvium runs the organization beneath you.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Who decides what happens?</summary>
+                <div class="pt-faq-a"><p>You do. Nothing is signed, spent or submitted without your yes.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Is there software to learn?</summary>
+                <div class="pt-faq-a"><p>No. No software and no logins: you receive finished work, from people.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>How does my project raise money?</summary>
+                <div class="pt-faq-a"><p>Patrons give to it through the Mulvium Foundation. Mulvium helps you reach them, drafting appeals and sponsorship tiers for your approval.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>What does it cost?</summary>
+                <div class="pt-faq-a"><p>Nothing upfront. Mulvium takes one fee, 10% of the gifts your project receives, and never bills you for building the institution.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Where is the money held?</summary>
+                <div class="pt-faq-a"><p>With the Mulvium Foundation, in a fund for your project, spent only on its purpose.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Is my idea a fit?</summary>
+                <div class="pt-faq-a"><p>If it serves the public, likely: charitable, educational, artistic or scientific work, based in the US. No track record is needed. Mulvium isn&rsquo;t for private profit or political campaigns.</p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>Who sees what I share?</summary>
+                <div class="pt-faq-a"><p>Only Mulvium. We don&rsquo;t sell or rent your information. <a href="privacy/">Privacy</a></p></div>
+              </details>
+              <details name="pt-faq">
+                <summary>When does it open?</summary>
+                <div class="pt-faq-a"><p>Not yet. This list tells us when, and no gifts are accepted until then.</p></div>
+              </details>
+            </div>
+
+            <aside class="wl-bubble wl-bubble--r wl-bubble--side pt-faq-bubble">
+              <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
+              <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
+              <div class="wl-cloud">
+                <p>You don&rsquo;t need an army of employees under you.</p>
+                <a class="wl-letter-link" href="#orbit" data-orbit-link>Continue in the letter</a>
+              </div>
+            </aside>
+          </div>
         </section>
 
         <!-- The close, and the second form -->
@@ -571,7 +594,7 @@
               </form>
             </div>
 
-            <aside class="wl-bubble wl-bubble--r">
+            <aside class="wl-bubble wl-bubble--l wl-bubble--side">
               <span class="wl-dot wl-dot--far" aria-hidden="true"></span>
               <span class="wl-dot wl-dot--near" aria-hidden="true"></span>
               <div class="wl-cloud">
