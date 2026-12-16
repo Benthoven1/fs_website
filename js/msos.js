@@ -259,9 +259,9 @@ function inView(el) {
   }
 }
 
-// ── Grove's client dashboard, as in M.SOS (pr-dashboard.tsx, metrics.tsx):
+// ── A project's PR board, as in M.SOS (pr-dashboard.tsx, metrics.tsx):
 // a hero figure, a row of figures with sparklines, views per day with a
-// crosshair on hover, and bars with the client in Grove's rose. Example data.
+// crosshair on hover, and bars with the client in PR's rose. Example data.
 {
   const dash = document.getElementById("mx-demo");
   if (dash) {
