@@ -371,7 +371,31 @@ ORBITS.forEach((def) => {
   planet.userData = { type: "planet", def };
   rotator.add(planet);
 
-  orbits.push({ def, pivot, rotator, ring, planet, angle: def.phase });
+  // The ring's pieces, for the hold's blast: hidden arcs that together are
+  // the ring, each centred on itself so it can tumble where it flies
+  const segs = [];
+  const SEGS = 12, arcLen = (Math.PI * 2) / SEGS;
+  for (let i = 0; i < SEGS; i++) {
+    const geo = new THREE.TorusGeometry(def.radius, def.ringTube, 12, 24, arcLen);
+    geo.translate(-def.radius * Math.cos(arcLen / 2), -def.radius * Math.sin(arcLen / 2), 0);
+    const seg = new THREE.Mesh(geo, ring.material);
+    const mid = i * arcLen + arcLen / 2;
+    seg.visible = false;
+    seg.userData.blast = {
+      home: new THREE.Vector3(def.radius * Math.cos(mid), def.radius * Math.sin(mid), 0),
+      base: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), i * arcLen),
+      dir: new THREE.Vector3(Math.cos(mid), Math.sin(mid), (Math.random() - 0.5) * 1.4).normalize(),
+      dist: 1.4 + Math.random() * 3.4,
+      axis: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(),
+      turn: (0.5 + Math.random()) * (Math.random() < 0.5 ? -1 : 1),
+    };
+    seg.position.copy(seg.userData.blast.home);
+    seg.quaternion.copy(seg.userData.blast.base);
+    pivot.add(seg);
+    segs.push(seg);
+  }
+
+  orbits.push({ def, pivot, rotator, ring, planet, segs, angle: def.phase, fling: 8 + Math.random() * 5, lift: (Math.random() - 0.5) * 6 });
 });
 
 // Camera — 2D is overhead; Y=24 gives visible radius ≈9.2 which frames max Z semi-axis (8.5)
@@ -622,6 +646,7 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 
 canvas.addEventListener("click", () => {
+  if (hold.swallow) { hold.swallow = false; return; } // the end of a hold, not a click
   if (footerOpen) { closeFooter(); return; }
   if (state.mode === "3d") {
     if (state.hoverPlanet) coverAndNavigate(state.hoverPlanet.def.href);
@@ -718,9 +743,247 @@ function closeFooter(now) {
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && footerOpen && body.classList.contains("cosmos-only")) { e.preventDefault(); closeFooter(); }
   });
-  // "Join the waitlist", in the hint at the cosmos's foot
-  const join = document.querySelector(".hint-join");
-  if (join) join.addEventListener("click", (e) => { e.stopPropagation(); openFooter(); });
+}
+
+// ── Hold to begin ─────────────────────────────────────────────────────────
+// The landing has no waitlist button. Press and hold anywhere on the cosmos
+// and it gathers itself: the planets quicken, the rings draw in toward the
+// star, the star warms, the page trembles, and a gold ring fills around the
+// pointer. Let go early and it all settles back. Hold to the end and it
+// breaks: the rings fly apart in arcs, the planets are flung out, porcelain
+// and gold shards scatter, a pale wave leaves the star, and the page falls
+// into the waitlist. Coming back up to the cosmos, it reassembles.
+// A short click still opens what it is on (a sphere, the orbit view); a hold
+// is a hold only once it has lasted HOLD_WAIT without the pointer moving.
+// The hint (.hold-hint) says so; from the keyboard or a screen reader it,
+// and every link to #waitlist from the landing, charges and breaks the
+// cosmos by itself. With reduced motion the ring still fills, and the page
+// simply goes to the waitlist.
+const HOLD_WAIT = 0.16, HOLD_FULL = 1.3, HOLD_AUTO = 0.55; // seconds
+const hold = {
+  on: false, auto: false, t: 0, c: 0, k: 0, x: 0, y: 0, id: null, swallow: false,
+  phase: "rest", b: 0, bt: 0, seenOpen: false, wave: 0, kick: 0,
+};
+const holdRing = document.createElement("div");
+holdRing.className = "hold-ring";
+holdRing.setAttribute("aria-hidden", "true");
+holdRing.innerHTML = '<svg viewBox="0 0 100 100"><circle class="hold-ring-track" cx="50" cy="50" r="46" /><circle class="hold-ring-fill" cx="50" cy="50" r="46" pathLength="1" /></svg>';
+document.body.appendChild(holdRing);
+const trembling = [heroStatements, heroBrand.parentNode, cosmosHint, document.getElementById("lnav")].filter(Boolean);
+
+// The cosmos can be charged only as the landing shows it at rest
+function holdable() {
+  return state.mode === "3d" && !footerOpen && !lsActive && hold.phase === "rest" &&
+    body.classList.contains("cosmos-only") && body.classList.contains("cosmos-intro") &&
+    window.scrollY < pitchTop() * 0.2;
+}
+function holdStart(x, y, id) {
+  hold.on = true; hold.auto = false; hold.t = 0; hold.x = x; hold.y = y; hold.id = id;
+}
+function holdEnd() {
+  if (!hold.on) return;
+  if (hold.t >= HOLD_WAIT) hold.swallow = true;
+  hold.on = false;
+  // a quick press on the hint itself: say what it wants
+  if (hold.t < HOLD_WAIT && hold.fromHint) nudge();
+  hold.fromHint = false;
+}
+function nudge() {
+  document.querySelectorAll(".hold-hint").forEach((h) => {
+    h.classList.remove("is-nudged");
+    void h.offsetWidth;
+    h.classList.add("is-nudged");
+  });
+}
+// Down to the waitlist; from the keyboard, the email field then takes the focus
+function goWaitlist() {
+  const fromKey = hold.fromKey; hold.fromKey = false;
+  openFooter();
+  if (fromKey) setTimeout(() => {
+    const f = document.querySelector("#waitlist .wl-input");
+    if (f && f.offsetParent !== null) f.focus({ preventScroll: true });
+  }, 900);
+}
+// Charge and break by itself: the keyboard's way in, and every link here
+function holdAuto() {
+  if (!holdable() || !motionOK) { goWaitlist(); return; }
+  hold.on = false; hold.auto = true;
+  const r = document.querySelector('html[data-hero-layout="side"] .hero-actions .hold-hint, html:not([data-hero-layout="side"]) .cosmos-hint .hold-hint');
+  const box = r ? r.getBoundingClientRect() : { left: lsVW / 2, top: lsVH / 2, width: 0, height: 0 };
+  hold.x = box.left + box.width / 2; hold.y = box.top + box.height / 2;
+}
+
+window.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 || !holdable()) return;
+  const t = e.target;
+  if (!t.closest || !t.closest("#canvas-wrap")) return;
+  const onHint = t.closest(".hold-hint");
+  if (!onHint && t.closest("a, button, input, textarea, select, label, summary")) return;
+  hold.fromHint = !!onHint;
+  holdStart(e.clientX, e.clientY, e.pointerId);
+});
+window.addEventListener("pointermove", (e) => {
+  if (!hold.on || e.pointerId !== hold.id) return;
+  if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 14) { hold.on = false; hold.fromHint = false; }
+});
+window.addEventListener("pointerup", holdEnd);
+window.addEventListener("pointercancel", () => { hold.on = false; hold.fromHint = false; });
+window.addEventListener("blur", () => { hold.on = false; });
+// a long press must not open the system's menu or select the words
+window.addEventListener("contextmenu", (e) => { if (hold.on || hold.c > 0) e.preventDefault(); });
+document.querySelectorAll(".hold-hint").forEach((h) => {
+  h.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (e.detail === 0) { hold.fromKey = true; holdAuto(); } // Enter, Space or a screen reader
+  });
+});
+
+// Shards: made at the first break, thrown from points on the rings
+const shards = [];
+function makeShards() {
+  if (shards.length) return;
+  const gold = porcelainMat(CREAM_DEEP, 0.3);
+  const pastels = [PASTEL_STAR, PASTEL_IFO, PASTEL_CASTLES, PASTEL_EDU, PASTEL_ZONES].map((c) => porcelainMat(c, 0.4));
+  for (let i = 0; i < 64; i++) {
+    const sliver = i % 3 === 0;
+    const geo = sliver
+      ? new THREE.BoxGeometry(0.025, 0.025, 0.25 + Math.random() * 0.45)
+      : new THREE.TetrahedronGeometry(0.06 + Math.random() * 0.11);
+    const m = new THREE.Mesh(geo, sliver ? gold : pastels[i % pastels.length]);
+    m.visible = false;
+    m.userData = {
+      from: new THREE.Vector3(), dir: new THREE.Vector3(), dist: 0,
+      axis: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(),
+      turn: (1 + Math.random() * 2) * (Math.random() < 0.5 ? -1 : 1),
+    };
+    scene.add(m);
+    shards.push(m);
+  }
+}
+function aimShards() {
+  shards.forEach((m) => {
+    const o = orbits[Math.floor(Math.random() * orbits.length)];
+    const a = Math.random() * Math.PI * 2;
+    o.pivot.updateMatrixWorld();
+    m.userData.from.set(o.def.radius * Math.cos(a), o.def.radius * Math.sin(a), 0).applyMatrix4(o.pivot.matrixWorld);
+    m.userData.dir.copy(m.userData.from).normalize()
+      .add(tmpVec.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(1.2))
+      .normalize();
+    if (m.userData.dir.z < 0) m.userData.dir.z *= -0.6; // more of them toward the viewer
+    m.userData.dist = 2.5 + Math.random() * 7;
+  });
+}
+
+// The pale wave that leaves the star as it breaks
+const wave = new THREE.Mesh(
+  new THREE.RingGeometry(0.96, 1, 128),
+  new THREE.MeshBasicMaterial({ color: 0xfffaf1, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })
+);
+wave.visible = false;
+scene.add(wave);
+
+function blast() {
+  hold.on = false; hold.auto = false; hold.swallow = true;
+  if (!motionOK) { hold.c = 0; goWaitlist(); return; }
+  makeShards();
+  aimShards();
+  hold.phase = "out"; hold.bt = 0; hold.seenOpen = false; hold.wave = 0.001; hold.kick = 1;
+  orbits.forEach((o) => { o.ring.visible = false; o.segs.forEach((g) => { g.visible = true; }); });
+  shards.forEach((m) => { m.visible = true; });
+  body.classList.add("hold-broken");
+  if (navigator.vibrate) { try { navigator.vibrate(35); } catch (err) { /* not offered */ } }
+  // Let the break be seen before the page goes down to the waitlist; from
+  // the keyboard, the email field then takes the focus
+  // the break is seen before the page goes down
+  setTimeout(goWaitlist, 820);
+}
+function reassemble() {
+  hold.phase = "back"; hold.bt = 0;
+  body.classList.remove("hold-broken");
+}
+
+const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const holdSpin = new THREE.Quaternion();
+
+// Each frame, before the scene's own motion: the charge, and the break
+function holdFrame(dt) {
+  // Charge: rises while held (after the wait) or by itself, falls back when let go
+  if (hold.on) {
+    hold.t += dt;
+    if (hold.t >= HOLD_WAIT) hold.c = Math.min(1, hold.c + dt / HOLD_FULL);
+    if (!holdable()) hold.on = false;
+  } else if (hold.auto) {
+    hold.c = Math.min(1, hold.c + dt / HOLD_AUTO);
+  } else {
+    hold.c = Math.max(0, hold.c - dt * 1.6);
+  }
+  if (hold.c >= 1 && hold.phase === "rest" && (hold.on || hold.auto)) blast();
+  const c = hold.phase === "rest" ? hold.c : 0;
+  hold.k = c * c * (3 - 2 * c);
+  if (hold.phase !== "rest") hold.c = 0;
+
+  // The ring round the pointer, and the hint's line
+  document.documentElement.style.setProperty("--hold", hold.c.toFixed(3));
+  holdRing.style.opacity = hold.c > 0.001 ? "1" : "0";
+  if (hold.c > 0.001) holdRing.style.transform = `translate3d(${hold.x}px, ${hold.y}px, 0)`;
+
+  // The page trembles with the charge
+  const amp = motionOK ? 2.4 * hold.k : 0;
+  const now = performance.now() * 0.001;
+  trembling.forEach((el, i) => {
+    el.style.translate = amp > 0.02
+      ? `${(Math.sin(now * 61 + i * 1.7) * amp).toFixed(2)}px ${(Math.cos(now * 47 + i * 2.3) * amp * 0.7).toFixed(2)}px`
+      : "";
+  });
+
+  // The break: out fast, then drifting; back together when the visitor returns
+  if (hold.phase === "out") {
+    hold.bt += dt;
+    hold.b = easeOutExpo(Math.min(1, hold.bt / 1.8));
+    if (footerOpen) hold.seenOpen = true;
+    if (hold.seenOpen && !footerOpen && window.scrollY < pitchTop() * 0.12) reassemble();
+  } else if (hold.phase === "back") {
+    hold.bt += dt;
+    hold.b = 1 - easeInOutCubic(Math.min(1, hold.bt / 1.4));
+    if (hold.b <= 0) {
+      hold.b = 0; hold.phase = "rest";
+      orbits.forEach((o) => { o.ring.visible = true; o.segs.forEach((g) => { g.visible = false; }); });
+      shards.forEach((m) => { m.visible = false; });
+    }
+  }
+  if (hold.phase !== "rest") {
+    const b = hold.b, tumble = b * Math.PI + (hold.phase === "out" ? hold.bt * 0.25 * b : 0);
+    orbits.forEach((o) => {
+      o.segs.forEach((g) => {
+        const u = g.userData.blast;
+        g.position.copy(u.home).addScaledVector(u.dir, u.dist * b);
+        g.quaternion.copy(u.base).multiply(holdSpin.setFromAxisAngle(u.axis, u.turn * tumble));
+      });
+      o.planet.position.set(o.def.radius + o.fling * b, 0, o.lift * b);
+    });
+    shards.forEach((m) => {
+      const u = m.userData;
+      m.position.copy(u.from).addScaledVector(u.dir, u.dist * b);
+      m.quaternion.setFromAxisAngle(u.axis, u.turn * tumble * 1.6);
+      const s = Math.min(1, b * 5);
+      m.scale.set(s, s, s);
+    });
+  } else {
+    orbits.forEach((o) => { if (o.planet.position.x !== o.def.radius) o.planet.position.set(o.def.radius, 0, 0); });
+  }
+
+  // The wave, and the camera's kick
+  if (hold.wave > 0) {
+    hold.wave += dt / 0.9;
+    const w = Math.min(1, hold.wave);
+    wave.visible = w < 1;
+    wave.scale.setScalar(STAR_RADIUS * (1.05 + 9 * easeOutExpo(w)));
+    wave.material.opacity = 0.75 * (1 - w);
+    wave.lookAt(camera.position);
+    if (w >= 1) hold.wave = 0;
+  }
+  hold.kick = Math.max(0, hold.kick - dt * 1.8);
 }
 
 // ── Loading screen ────────────────────────────────────────────────────────────
@@ -983,7 +1246,7 @@ document.addEventListener("click", (ev) => {
   ev.preventDefault();
   navbar.classList.remove("menu-open");
   if (link.getAttribute("href") === "#letter") fadeInLoadingScreen(() => toLetter());
-  else if (state.mode === "3d") openFooter();
+  else if (state.mode === "3d") holdAuto();
   else fadeInLoadingScreen(() => { snapTo3D(); openFooter(true); }, waitlistZoom);
 });
 
@@ -1231,9 +1494,11 @@ function animate() {
   const eased    = easeInOut(state.t);
   const p1e      = easeInOut(state.expansionP1);
 
-  // Constant circular orbiting
+  holdFrame(dt);
+
+  // Constant circular orbiting, quickening as the hold charges
   orbits.forEach((o) => {
-    o.angle += o.def.speed * dt;
+    o.angle += o.def.speed * dt * (1 + 6 * hold.k);
     o.rotator.rotation.z = o.angle;
     o.planet.rotation.y += 0.08 * dt;
   });
@@ -1251,7 +1516,8 @@ function animate() {
     o.pivot.rotation.z = lerp(rz, 0, eased);
     const s  = lerp(1, o.def.radius2D / o.def.radius, eased);
     const ex = lerp(1, o.def.ellipseX,                eased);
-    o.pivot.scale.set(s * ex * expF * revealMul, s * expF * revealMul, s * expF * revealMul);
+    const gather = 1 - 0.16 * hold.k; // drawn in toward the star as it charges
+    o.pivot.scale.set(s * ex * expF * revealMul * gather, s * expF * revealMul * gather, s * expF * revealMul * gather);
 
     // Rings and planets stay opaque until the expansion fades them out
     for (const m of [o.ring.material, o.planet.material]) {
@@ -1270,7 +1536,7 @@ function animate() {
   });
 
   // Star: shrinks as expansion progresses, then drifts to a flower centre once tiny
-  const pulse      = 1 + Math.sin(performance.now() * 0.0011) * 0.01;
+  const pulse      = (1 + Math.sin(performance.now() * (0.0011 + 0.012 * hold.k)) * (0.01 + 0.025 * hold.k)) * (1 + 0.1 * hold.k + 0.18 * hold.kick * hold.kick);
   const starShrink = lerp(1, 0.04, p1e);
   const navOn = state.mode === "3d" && !footerOpen; // the landing's navigation shows
   const starTarget = ((state.hoverStar && (state.mode === "3d" || state.mode === "2d")) || (navOn && state.navSphere === "star") ? 1.1 : pulse) * starShrink;
@@ -1283,6 +1549,12 @@ function animate() {
   star.material.color.copy(PASTEL_STAR_COLOR).lerp(WHITE_COLOR, p1e);
   star.material.emissive.copy(BLACK_COLOR).lerp(WHITE_COLOR, p1e);
   star.material.emissiveIntensity = p1e * 0.2;
+  // warming as the hold charges, and a flash as it breaks
+  const glow = Math.max(hold.k * 0.5, hold.kick * hold.kick * 0.9) * (1 - p1e);
+  if (glow > 0.001) {
+    star.material.emissive.setRGB(1, 0.86, 0.68);
+    star.material.emissiveIntensity = glow;
+  }
   star.material.roughness = lerp(0.38, 0.2, p1e);
 
   orbits.forEach((o) => {
@@ -1319,8 +1591,18 @@ function animate() {
     const amp = 0.5 * (1 - eased);
     camera.position.x += camDrift.x * amp;
     camera.position.y += -camDrift.y * amp * 0.55;
+    // the hold's tremor, and the break's jolt
+    const shake = 0.05 * hold.k + 0.35 * hold.kick * hold.kick;
+    if (shake > 0.001) {
+      const tt = performance.now() * 0.001;
+      camera.position.x += Math.sin(tt * 53) * shake;
+      camera.position.y += Math.cos(tt * 41) * shake * 0.8;
+    }
   }
   camera.lookAt(LOOK_AT);
+  // drawn a little closer as it charges; thrown back as it breaks
+  const zoom = 1 + 0.05 * hold.k - 0.08 * hold.kick * hold.kick;
+  if (Math.abs(camera.zoom - zoom) > 0.0005) { camera.zoom = zoom; camera.updateProjectionMatrix(); }
 
   // Zoom: smoothly lerp FOV toward target (in 3D, and while moving to or from 2D)
   if ((state.mode === "3d" || state.mode === "transitioning") && Math.abs(camera.fov - targetFov) > 0.01) {

@@ -12,7 +12,7 @@
   var JOIN = "Join the waitlist";
   var LABEL = { started: "Continue the questionnaire", done: "You’re on the list" };
   // Buttons and pills with no arrow of their own take one while it continues
-  var BARE = ".nav-cta, .lnav-join, .hint-join";
+  var BARE = ".nav-cta, .lnav-join";
 
   function where() {
     try {
@@ -27,7 +27,7 @@
   var spots = null;
   function find() {
     spots = [];
-    document.querySelectorAll('a[href$="#waitlist"], .hint-join').forEach(function (el) {
+    document.querySelectorAll('a[href$="#waitlist"]').forEach(function (el) {
       var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (var n = walk.nextNode(); n; n = walk.nextNode()) {
         if (n.nodeValue.indexOf(JOIN) >= 0) {

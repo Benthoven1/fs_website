@@ -461,54 +461,24 @@ body.cosmos-only canvas#cosmos { touch-action: pan-y; }
 
 body.mode-2d .cosmos-hint { opacity: 0; }
 
-/* "Click a sphere | Join the waitlist": the second opens the waitlist */
+/* "Click a sphere | Hold to begin": the second is the hold's hint (js/main.js) */
 .cosmos-hint p { margin: 0; }
 .hint-sep { margin: 0 0.9em; opacity: 0.7; }
-.hint-join {
-  pointer-events: auto;
-  padding: 8px 2px;
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--clay-deep);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-.hint-join:hover { color: var(--ink); }
-body.mode-2d .hint-join,
-body.footer-open .hint-join { pointer-events: none; }
 
-/* Wide screens: the button stands in the lead, so the hint is "Click a
+/* Wide screens: the hint stands in the lead, so the foot is "Click a
    sphere to explore" over the arrow, a quiet cue that the page goes on */
 html[data-hero-layout="side"] .hint-sep,
-html[data-hero-layout="side"] .hint-join { display: none; }
+html[data-hero-layout="side"] .cosmos-hint .hold-hint { display: none; }
 
-/* Narrow screens: "Tap a sphere", and under it the waitlist button */
+/* Narrow screens: "Tap a sphere", and under it the hold */
 html:not([data-hero-layout="side"]) .cosmos-hint p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;            /* room for the button's orbit (js/cta.js) */
-  padding-bottom: 16px;
+  gap: 14px;
 }
 html:not([data-hero-layout="side"]) .hint-sep,
 html:not([data-hero-layout="side"]) .hint-down { display: none; }
-html:not([data-hero-layout="side"]) .hint-join {
-  position: relative;
-  isolation: isolate;
-  padding: 13px 26px;
-  border-radius: 999px;
-  color: #fbf8f3;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-decoration: none;
-  transition: transform 0.18s var(--ease-out);
-}
-html:not([data-hero-layout="side"]) .hint-join:hover { color: #fbf8f3; }
-html:not([data-hero-layout="side"]) .hint-join:active { transform: scale(0.97); }
 html:not([data-hero-layout="side"]) .cosmos-hint { opacity: 1; }
 html:not([data-hero-layout="side"]) .hint-tap { opacity: 0.7; }
 body.mode-2d .cosmos-hint { opacity: 0 !important; }
@@ -1531,9 +1501,7 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   text-wrap: balance;
 }
 
-/* The waitlist button: one filled clay pill, the only one on the landing.
-   Its fill is a layer of its own (::before), so the far half of its orbit
-   (js/cta.js) can pass between the fill and the page */
+/* The lead's foot: the hold's hint over the two terms */
 .hero-actions {
   display: flex;
   flex-direction: column;
@@ -1541,52 +1509,7 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   gap: 14px;
   margin-top: clamp(24px, 3.4vh, 36px);
 }
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 22px 14px 24px;
-  position: relative;
-  isolation: isolate;
-  border-radius: 999px;
-  color: #fbf8f3;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-decoration: none;
-  text-shadow: none;
-  pointer-events: auto;
-  touch-action: manipulation;
-  transition: transform 0.18s var(--ease-out);
-}
-.hero-cta::before,
-html:not([data-hero-layout="side"]) .hint-join::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--clay-deep);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(143, 90, 66, 0.7);
-  transition: background-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
-}
-.hero-cta svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.18s var(--ease-out);
-}
-.hero-cta:hover::before, .hero-cta:focus-visible::before,
-html:not([data-hero-layout="side"]) .hint-join:hover::before { background: #7a4b36; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 24px -10px rgba(143, 90, 66, 0.85); }
-.hero-cta:hover svg, .hero-cta:focus-visible svg { transform: translateX(3px); }
-.hero-cta:active { transform: scale(0.97); }
-.hero-cta:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
-/* Under the button, its two terms: a line each, never broken mid-term */
+/* Under the hint, its two terms: a line each, never broken mid-term */
 .hero-micro {
   margin: 0;
   padding-left: 4px;
@@ -1656,10 +1579,6 @@ html[data-hero-layout="side"] .hero-mission::before {
 body.cosmos-intro .hero-actions,
 body.cosmos-intro .hero-mission { opacity: 1; translate: none; }
 
-/* The button answers only while the landing shows it */
-body:not(.cosmos-intro) .hero-cta,
-body.mode-2d .hero-cta,
-body.footer-open .hero-cta { pointer-events: none; }
 
 /* Headline: each word rises out of its own mask at its own pace */
 .hero-statement .hw {
@@ -1855,7 +1774,6 @@ body.ls-done .ar {
 .sf-col a,
 .footer-copy,
 .cosmos-hint,
-.hint-join,
 .oak-cue,
 .fsos-cue,
 .fs-cue,
@@ -2035,60 +1953,134 @@ body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255
   #site-footer .footer-copy { flex-direction: column; font-size: 13px; }
 }
 
-/* ---------- The waitlist's orbit (js/cta.js) ----------
-   A planet of the cosmos on a gold ring around the landing's button: the
-   ring's far half behind the fill, its near half in front, and the planet
-   passing between them. The rings are the cosmos's cream-gold, deepened to
-   read against the paper */
-.orb {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1px;
-  height: 1px;
-  overflow: visible;
-  pointer-events: none;
-}
-.orb path { fill: none; stroke: #ae9a63; stroke-width: 1.4; stroke-linecap: round; }
-.orb-far { z-index: -2; }
-.orb-far path { opacity: 0.55; }
-.orb-near { z-index: 1; }
-.orb-planet {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 1;
-  width: var(--pr, 11px);
-  height: var(--pr, 11px);
-  margin: calc(var(--pr, 11px) / -2) 0 0 calc(var(--pr, 11px) / -2);
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fffdf8 0, currentColor 52%, color-mix(in srgb, currentColor 68%, #4f3f30) 100%);
-  box-shadow: 0 2px 4px -1px rgba(70, 48, 30, 0.35);
-  pointer-events: none;
-  transition: color 0.9s ease;
-  will-change: transform;
-}
-.orb-planet.is-far { z-index: -2; }
-html[data-hero-layout="side"] .hint-join .orb,
-html[data-hero-layout="side"] .hint-join .orb-planet { display: none; }
-/* Set free (js/cta.js's launch): the ring stays, the planet is gone until
-   the visitor comes back to the cosmos */
-.cta-orbit.is-launched .orb-planet { opacity: 0; transition: none; }
-.cta-orbit.is-launched .orb { animation: orb-release 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
-.cta-orbit .orb { transition: opacity 0.6s ease; }
-@keyframes orb-release {
-  from { transform: scale(1); opacity: 1; }
-  to { transform: scale(1.7); opacity: 0; }
-}
-.cta-orbit .orb-planet { transition: color 0.9s ease, opacity 0.5s ease; }
-.cta-launch {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-}
-/* Room for the ring between the button and the lines under it */
-.cta-orbit + .hero-micro { margin-top: 10px; }
 
+
+/* ---------- Hold to begin (js/main.js) ----------
+   No button: the visitor presses and holds the cosmos, a ring fills round
+   the pointer, the page trembles, and at full charge the rings break apart
+   into the waitlist. The hint says so in the lead (or at the foot on narrow
+   screens): a porcelain orb, the word, and a hairline that fills with the
+   charge (--hold, 0 to 1, set on <html> each frame) */
+.hold-hint {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 0 6px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-family: "Major Mono Display", monospace;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  line-height: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cosmos-hint .hold-hint { align-items: center; font-size: 15px; letter-spacing: 0.12em; color: var(--ink); }
+.hold-label { display: inline-flex; align-items: center; gap: 0.55em; white-space: nowrap; }
+.hold-orb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fffdf8 0, #e7dcc6 48%, #ae9a63 100%);
+  box-shadow: 0 0 0 0 rgba(174, 154, 99, 0.45), 0 2px 4px -1px rgba(70, 48, 30, 0.35);
+  transform: scale(calc(1 + var(--hold, 0) * 0.5));
+  animation: hold-breathe 2.6s ease-in-out infinite;
+}
+@keyframes hold-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(174, 154, 99, 0.45), 0 2px 4px -1px rgba(70, 48, 30, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(174, 154, 99, 0), 0 2px 4px -1px rgba(70, 48, 30, 0.35); }
+}
+/* The word follows the visitor's place in the waitlist (js/waitlist-state.js) */
+.hold-w { display: none; }
+html:not([data-waitlist="started"]):not([data-waitlist="done"]) .hold-w--new,
+html[data-waitlist="started"] .hold-w--started,
+html[data-waitlist="done"] .hold-w--done { display: inline; }
+.hold-bar {
+  position: relative;
+  align-self: stretch;
+  height: 1px;
+  background: rgba(59, 51, 47, 0.3);
+  overflow: hidden;
+}
+.hold-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ae9a63;
+  transform: scaleX(var(--hold, 0));
+  transform-origin: left center;
+}
+.hold-hint:hover .hold-bar { background: rgba(59, 51, 47, 0.4); }
+.hold-hint:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+/* A quick press on the hint: it shakes its head, "hold" */
+.hold-hint.is-nudged .hold-label { animation: hold-nudge 0.5s var(--ease-out); }
+@keyframes hold-nudge {
+  0%, 100% { translate: 0; }
+  20% { translate: -5px 0; }
+  40% { translate: 4px 0; }
+  60% { translate: -3px 0; }
+  80% { translate: 2px 0; }
+}
+body:not(.cosmos-intro) .hold-hint,
+body.mode-2d .hold-hint,
+body.footer-open .hold-hint { pointer-events: none; }
+
+/* The ring that fills round the pointer as it holds */
+.hold-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1200;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+@media (pointer: coarse) {
+  .hold-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+}
+.hold-ring svg { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg) scale(calc(1 - var(--hold, 0) * 0.25)); }
+.hold-ring circle { fill: none; stroke-width: 2.5; }
+.hold-ring-track { stroke: rgba(59, 51, 47, 0.14); }
+.hold-ring-fill {
+  stroke: #ae9a63;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--hold, 0));
+}
+
+/* The break: the words go with the rings (#hero-statements's own opacity
+   is the scroll's, so its lines fade, and the whole blurs) */
+body.hold-broken #hero-statements,
+body.hold-broken .hero-wrap,
+body.hold-broken .cosmos-hint {
+  filter: blur(6px);
+  scale: 1.06;
+  transition: opacity 0.5s var(--ease-out), filter 0.5s var(--ease-out), scale 0.6s var(--ease-out);
+}
+body.hold-broken .hero-wrap,
+body.hold-broken .cosmos-hint,
+body.hold-broken .hero-lead,
+body.hold-broken .hero-mission { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+#hero-statements { transition: filter 0.9s var(--ease), scale 0.9s var(--ease); }
+.hero-wrap { transition: opacity 0.9s var(--ease), filter 0.9s var(--ease), scale 0.9s var(--ease); }
+.hero-lead { transition: opacity 0.9s var(--ease); }
+
+/* A long press on the cosmos selects nothing and opens no menu */
+body.cosmos-only #canvas-wrap {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
