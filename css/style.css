@@ -489,24 +489,25 @@ html:not([data-hero-layout="side"]) .cosmos-hint p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 24px;            /* room for the button's orbit (js/cta.js) */
+  padding-bottom: 16px;
 }
 html:not([data-hero-layout="side"]) .hint-sep,
 html:not([data-hero-layout="side"]) .hint-down { display: none; }
 html:not([data-hero-layout="side"]) .hint-join {
+  position: relative;
+  isolation: isolate;
   padding: 13px 26px;
   border-radius: 999px;
-  background: var(--clay-deep);
   color: #fbf8f3;
   font-family: "Instrument Sans", sans-serif;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
   text-decoration: none;
-  box-shadow: 0 6px 18px -8px rgba(143, 90, 66, 0.7);
-  transition: background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+  transition: transform 0.18s var(--ease-out);
 }
-html:not([data-hero-layout="side"]) .hint-join:hover { color: #fbf8f3; background: #7a4b36; }
+html:not([data-hero-layout="side"]) .hint-join:hover { color: #fbf8f3; }
 html:not([data-hero-layout="side"]) .hint-join:active { transform: scale(0.97); }
 html:not([data-hero-layout="side"]) .cosmos-hint { opacity: 1; }
 html:not([data-hero-layout="side"]) .hint-tap { opacity: 0.7; }
@@ -1530,7 +1531,9 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   text-wrap: balance;
 }
 
-/* The waitlist button: one filled clay pill, the only one on the landing */
+/* The waitlist button: one filled clay pill, the only one on the landing.
+   Its fill is a layer of its own (::before), so the far half of its orbit
+   (js/cta.js) can pass between the fill and the page */
 .hero-actions {
   display: flex;
   flex-direction: column;
@@ -1543,8 +1546,9 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   align-items: center;
   gap: 10px;
   padding: 14px 22px 14px 24px;
+  position: relative;
+  isolation: isolate;
   border-radius: 999px;
-  background: var(--clay-deep);
   color: #fbf8f3;
   font-family: "Instrument Sans", sans-serif;
   font-size: 16px;
@@ -1552,10 +1556,20 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   letter-spacing: 0;
   text-decoration: none;
   text-shadow: none;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(143, 90, 66, 0.7);
   pointer-events: auto;
   touch-action: manipulation;
-  transition: background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+  transition: transform 0.18s var(--ease-out);
+}
+.hero-cta::before,
+html:not([data-hero-layout="side"]) .hint-join::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--clay-deep);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(143, 90, 66, 0.7);
+  transition: background-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
 }
 .hero-cta svg {
   width: 16px;
@@ -1567,7 +1581,8 @@ body.cosmos-intro .hero-wrap { opacity: 1; }
   stroke-linejoin: round;
   transition: transform 0.18s var(--ease-out);
 }
-.hero-cta:hover, .hero-cta:focus-visible { background: #7a4b36; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 24px -10px rgba(143, 90, 66, 0.85); }
+.hero-cta:hover::before, .hero-cta:focus-visible::before,
+html:not([data-hero-layout="side"]) .hint-join:hover::before { background: #7a4b36; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 24px -10px rgba(143, 90, 66, 0.85); }
 .hero-cta:hover svg, .hero-cta:focus-visible svg { transform: translateX(3px); }
 .hero-cta:active { transform: scale(0.97); }
 .hero-cta:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
@@ -2019,3 +2034,43 @@ body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255
 @media (max-width: 520px) {
   #site-footer .footer-copy { flex-direction: column; font-size: 13px; }
 }
+
+/* ---------- The waitlist's orbit (js/cta.js) ----------
+   A planet of the cosmos on a gold ring around the landing's button: the
+   ring's far half behind the fill, its near half in front, and the planet
+   passing between them. The rings are the cosmos's cream-gold, deepened to
+   read against the paper */
+.orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.orb path { fill: none; stroke: #ae9a63; stroke-width: 1.4; stroke-linecap: round; }
+.orb-far { z-index: -2; }
+.orb-far path { opacity: 0.55; }
+.orb-near { z-index: 1; }
+.orb-planet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: var(--pr, 11px);
+  height: var(--pr, 11px);
+  margin: calc(var(--pr, 11px) / -2) 0 0 calc(var(--pr, 11px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fffdf8 0, currentColor 52%, color-mix(in srgb, currentColor 68%, #4f3f30) 100%);
+  box-shadow: 0 2px 4px -1px rgba(70, 48, 30, 0.35);
+  pointer-events: none;
+  transition: color 0.9s ease;
+  will-change: transform;
+}
+.orb-planet.is-far { z-index: -2; }
+html[data-hero-layout="side"] .hint-join .orb,
+html[data-hero-layout="side"] .hint-join .orb-planet { display: none; }
+/* Room for the ring between the button and the lines under it */
+.cta-orbit + .hero-micro { margin-top: 10px; }
+
