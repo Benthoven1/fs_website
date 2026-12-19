@@ -341,14 +341,14 @@
 
         <!-- The offer, and the first form -->
         <section class="wl-sec wl-sec--lead" id="wl-start">
-          <h2 class="wl-h1" id="wl-h1"><span class="hidden-text">A legal home for your idea. The organization beneath it.</span><span aria-hidden="true">A legal home for <span class="wl-nw">your <span class="wl-rotor"><span class="wl-rotor-word is-on">idea.</span><span class="wl-rotor-word">festival.</span><span class="wl-rotor-word">research.</span><span class="wl-rotor-word">charity.</span><span class="wl-rotor-word">initiative.</span><span class="wl-rotor-word">passion.</span></span></span> <span class="wl-h1-2">The organization beneath&nbsp;it.</span></span></h2>
+          <h2 class="wl-h1" id="wl-h1"><span class="hidden-text">A legal home for your idea. The organization beneath it.</span><span aria-hidden="true">A legal home for <span class="wl-nw">your <span class="wl-rotor"><span class="wl-rotor-word is-on">idea.</span><span class="wl-rotor-word">festival.</span><span class="wl-rotor-word">premiere.</span><span class="wl-rotor-word">documentary.</span><span class="wl-rotor-word">initiative.</span><span class="wl-rotor-word">passion.</span></span></span> <span class="wl-h1-2">The organization beneath&nbsp;it.</span></span></h2>
           <script>
             // Before first paint: the noun turns over (waitlist.js) unless ?for=
             // fixes it to match the post that sent the visitor; ?v=b shows the
             // letter's line instead (the playbook's headline test).
             (function () {
               var p = new URLSearchParams(location.search);
-              var nouns = { festival: "festival", research: "research program", community: "community project",
+              var nouns = { festival: "festival", research: "science project", science: "science project", community: "community project",
                             arts: "arts project", education: "educational program", film: "film" };
               var f = p.get("for"), h = document.getElementById("wl-h1");
               if (p.get("v") === "b") h.textContent = "An institution can be one person with a vision.";
@@ -529,7 +529,7 @@
               </details>
               <details name="pt-faq">
                 <summary>Who decides what happens?</summary>
-                <div class="pt-faq-a"><p>You do. Nothing is signed, spent or submitted without your yes.</p></div>
+                <div class="pt-faq-a"><p>You lead the work and make its creative decisions, and nothing goes out in your project&rsquo;s name without your yes. As its legal home, Mulvium approves each expense and signs each contract, so every dollar stays with the project&rsquo;s charitable purpose.</p></div>
               </details>
               <details name="pt-faq">
                 <summary>Is there software to learn?</summary>
@@ -537,7 +537,7 @@
               </details>
               <details name="pt-faq">
                 <summary>How does my project raise money?</summary>
-                <div class="pt-faq-a"><p>Patrons give to it through Mulvium. Mulvium helps you reach them, drafting appeals and sponsorship tiers for your approval.</p></div>
+                <div class="pt-faq-a"><p>Patrons give to it through Mulvium. Mulvium helps you reach them, drafting appeals and grant applications for your approval.</p></div>
               </details>
               <details name="pt-faq">
                 <summary>What does it cost?</summary>
@@ -549,7 +549,14 @@
               </details>
               <details name="pt-faq">
                 <summary>Is my idea a fit?</summary>
-                <div class="pt-faq-a"><p>If it serves the public, likely: charitable, educational, artistic or scientific work, based in the US. No track record is needed. Mulvium isn&rsquo;t for private profit or political campaigns.</p></div>
+                <div class="pt-faq-a"><p>If it serves the public, likely. Mulvium sponsors four kinds of work:</p>
+                  <ul>
+                    <li><strong>Help for people in need</strong>, such as relief for neighbors who are poor, struggling or isolated.</li>
+                    <li><strong>New work in the arts</strong>: performance, visual art, film and writing, made for the public to see.</li>
+                    <li><strong>Science for everyone</strong>, through live events, exhibitions and research the community takes part in.</li>
+                    <li><strong>Public learning</strong> in history, the humanities, civic life and practical skills, through lectures, workshops, books, documentaries and online courses.</li>
+                  </ul>
+                  <p>Projects are based in the US, and no track record is needed. Mulvium doesn&rsquo;t run schools, award degrees or buy property, and it isn&rsquo;t for private profit, political campaigns or lobbying.</p></div>
               </details>
               <details name="pt-faq">
                 <summary>Who sees what I share?</summary>
@@ -674,14 +681,12 @@
         </fieldset>
         <fieldset class="wl-step" data-q="field" hidden>
           <legend><span class="wl-count">3 of 5</span>Its field, and its form</legend>
-          <p class="wl-step-hint">Pick a field.</p>
+          <p class="wl-step-hint">Mulvium sponsors four kinds of work. Pick the closest.</p>
           <div class="wl-choices wl-choices--plain" data-name="field" data-mode="one">
-            <button type="button" data-a="arts" aria-pressed="false">Arts and culture</button>
-            <button type="button" data-a="education" aria-pressed="false">Education</button>
-            <button type="button" data-a="environment" aria-pressed="false">Environment</button>
-            <button type="button" data-a="science" aria-pressed="false">Science and research</button>
-            <button type="button" data-a="community" aria-pressed="false">Community</button>
-            <button type="button" data-a="human-services" aria-pressed="false">Human services</button>
+            <button type="button" data-a="relief" aria-pressed="false">Help for people in need</button>
+            <button type="button" data-a="arts" aria-pressed="false">New work in the arts</button>
+            <button type="button" data-a="science" aria-pressed="false">Science for everyone</button>
+            <button type="button" data-a="education" aria-pressed="false">Public learning</button>
             <button type="button" data-a="other" aria-pressed="false">Something else</button>
           </div>
           <p class="wl-step-hint">And its form. Choose one or more.</p>
@@ -689,11 +694,9 @@
             <button type="button" data-a="festival" aria-pressed="false">Festival</button>
             <button type="button" data-a="event" aria-pressed="false">Event or series</button>
             <button type="button" data-a="program" aria-pressed="false">Program or service</button>
-            <button type="button" data-a="research" aria-pressed="false">Research</button>
-            <button type="button" data-a="school" aria-pressed="false">School or education</button>
-            <button type="button" data-a="publication" aria-pressed="false">Publication or media</button>
-            <button type="button" data-a="venue" aria-pressed="false">Venue or facility</button>
-            <button type="button" data-a="campaign" aria-pressed="false">Campaign or advocacy</button>
+            <button type="button" data-a="performance" aria-pressed="false">Performance or exhibition</button>
+            <button type="button" data-a="course" aria-pressed="false">Course or workshop</button>
+            <button type="button" data-a="publication" aria-pressed="false">Publication, film or media</button>
             <button type="button" data-a="other" aria-pressed="false">Something else</button>
           </div>
           <div class="wl-step-nav">

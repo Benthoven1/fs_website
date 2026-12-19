@@ -481,7 +481,7 @@ html.pt-js .pt-vision[data-pt] { opacity: 1; translate: none; }
   .pt-faq-col { position: relative; width: 100%; max-width: 760px; display: flex; flex-direction: column; }
   .pt-faq { text-align: left; }
   .pt-faq summary { padding: 22px 0; font-size: 24px; }
-  .pt-faq-a p { font-size: 19px; }
+  .pt-faq-a p, .pt-faq-a ul { font-size: 19px; }
 
   /* The close: the founder's word, the signature, the form, one line */
   #waitlist .wl-sec--close { padding-bottom: 80px; }

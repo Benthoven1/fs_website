@@ -50,7 +50,7 @@ be announced.
   beside it as thought bubbles, alternately right and left (on wide screens
   those by the two forms and the questions sit in the margin beside them),
   each linking to the letter in its own words.
-  `?for=festival|research|community|arts|education|film` fixes the headline's
+  `?for=festival|science|community|arts|education|film` fixes the headline's
   noun; `?v=b` shows the letter's line instead. Each email is checked: the
   page offers a fix for a mistyped domain (`suggest` in the config), and the
   back end refuses domains that take no mail and throwaway inboxes. The back
