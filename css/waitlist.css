@@ -678,6 +678,9 @@ body:not(.cosmos-only) .wl-drawer { display: none; }
 .pt-faq-a { padding: 0 40px 22px 0; }
 .pt-faq-a p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
 .pt-faq-a a { white-space: nowrap; }
+.pt-faq-a ul { margin: 10px 0 12px; padding-left: 1.1em; font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
+.pt-faq-a li + li { margin-top: 6px; }
+.pt-faq-a strong { font-weight: 600; color: var(--ink); }
 .pt-faq details[open] .pt-faq-a { animation: pt-faq-in 0.32s var(--ease-out, ease); }
 @keyframes pt-faq-in { from { opacity: 0; translate: 0 -4px; } }
 @media (prefers-reduced-motion: reduce) {

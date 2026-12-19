@@ -674,7 +674,10 @@ function setOpen(open) {
   }
 }
 
-// The cosmos's drift, from where the page is scrolled
+// The cosmos's drift, from where the page is scrolled. Where the browser
+// can tie an animation to the scroll, css/style.css (cosmos-drift) moves it
+// on the compositor, in step with the page; here only as a fallback.
+const cssDrift = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
 function paintLift() {
   if (!drawer) return;
   if (!body.classList.contains("cosmos-only")) {
@@ -684,7 +687,7 @@ function paintLift() {
     return;
   }
   const top = pitchTop(), y = Math.max(0, Math.min(window.scrollY, top));
-  canvasWrap.style.transform = y > 0 ? `translate3d(0, ${(-y * 0.55).toFixed(1)}px, 0)` : "";
+  if (!cssDrift) canvasWrap.style.transform = y > 0 ? `translate3d(0, ${(-y * 0.55).toFixed(1)}px, 0)` : "";
   cosmosCovered = window.scrollY >= top;
   setOpen(window.scrollY >= top * 0.5);
 }

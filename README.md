@@ -20,7 +20,9 @@ be announced.
   wordmark and the button at the foot. The landing is one ordinary page: the
   cosmos is fixed, and the pitch lies one screen below it in the flow, so the
   browser's own scroll (wheel, trackpad, touch, keys) carries it up over the
-  cosmos, which drifts up behind it at a little over half the pace. Nothing
+  cosmos, which drifts up behind it at a little over half the pace (a CSS
+  scroll-driven animation on the compositor, so it moves in step with the
+  page; `js/main.js` drives it only where that is unsupported). Nothing
   snaps or eases; Escape and the arrow at the pitch's top scroll back up.
   Pinching (or ctrl/⌘ + wheel) zooms, within limits. The home page's address
   is the site's root (`mulvium.org/`): every link to it says `../../` or `/`,
@@ -48,7 +50,7 @@ be announced.
   beside it as thought bubbles, alternately right and left (on wide screens
   those by the two forms and the questions sit in the margin beside them),
   each linking to the letter in its own words.
-  `?for=festival|research|community|arts|education|film` fixes the headline's
+  `?for=festival|science|community|arts|education|film` fixes the headline's
   noun; `?v=b` shows the letter's line instead. Each email is checked: the
   page offers a fix for a mistyped domain (`suggest` in the config), and the
   back end refuses domains that take no mail and throwaway inboxes. The back

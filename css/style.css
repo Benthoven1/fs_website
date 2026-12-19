@@ -321,6 +321,25 @@ body.cosmos-only #canvas-wrap {
   z-index: 3;
 }
 
+/* As the pitch scrolls up over it, the cosmos drifts up at 0.55 of the
+   scroll's pace, until the pitch (one screen down) covers it. Driven by the
+   scroll itself on the compositor, so it moves in the same frame as the
+   page, as smoothly; where scroll-driven animations aren't supported,
+   js/main.js (paintLift) moves it instead. */
+@supports (animation-timeline: scroll()) {
+  body.cosmos-only #canvas-wrap {
+    will-change: transform;
+    animation: cosmos-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+    animation-range: 0 100svh;
+  }
+}
+@keyframes cosmos-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -55vh, 0); transform: translate3d(0, -55svh, 0); }
+}
+
 /* Once the Three.js 3D→2D transition completes, fix the canvas so it
    stays in place while scroll drives the expansion sequence. Explicit
    stable height prevents address-bar resize events from reflowing the canvas. */
