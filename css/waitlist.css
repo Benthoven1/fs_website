@@ -185,7 +185,8 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   height: 4px;
   background: linear-gradient(90deg, var(--q-star), var(--q-green), var(--q-teal), var(--q-blue), var(--q-rose));
 }
-.wl-panel { scroll-margin-top: 24px; }
+/* Clear of the floating navbar when scrolled to */
+.wl-panel, .wl-verify { scroll-margin-top: calc(var(--nav-h) + 36px); }
 .wl-panel-title, .wl-verify-title {
   margin: 0;
   font-weight: 600;

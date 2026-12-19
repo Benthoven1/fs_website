@@ -2071,6 +2071,24 @@ body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255
 .orb-planet.is-far { z-index: -2; }
 html[data-hero-layout="side"] .hint-join .orb,
 html[data-hero-layout="side"] .hint-join .orb-planet { display: none; }
+/* Set free (js/cta.js's launch): the ring stays, the planet is gone until
+   the visitor comes back to the cosmos */
+.cta-orbit.is-launched .orb-planet { opacity: 0; transition: none; }
+.cta-orbit.is-launched .orb { animation: orb-release 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.cta-orbit .orb { transition: opacity 0.6s ease; }
+@keyframes orb-release {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+.cta-orbit .orb-planet { transition: color 0.9s ease, opacity 0.5s ease; }
+.cta-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
 /* Room for the ring between the button and the lines under it */
 .cta-orbit + .hero-micro { margin-top: 10px; }
 
