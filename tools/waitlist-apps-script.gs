@@ -37,9 +37,11 @@
 var NOTIFY = "hello@mulvium.org";   // who hears of each new person on the list
 var REPLY_TO = "hello@mulvium.org"; // where replies to the welcome go
 var SITE = "https://mulvium.org";
-// The signature in the welcome. WebP shows in Gmail and Apple Mail; for
-// Outlook, put a PNG of it on the site and point this at that.
-var SIGNATURE = SITE + "/signature.webp";
+// The signature in the welcome: a PNG with no transparency, the ink on the
+// card's own paper (#f7f5f1), so it shows in every mail app. (The site's
+// signature.webp is ink on transparency; Gmail's image proxy and some mail
+// apps drop transparency, which turns it into a solid black bar.)
+var SIGNATURE = SITE + "/email/signature.png";
 var WAIT_MINUTES = 20;
 // Confirm each email with an emailed code before it joins (see above)
 var CODE = false;
@@ -338,7 +340,7 @@ function welcome(to, name) {
     '<p style="' + p + '">Mulvium gives a public-benefit project a legal home and builds the organization beneath it. We&rsquo;ll let you know when submissions open.</p>' +
     '<p style="' + p + '">If you&rsquo;re passionate about building, send us an email at <a href="mailto:' + REPLY_TO + '" style="color:#8f5a42;">' + REPLY_TO + '</a>. We would love to connect and bring your vision to life!</p>' +
     '<p style="' + p + 'margin-bottom:4px;font-style:italic;">Symphonically yours,</p>' +
-    '<img src="' + SIGNATURE + '" width="210" alt="Benjamin T. Rossen" style="display:block;width:210px;height:auto;margin:0 0 4px -42px;border:0;">' +
+    '<img src="' + SIGNATURE + '" width="133" height="37" alt="Benjamin T. Rossen" style="display:block;width:133px;height:auto;margin:6px 0 8px;border:0;">' +
     '<p style="' + p + 'margin:0;color:#1b1613;">Benjamin T. Rossen</p>' +
     '<p style="' + p + 'margin:0 0 30px;font-size:17px;">Founder, Mulvium</p>' +
     '</td></tr>' +
