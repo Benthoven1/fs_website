@@ -6,6 +6,14 @@ Operating System of the for-profit arm, which builds an institution and, with PR
 every project, makes it known), Oak, and a fourth to
 be announced.
 
+## Publishing
+
+Every page links its own stylesheets and scripts with a version tag
+(`css/style.css?v=20261222`). Browsers keep the site's files for ten
+minutes, so without it a fresh page can arrive with a stylesheet saved from
+the last version. When a release changes CSS or JS, bump the tag on every
+page in one go (search the HTML for `?v=`).
+
 ## Structure
 
 - `index.html` — landing page. A 3D clay-colored solar system on paper: the star is
