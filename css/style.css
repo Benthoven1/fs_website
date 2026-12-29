@@ -2020,9 +2020,6 @@ body.cosmos-only.cosmos-intro:not(.footer-open):not(.lnav-classic) .lnav::after 
   text-align: left;
   color: var(--ink-soft);
 }
-/* Mulvium's tax status, on a line of its own above the copyright */
-#site-footer .footer-copy .sf-status { flex: 1 0 100%; color: var(--ink); font-weight: 500; }
-body.night-mode #site-footer .footer-copy .sf-status { color: #f5f2ec; }
 #site-footer .footer-copy a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 #site-footer .footer-copy a:hover { color: var(--clay-deep); }
 body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255, 0.2); }
