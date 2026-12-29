@@ -2029,3 +2029,6 @@ body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255
 @media (max-width: 520px) {
   #site-footer .footer-copy { flex-direction: column; font-size: 13px; }
 }
+
+/* "501(c)(3)" never breaks across lines */
+.nb { white-space: nowrap; }

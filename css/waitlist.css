@@ -887,3 +887,6 @@ html.wl-js .wl-bubble.is-in .wl-cloud > * { opacity: 1; translate: none; }
 .pk-card figcaption { margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); }
 .pk-card strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
 .pk-dl { display: block; font-size: 15px; }
+
+/* "501(c)(3)" never breaks across lines */
+.nb { white-space: nowrap; }
