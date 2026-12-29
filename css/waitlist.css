@@ -146,7 +146,7 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 }
 .wl-micro a { margin-left: 0.4em; }
 /* Mulvium's tax status leads the terms, on its own line */
-.wl-micro strong { display: block; font-weight: 600; color: var(--ink); }
+.wl-micro strong { display: block; font-weight: 600; color: var(--ink); text-wrap: balance; }
 
 /* A suggestion for a mistyped domain, under the email field */
 .wl-suggest { margin: 6px 0 0; font-size: 17px; color: var(--ink-soft); }

@@ -16,7 +16,8 @@ page in one go (search the HTML for `?v=`).
 
 ## Tax status
 
-Mulvium's 501(c)(3) status is pending with the IRS, and the site says so
+Mulvium exists as a nonprofit organization and its 501(c)(3) status is
+pending with the IRS, and the site says so
 wherever it speaks of sponsorship, gifts or joining. When the IRS decides,
 search the repository for `501(c)(3)` and update every mention: the hero's
 terms and hint, both waitlist forms, the thank-you, the FAQ, "How it works",

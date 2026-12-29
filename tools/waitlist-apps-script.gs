@@ -338,7 +338,7 @@ function welcome(to, name) {
     '<p style="' + p + 'color:#1b1613;font-size:21px;">' + esc(hello) + '</p>' +
     '<p style="' + p + '">Thank you for joining the Mulvium waitlist.</p>' +
     '<p style="' + p + '">Mulvium gives a public-benefit project a legal home and builds the organization beneath it. We&rsquo;ll let you know when submissions open.</p>' +
-    '<p style="' + p + '">Mulvium&rsquo;s 501(c)(3) status is pending with the IRS. We aren&rsquo;t open yet, and we accept no gifts for now.</p>' +
+    '<p style="' + p + '">Mulvium is a nonprofit, and its 501(c)(3) status is pending with the IRS. We aren&rsquo;t open yet, and we accept no gifts for now.</p>' +
     '<p style="' + p + '">If you&rsquo;re passionate about building, send us an email at <a href="mailto:' + REPLY_TO + '" style="color:#8f5a42;">' + REPLY_TO + '</a>. We would love to connect and bring your vision to life!</p>' +
     '<p style="' + p + 'margin-bottom:4px;font-style:italic;">Symphonically yours,</p>' +
     '<img src="' + SIGNATURE + '" width="133" height="37" alt="Benjamin T. Rossen" style="display:block;width:133px;height:auto;margin:6px 0 8px;border:0;">' +
@@ -361,7 +361,7 @@ function welcome(to, name) {
       "",
       "Mulvium gives a public-benefit project a legal home and builds the organization beneath it. We'll let you know when submissions open.",
       "",
-      "Mulvium's 501(c)(3) status is pending with the IRS. We aren't open yet, and we accept no gifts for now.",
+      "Mulvium is a nonprofit, and its 501(c)(3) status is pending with the IRS. We aren't open yet, and we accept no gifts for now.",
       "",
       "If you're passionate about building, send us an email at " + REPLY_TO + ". We would love to connect and bring your vision to life!",
       "",
