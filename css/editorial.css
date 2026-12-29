@@ -57,6 +57,20 @@
   margin: 0 0 44px;
 }
 
+/* Mulvium's tax status, under the lede */
+.fs-status {
+  max-width: 38em;
+  margin: -16px 0 44px;
+  padding: 14px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.fs-status strong { display: block; font-weight: 600; color: var(--ink); }
+
 /* Numerals in lining figures, so they sit level with capitals */
 .fs-list li::before { font-variant-numeric: lining-nums; }
 
