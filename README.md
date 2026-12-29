@@ -9,21 +9,21 @@ be announced.
 ## Publishing
 
 Every page links its own stylesheets and scripts with a version tag
-(`css/style.css?v=20261229`). Browsers keep the site's files for ten
+(`css/style.css?v=20261229b`). Browsers keep the site's files for ten
 minutes, so without it a fresh page can arrive with a stylesheet saved from
 the last version. When a release changes CSS or JS, bump the tag on every
 page in one go (search the HTML for `?v=`).
 
 ## Tax status
 
-Mulvium exists as a nonprofit organization and its 501(c)(3) status is
-pending with the IRS, and the site says so
-wherever it speaks of sponsorship, gifts or joining. When the IRS decides,
-search the repository for `501(c)(3)` and update every mention: the hero's
-terms and hint, both waitlist forms, the thank-you, the FAQ, "How it works",
-the page descriptions, every footer, the Fiscal Sponsorship, MulviumSOS,
-privacy and press pages, and the emails (`tools/waitlist-apps-script.gs`,
-which must also be redeployed, and `email/launch/`).
+Mulvium is a nonprofit organization whose 501(c)(3) status is pending with
+the IRS. The site says so with the waitlist (the hero's terms and hint, under
+both email forms, the thank-you) and in the FAQ; it is not in the footers.
+Where gifts are called tax-deductible ("How it works", the Fiscal Sponsorship
+page), the sentence carries its condition, and the privacy policy and the
+emails (`tools/waitlist-apps-script.gs`, `email/launch/`) state it too. When
+the IRS decides, search the repository for `501(c)(3)`, update each mention
+and redeploy the script.
 
 ## Structure
 
