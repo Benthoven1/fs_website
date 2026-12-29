@@ -145,6 +145,8 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   color: rgba(59, 51, 47, 0.78);
 }
 .wl-micro a { margin-left: 0.4em; }
+/* Mulvium's tax status leads the terms, on its own line */
+.wl-micro strong { display: block; font-weight: 600; color: var(--ink); text-wrap: balance; }
 
 /* A suggestion for a mistyped domain, under the email field */
 .wl-suggest { margin: 6px 0 0; font-size: 17px; color: var(--ink-soft); }
@@ -885,3 +887,6 @@ html.wl-js .wl-bubble.is-in .wl-cloud > * { opacity: 1; translate: none; }
 .pk-card figcaption { margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); }
 .pk-card strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
 .pk-dl { display: block; font-size: 15px; }
+
+/* "501(c)(3)" never breaks across lines */
+.nb { white-space: nowrap; }

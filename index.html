@@ -8,7 +8,7 @@
     if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
   <script>document.documentElement.classList.add('ls-instant-cover', 'wl-js');</script>
   <title>Mulvium &mdash; A New Kind of Institution</title>
-  <meta name="description" content="Mulvium makes it possible to start something that matters: a charitable home for your idea, the capital of patrons, and the organization to make it real. Join the waitlist." />
+  <meta name="description" content="Mulvium makes it possible to start something that matters: a charitable home for your idea, the capital of patrons, and the organization to make it real. 501(c)(3) status pending. Join the waitlist." />
   <meta property="og:site_name" content="Mulvium" />
   <link rel="canonical" href="https://mulvium.org/" />
   <meta name="theme-color" content="#eceae5" />
@@ -37,20 +37,20 @@
         }
       },
       {
-        "@type": "Organization",
+        "@type": "NGO",
         "@id": "https://mulvium.org/#organization",
         "name": "Mulvium",
         "url": "https://mulvium.org/",
         "logo": "https://mulvium.org/brand/mulvium-sphere-1024.png",
         "email": "hello@mulvium.org",
-        "description": "Mulvium gives a public-benefit project a legal home and builds the organization beneath it: fiscal sponsorship, organizational infrastructure, and patronage."
+        "description": "Mulvium is a nonprofit that gives a public-benefit project a legal home and builds the organization beneath it: fiscal sponsorship, organizational infrastructure, and patronage. Its 501(c)(3) status is pending with the IRS."
       }
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261222" />
-  <link rel="stylesheet" href="css/waitlist.css?v=20261222" />
-  <link rel="stylesheet" href="css/pitch.css?v=20261222" />
+  <link rel="stylesheet" href="css/style.css?v=20261229" />
+  <link rel="stylesheet" href="css/waitlist.css?v=20261229" />
+  <link rel="stylesheet" href="css/pitch.css?v=20261229" />
   <link rel="preload" as="image" type="image/webp" href="Musical.webp" />
   <link rel="preload" as="image" type="image/webp" href="Pictorial.webp" />
   <link rel="preload" as="image" type="image/webp" href="Luxor.webp" />
@@ -178,13 +178,13 @@
             <h2 class="hero-statement">Start something that matters.</h2>
             <div class="hero-actions">
               <a class="hero-cta" href="#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
-              <p class="hero-micro"><span>Free. No commitment.</span> <span>US-based projects, for now.</span></p>
+              <p class="hero-micro"><span>Free. No commitment.</span> <span>US-based projects, for now.</span> <span class="hero-status">501(c)(3) status pending.</span></p>
             </div>
           </div>
           <p class="hero-mission">Mulvium&rsquo;s mission is to advance charitable, educational, artistic, scientific, and other public-benefit endeavors by providing emerging projects with fiscal sponsorship, organizational infrastructure, and by mobilizing the power of patronage.</p>
         </div>
         <div id="cosmos-hint" class="cosmos-hint">
-          <p><span class="hint-tap">Click a sphere to explore</span><span class="hint-sep" aria-hidden="true">|</span><button type="button" class="hint-join">Join the waitlist</button></p>
+          <p><span class="hint-tap">Click a sphere to explore</span><span class="hint-sep" aria-hidden="true">|</span><button type="button" class="hint-join">Join the waitlist</button><span class="hint-status"><span class="nb">501(c)(3)</span> status pending</span></p>
           <a class="hint-down" href="#waitlist" aria-label="Open the waitlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg></a>
         </div>
       </div>
@@ -320,6 +320,7 @@
            It is the brand's signature, not a link -->
       <div class="sf-mark" role="img" aria-label="Mulvium"><span class="sf-mark-word" aria-hidden="true">MULVIUM</span><sup class="sf-tm" aria-hidden="true">&trade;</sup></div>
       <div class="footer-copy">
+        <p class="sf-status">Mulvium is a nonprofit organization. Its application for <span class="nb">501(c)(3)</span> status is pending with the IRS. It is not open yet and accepts no gifts for now.</p>
         <p>&copy; <span id="year"></span> Mulvium. All rights reserved. &middot; <a href="privacy/">Privacy</a></p>
         <p><a href="mailto:hello@mulvium.org">hello@mulvium.org</a></p>
       </div>
@@ -372,6 +373,7 @@
                 <input class="wl-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <p class="wl-error" role="alert"></p>
                 <p class="wl-suggest" aria-live="polite"></p>
+                <p class="wl-micro"><strong>Mulvium is a nonprofit. Its <span class="nb">501(c)(3)</span> status is pending with the IRS.</strong> It isn&rsquo;t open yet and accepts no gifts for now.</p>
               </form>
             </div>
 
@@ -481,7 +483,7 @@
           <ol class="pt-path" data-pt>
             <li style="--i:0"><strong>Bring the idea.</strong><span>No money, staff or organization needed.</span></li>
             <li style="--i:1"><strong>Find its home.</strong><span>If it fits, it becomes a project of Mulvium.</span></li>
-            <li style="--i:2"><strong>Raise the capital.</strong><span>Patrons give to it, tax-deductibly.</span></li>
+            <li style="--i:2"><strong>Raise the capital.</strong><span>Patrons give to it, tax-deductibly once the IRS recognizes Mulvium as a <span class="nb">501(c)(3)</span>.</span></li>
             <li style="--i:3"><strong>Make it real.</strong><span>Mulvium runs the organization beneath you. You do the work only you can do.</span></li>
           </ol>
         </section>
@@ -508,12 +510,16 @@
           <div class="pt-faq-col">
             <div class="pt-faq" data-pt>
               <details name="pt-faq" open>
+                <summary>Is Mulvium a <span class="nb">501(c)(3)</span>?</summary>
+                <div class="pt-faq-a"><p><strong>Not yet. Mulvium is a nonprofit organization, and its application for <span class="nb">501(c)(3)</span> status is pending with the IRS.</strong> Until the IRS recognizes it, we can&rsquo;t promise that gifts to Mulvium are tax-deductible, or say when the IRS will decide. Mulvium isn&rsquo;t open yet and accepts no gifts for now. Joining the waitlist is free and commits you to nothing.</p></div>
+              </details>
+              <details name="pt-faq">
                 <summary>What does Mulvium actually do?</summary>
-                <div class="pt-faq-a"><p>It gives your idea the institution beneath it: a legal home, a plan, a lead beside you and a team beneath you. You start without forming a nonprofit of your own. No board to recruit, no bylaws to draft, no wait for the IRS.</p></div>
+                <div class="pt-faq-a"><p>It gives your idea the institution beneath it: a legal home, a plan, a lead beside you and a team beneath you. You start without forming a nonprofit of your own. No board to recruit, no bylaws to draft, no IRS application of your own.</p></div>
               </details>
               <details name="pt-faq">
                 <summary>What is the legal home?</summary>
-                <div class="pt-faq-a"><p>Your project becomes a project of Mulvium, which holds its fund, accepts gifts for it and signs its contracts. This is fiscal sponsorship: you lead the work, and Mulvium carries the legal and financial responsibilities. <a href="pages/offerings/fiscal-sponsorship.html">How fiscal sponsorship works</a></p></div>
+                <div class="pt-faq-a"><p>Your project becomes a project of Mulvium, which holds its fund, accepts gifts for it and signs its contracts. This is fiscal sponsorship: you lead the work, and Mulvium carries the legal and financial responsibilities. It begins once Mulvium opens; its own <span class="nb">501(c)(3)</span> status is pending with the IRS. <a href="pages/offerings/fiscal-sponsorship.html">How fiscal sponsorship works</a></p></div>
               </details>
               <details name="pt-faq">
                 <summary>What will I have to start with?</summary>
@@ -537,7 +543,7 @@
               </details>
               <details name="pt-faq">
                 <summary>How does my project raise money?</summary>
-                <div class="pt-faq-a"><p>Patrons give to it through Mulvium. Mulvium helps you reach them, drafting appeals and grant applications for your approval.</p></div>
+                <div class="pt-faq-a"><p>Patrons give to it through Mulvium. Mulvium helps you reach them, drafting appeals and grant applications for your approval. Gifts are tax-deductible once the IRS recognizes Mulvium as a <span class="nb">501(c)(3)</span>, which is pending.</p></div>
               </details>
               <details name="pt-faq">
                 <summary>What does it cost?</summary>
@@ -564,7 +570,7 @@
               </details>
               <details name="pt-faq">
                 <summary>When does it open?</summary>
-                <div class="pt-faq-a"><p>Not yet. This list tells us when, and no gifts are accepted until then.</p></div>
+                <div class="pt-faq-a"><p>Mulvium isn&rsquo;t open yet, and its <span class="nb">501(c)(3)</span> status is pending with the IRS. Join the waitlist and we&rsquo;ll write to you when submissions open. No gifts are accepted until then.</p></div>
               </details>
             </div>
 
@@ -598,7 +604,7 @@
                 <input class="wl-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <p class="wl-error" role="alert"></p>
                 <p class="wl-suggest" aria-live="polite"></p>
-                <p class="wl-micro">Free. No commitment. Not open yet. US-based projects, for now. <a href="privacy/">Privacy</a></p>
+                <p class="wl-micro"><strong>Mulvium is a nonprofit. Its <span class="nb">501(c)(3)</span> status is pending with the IRS.</strong> Free. No commitment. Not open yet. US-based projects, for now. <a href="privacy/">Privacy</a></p>
               </form>
             </div>
 
@@ -733,7 +739,7 @@
       <div class="wl-thanks" hidden>
         <svg class="wl-flourish" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 14c18-12 30-12 42 0s26 12 38 0 26-12 38 0 24 10 38-2" /></svg>
         <h3 class="wl-thanks-title" tabindex="-1">Thank you<span class="wl-thanks-name"></span>.</h3>
-        <p>We&rsquo;ll let you know when submissions open.</p>
+        <p>We&rsquo;ll let you know when submissions open. Mulvium&rsquo;s <span class="nb">501(c)(3)</span> status is pending with the IRS.</p>
         <p>If you&rsquo;re passionate about building, write to us at <a href="mailto:hello@mulvium.org">hello@mulvium.org</a>. We would love to connect and bring your vision to life.</p>
         <img class="wl-thanks-sig" src="signature.webp" alt="Benjamin T. Rossen&rsquo;s signature" width="1200" height="214" loading="lazy" decoding="async" />
       </div>
@@ -749,19 +755,19 @@
     <div id="ls-f4" class="ls-frame"><div class="ls-img"></div></div>
   </div>
 
-  <script src="js/ls.js?v=20261222" data-manual></script>
+  <script src="js/ls.js?v=20261229" data-manual></script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.min.js" } }
   </script>
-  <script src="js/cursor.js?v=20261222" defer></script>
-  <script type="module" src="js/main.js?v=20261222"></script>
-  <script src="js/waitlist-config.js?v=20261222"></script>
-  <script src="js/waitlist.js?v=20261222"></script>
-  <script src="js/pitch.js?v=20261222"></script>
+  <script src="js/cursor.js?v=20261229" defer></script>
+  <script type="module" src="js/main.js?v=20261229"></script>
+  <script src="js/waitlist-config.js?v=20261229"></script>
+  <script src="js/waitlist.js?v=20261229"></script>
+  <script src="js/pitch.js?v=20261229"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="js/footer.js?v=20261222" defer></script>
-  <script src="js/waitlist-state.js?v=20261222" defer></script>
+  <script src="js/footer.js?v=20261229" defer></script>
+  <script src="js/waitlist-state.js?v=20261229" defer></script>
 </body>
 </html>
