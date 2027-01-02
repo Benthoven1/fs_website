@@ -210,7 +210,7 @@
   // opens, once the page beneath the cover has been laid out.
   var shrink = [], zoomOf = null, zoomPending = false;
   function pageParts() {
-    return [].slice.call(document.querySelectorAll('body > #nav-cap, body > nav, body > main, body > footer'));
+    return [].slice.call(document.querySelectorAll('body > nav, body > main, body > footer'));
   }
   function findShrink() {
     clearShrink();

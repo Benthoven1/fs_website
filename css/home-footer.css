@@ -1,0 +1,188 @@
+/* home-footer.css - the home page's footer, at the end of the waitlist and,
+   in the orbit view, under the founder's letter: a closing line and the
+   waitlist, the site's links in three columns, and MULVIUM as wide as the
+   page (js/footer.js). Every other page has the foot in css/frame.css. */
+
+/* ---------- Site Footer ----------
+   A mega footer on warm paper with a film grain of its own: a closing line
+   and the waitlist, the site's links in three columns, then MULVIUM as wide
+   as the page, whose letters run through many faces as it arrives
+   (js/footer.js), and the copyright line under it. */
+#site-footer {
+  position: relative;
+  background-color: var(--paper-warm);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  border-top: 1px solid var(--hairline);
+  overflow-x: clip;
+  --sf-gutter: clamp(20px, 4vw, 56px);
+}
+
+.sf-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: clamp(32px, 5vw, 96px);
+  margin: 0;
+  /* one gutter for the links, the wordmark and the last line */
+  padding: clamp(56px, 9vh, 104px) var(--sf-gutter) 0;
+}
+
+.sf-line {
+  margin: 0 0 18px;
+  max-width: 13em;
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.sf-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--clay-deep);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left 92% / 100% 1px no-repeat;
+  transition: color 0.18s var(--ease-out);
+}
+.sf-join svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.18s var(--ease-out); }
+.sf-join:hover, .sf-join:focus-visible { color: var(--ink); }
+.sf-join:hover svg, .sf-join:focus-visible svg { transform: translateX(3px); }
+
+.sf-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sf-head {
+  font-family: "Major Mono Display", monospace;
+  text-transform: lowercase;
+  font-size-adjust: none;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--clay-deep);
+  margin: 6px 0 12px;
+}
+
+.sf-col ul { list-style: none; margin: 0; padding: 0; }
+
+.sf-col a {
+  display: inline-block;
+  padding: 5px 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left 85% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease), color 0.3s var(--ease);
+}
+
+.sf-col a:hover { background-size: 100% 1px; color: var(--clay-deep); }
+
+/* The wordmark: one line across the page (js/footer.js sets its size
+   and each letter's cell). Every face keeps its own natural size, as in the
+   film, so font-size-adjust is off here. */
+.sf-mark {
+  position: relative;
+  display: block;
+  margin: clamp(48px, 9vh, 112px) 0 0;
+  padding: 0 var(--sf-gutter);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* a little short of the full width on wider screens, centred */
+@media (min-width: 721px) {
+  .sf-mark { width: 76%; margin-left: auto; margin-right: auto; }
+}
+.sf-mark-word {
+  display: block;
+  height: 0.72em;
+  font-family: "Lora", serif;
+  font-weight: 400;
+  font-size: 17vw; /* until js/footer.js fits it exactly */
+  font-size-adjust: none;
+  line-height: 0.72em;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+}
+.sf-l {
+  display: inline-block;
+  text-align: center;
+  vertical-align: baseline;
+  transform-origin: 50% 70%;
+  transition: color 0.3s var(--ease-out);
+}
+.sf-mark:hover .sf-l:hover { color: var(--clay); }
+.sf-mark:focus-visible { outline: none; }
+.sf-mark:focus-visible .sf-mark-word { color: var(--clay-deep); }
+.sf-mark .sf-tm {
+  position: absolute;
+  top: 0;
+  right: clamp(4px, 1vw, 14px);
+  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: clamp(11px, 1.2vw, 18px);
+  line-height: 1;
+  vertical-align: baseline;
+  color: var(--ink-soft);
+}
+
+body.night-mode .sf-line,
+body.night-mode .sf-mark { color: rgba(255, 255, 255, 0.94); }
+body.night-mode .sf-join { color: #f3d9a8; }
+body.night-mode .sf-join:hover { color: #ffffff; }
+body.night-mode .sf-mark .sf-tm { color: rgba(205, 190, 255, 0.82); }
+body.night-mode .sf-col a { color: rgba(255, 255, 255, 0.92); }
+body.night-mode .sf-head { color: rgba(205, 190, 255, 0.82); }
+body.night-mode .sf-col a:hover { color: #ffffff; }
+
+@media (max-width: 720px) {
+  .sf-inner { grid-template-columns: 1fr; gap: 36px; }
+  .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
+}
+
+/* ---------- The footer's last line: copyright left, email right ---------- */
+#site-footer .footer-copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(20px, 3vh, 36px);
+  padding: 20px var(--sf-gutter) 28px;
+  border-top: 1px solid var(--hairline);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--ink-soft);
+}
+#site-footer .footer-copy a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#site-footer .footer-copy a:hover { color: var(--clay-deep); }
+body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255, 0.2); }
+@media (max-width: 520px) {
+  #site-footer .footer-copy { flex-direction: column; font-size: 13px; }
+}
+#site-footer .footer-copy p { margin: 0; }
+
+/* In the 3D view it ends the waitlist's drawer, and doesn't wait to appear */
+body.cosmos-only #site-footer .rv { opacity: 1; transform: none; }
+
+/* -- Under the letter, in the night sky */
+body.night-mode #site-footer {
+  background: transparent;
+  border-top-color: rgba(195, 175, 255, 0.20);
+  position: relative;
+  z-index: 1;
+}
+
+body.night-mode .footer-copy p {
+  color: rgba(205, 190, 255, 0.82);
+}

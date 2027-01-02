@@ -17,10 +17,6 @@
   --pt-gutter: 20px;
 }
 
-/* The 14px paper cap over the top edge (style.css) would show as a strip
-   across the night band; the open drawer covers everything it guards */
-body.footer-open #nav-cap { visibility: hidden; }
-
 /* -- Between the cosmos and the drawer: a quiet arrow each way ------- */
 .hint-down, .pt-up {
   display: grid;

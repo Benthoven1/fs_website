@@ -48,16 +48,17 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20270102b" />
-  <link rel="stylesheet" href="css/waitlist.css?v=20270102b" />
-  <link rel="stylesheet" href="css/pitch.css?v=20270102b" />
+  <link rel="stylesheet" href="css/style.css?v=20270102c" />
+  <link rel="stylesheet" href="css/frame.css?v=20270102c" />
+  <link rel="stylesheet" href="css/home-footer.css?v=20270102c" />
+  <link rel="stylesheet" href="css/waitlist.css?v=20270102c" />
+  <link rel="stylesheet" href="css/pitch.css?v=20270102c" />
   <link rel="preload" as="image" type="image/webp" href="Musical.webp" />
   <link rel="preload" as="image" type="image/webp" href="Pictorial.webp" />
   <link rel="preload" as="image" type="image/webp" href="Luxor.webp" />
   <link rel="preload" as="image" type="image/webp" href="Batad.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+SC:wght@500&family=Inter:wght@600&family=Italiana&family=Playfair+Display:wght@500&text=MULViuM&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
   <link rel="modulepreload" href="https://unpkg.com/three@0.161.0/build/three.module.min.js" crossorigin />
 </head>
@@ -77,10 +78,9 @@
       </filter>
     </defs>
   </svg>
-  <div id="nav-cap" aria-hidden="true"></div>
   <nav id="navbar" class="navbar hidden" aria-hidden="true">
     <div class="nav-brand">
-      <a href="#" id="brand-link"><span class="bl bl-1">M</span><span class="bl bl-2">U</span><span class="bl bl-3">L</span><span class="bl bl-4">V</span><span class="bl bl-5">i</span><span class="bl bl-6">u</span><span class="bl bl-7">M</span></a>
+      <a href="#" id="brand-link" aria-label="Mulvium, home"><span class="wordmark"></span></a>
     </div>
     <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
@@ -122,40 +122,37 @@
           </a></li>
         </ul>
       </li>
-      <li class="nav-item nav-item--cta">
-        <a href="#waitlist" class="nav-trigger nav-cta">Join the waitlist</a>
+      <li class="nav-item">
+        <a href="#waitlist" class="nav-trigger">Join the waitlist</a>
       </li>
     </ul>
   </nav>
 
-  <!-- The landing's own navigation, over the cosmos: no bar, a line of words
-       under a fine orbit-gold rule. Pointing at a place makes its sphere in
-       the scene answer, as hovering the sphere itself does. It gives way to the
-       navbar in the orbit view, and while the waitlist is open. On phones it
-       is the hamburger alone, which opens the navbar's own menu
-       (css/style.css .lnav, js/main.js) -->
+  <!-- The landing's own navigation: the navbar's layout over the cosmos.
+       Pointing at a place makes its sphere in the scene answer, as hovering
+       the sphere itself does. It gives way to the navbar in the orbit view,
+       and while the waitlist is open. On phones it is the hamburger
+       alone, which opens the navbar's own menu (css/style.css .lnav,
+       js/main.js) -->
   <nav class="lnav" id="lnav" aria-label="Site">
     <button type="button" class="nav-burger lnav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <div class="lnav-sheet">
-      <ul class="lnav-list">
-        <li><a href="#orbit" data-orbit-link data-sphere="star">Dear Leader</a></li>
-        <li><a href="pages/offerings/fiscal-sponsorship.html" data-sphere="castles">Fiscal Sponsorship</a></li>
-        <li><a href="pages/offerings/msos.html" data-sphere="ifo">MulviumSOS</a></li>
-      </ul>
-      <ul class="lnav-list lnav-list--end">
-        <li class="lnav-about">
-          <a href="pages/about/about.html">About Us</a>
-          <ul class="lnav-sub">
-            <li><a href="pages/about/about.html#people">People</a></li>
-            <li><a href="pages/about/about.html#careers">Careers</a></li>
-            <li><a href="pages/about/about.html#contact">Contact Us</a></li>
-            <li><a href="pages/about/name.html">On the Name</a></li>
-            <li><a href="pages/about/values.html">Values</a></li>
-          </ul>
-        </li>
-        <li><a class="lnav-join" href="#waitlist">Join the waitlist</a></li>
-      </ul>
-    </div>
+    <a class="lnav-home" href="./" aria-label="Mulvium, home"><span class="wordmark"></span></a>
+    <ul class="lnav-list">
+      <li><a href="#orbit" data-orbit-link data-sphere="star">Dear Leader</a></li>
+      <li><a href="pages/offerings/fiscal-sponsorship.html" data-sphere="castles">Fiscal Sponsorship</a></li>
+      <li><a href="pages/offerings/msos.html" data-sphere="ifo">MulviumSOS</a></li>
+      <li class="lnav-about">
+        <a href="pages/about/about.html">About Us</a>
+        <ul class="lnav-sub">
+          <li><a href="pages/about/about.html#people">People</a></li>
+          <li><a href="pages/about/about.html#careers">Careers</a></li>
+          <li><a href="pages/about/about.html#contact">Contact Us</a></li>
+          <li><a href="pages/about/name.html">On the Name</a></li>
+          <li><a href="pages/about/values.html">Values</a></li>
+        </ul>
+      </li>
+      <li><a href="#waitlist">Join the waitlist</a></li>
+    </ul>
   </nav>
 
   <main id="stage">
@@ -754,19 +751,19 @@
     <div id="ls-f4" class="ls-frame"><div class="ls-img"></div></div>
   </div>
 
-  <script src="js/ls.js?v=20270102b" data-manual></script>
+  <script src="js/ls.js?v=20270102c" data-manual></script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.min.js" } }
   </script>
-  <script src="js/cursor.js?v=20270102b" defer></script>
-  <script type="module" src="js/main.js?v=20270102b"></script>
-  <script src="js/waitlist-config.js?v=20270102b"></script>
-  <script src="js/waitlist.js?v=20270102b"></script>
-  <script src="js/pitch.js?v=20270102b"></script>
+  <script src="js/cursor.js?v=20270102c" defer></script>
+  <script type="module" src="js/main.js?v=20270102c"></script>
+  <script src="js/waitlist-config.js?v=20270102c"></script>
+  <script src="js/waitlist.js?v=20270102c"></script>
+  <script src="js/pitch.js?v=20270102c"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="js/footer.js?v=20270102b" defer></script>
-  <script src="js/waitlist-state.js?v=20270102b" defer></script>
+  <script src="js/footer.js?v=20270102c" defer></script>
+  <script src="js/waitlist-state.js?v=20270102c" defer></script>
 </body>
 </html>

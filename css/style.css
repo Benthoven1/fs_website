@@ -7,7 +7,10 @@
   --paper: #eceae5;
   --paper-warm: #f0ede7;
   --hairline: rgba(27, 22, 19, 0.12);
-  --nav-h: 72px;
+  --nav-h: 56px;
+  /* Paper a hair short of opaque, for bars laid over a 3D canvas: behind a
+     fully opaque one Chromium can draw the canvas short by the bar's height */
+  --paper-bar: rgba(236, 234, 229, 0.996);
   --ease: cubic-bezier(0.65, 0.05, 0.25, 1);
   /* Pastel hover color — matches center star sphere */
   --pastel-hover: #f0d5bb;
@@ -74,20 +77,19 @@ button {
 }
 
 /* ---------- Navbar ---------- */
+/* A plain strip of paper, flat to the top, as on the press kit: the wordmark
+   (css/frame.css) on the left, words on the right */
 .navbar {
   position: fixed;
-  top: 12px; left: 16px; right: 16px;
+  top: 0; left: 0; right: 0;
   height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(20px, 4vw, 56px);
+  padding: 0 20px;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 10px;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.09);
+  background: var(--paper-bar);
+  font-size-adjust: none;
   opacity: 0;
   transform: translateY(-8px) translateZ(0);
   pointer-events: none;
@@ -103,80 +105,18 @@ button {
 
 .navbar.hidden { display: flex; }
 
-/* Mulvium brand link — hover color signals it returns to landing */
+/* The wordmark leads home */
 .nav-brand a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.07em;
-  font-size: 26px;
-  letter-spacing: 0;
-  text-decoration: none;
+  display: block;
+  padding: 14px 4px 14px 0;
   color: var(--ink);
-  transition: color 0.3s var(--ease);
+  transition: color 0.2s;
 }
-
-.nav-brand a:hover { color: var(--pastel-hover); }
-
-/* Collage brand letters — each letter of "Mulvium" in a different editorial font.
-   The wordmark keeps its own faces, apart from the site's three: each page
-   loads them for these letters alone (the &text= font request).
-   Parent is inline-flex/align-items:baseline so all text baselines align exactly. */
-.bl { display: inline-block; font-size-adjust: none; }
-/* M */ .bl-1 { font-family: "Cinzel", serif; font-weight: 500; }
-/* U */ .bl-2 { font-family: "Playfair Display", serif; font-weight: 500; }
-/* L */ .bl-3 { font-family: "Cinzel", serif; font-weight: 400; }
-/* V */ .bl-4 { font-family: "Italiana", serif; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px currentColor; }
-/* i */ .bl-5 { font-family: "Inter", sans-serif; font-weight: 900; margin-left: 0.03em; }
-/* u */ .bl-6 { font-family: "Cormorant SC", serif; font-weight: 500; font-size: 1.22em; margin-left: 0.03em; }
-/* M */ .bl-7 { font-family: "Cinzel", serif; font-weight: 500; margin-left: 0.03em; }
-
-/* Hover wiggle — letters wave in sequence */
-@keyframes blWiggle {
-  0%   { transform: translateY(0)    rotate(0deg);  }
-  25%  { transform: translateY(-5px) rotate(-6deg); }
-  55%  { transform: translateY(2px)  rotate(4deg);  }
-  78%  { transform: translateY(-2px) rotate(-2deg); }
-  100% { transform: translateY(0)    rotate(0deg);  }
-}
-
-.nav-brand a:hover .bl {
-  animation: blWiggle 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-.nav-brand a:hover .bl-1 { animation-delay:   0ms; }
-.nav-brand a:hover .bl-2 { animation-delay:  45ms; }
-.nav-brand a:hover .bl-3 { animation-delay:  90ms; }
-.nav-brand a:hover .bl-4 { animation-delay: 135ms; }
-.nav-brand a:hover .bl-5 { animation-delay: 180ms; }
-.nav-brand a:hover .bl-6 { animation-delay: 225ms; }
-.nav-brand a:hover .bl-7 { animation-delay: 270ms; }
-
-/* Glimmer — every few seconds a warm light runs through the letters
-   themselves, left to right: each glyph briefly brightens to gold and
-   settles back. A quiet hint that the wordmark is the way home. Hovering
-   swaps it for the wiggle above. */
-.nav-brand { --glint-base: var(--ink); --glint-hi: #c0965a; }
-body.night-mode .nav-brand { --glint-base: rgba(255, 255, 255, 0.92); --glint-hi: #f3d9a8; }
-
-@keyframes blGlint {
-  0%, 72%, 100% { color: var(--glint-base); }
-  80%           { color: var(--glint-hi); }
-}
-
-.nav-brand .bl   { animation: blGlint 3.5s ease-in-out 1.5s infinite; }
-.nav-brand .bl-2 { animation-delay: 1.57s; }
-.nav-brand .bl-3 { animation-delay: 1.64s; }
-.nav-brand .bl-4 { animation-delay: 1.71s; }
-.nav-brand .bl-5 { animation-delay: 1.78s; }
-.nav-brand .bl-6 { animation-delay: 1.85s; }
-.nav-brand .bl-7 { animation-delay: 1.92s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-brand .bl { animation: none; }
-}
+.nav-brand a:hover { color: var(--clay-deep); }
 
 .nav-links {
   display: flex;
-  gap: clamp(16px, 3vw, 36px);
+  gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -184,16 +124,14 @@ body.night-mode .nav-brand { --glint-base: rgba(255, 255, 255, 0.92); --glint-hi
 }
 
 .nav-trigger {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
+  font-size: 16px;
+  font-weight: 400;
   text-decoration: none;
   color: var(--ink);
-  padding: 12px 10px;
+  padding: 10px 0;
   min-height: 44px;
   position: relative;
-  transition: color 0.25s var(--ease);
+  transition: color 0.2s;
   touch-action: manipulation;
   cursor: pointer;
 }
@@ -235,22 +173,8 @@ a.nav-trigger:visited { text-decoration: none; color: var(--ink); }
 
 body.night-mode .nav-burger { color: rgba(255, 255, 255, 0.92); }
 
-.nav-trigger::after {
-  content: "";
-  position: absolute;
-  left: 4px; right: 4px; bottom: 4px;
-  height: 1px;
-  background: var(--clay);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s var(--ease);
-}
-
 .nav-trigger:hover,
-.nav-item.open .nav-trigger { color: var(--clay); }
-
-.nav-trigger:hover::after,
-.nav-item.open .nav-trigger::after { transform: scaleX(1); }
+.nav-item.open .nav-trigger { color: var(--clay-deep); }
 
 .nav-item { position: relative; }
 
@@ -407,17 +331,6 @@ body.night-mode .letter-sig-img {
 body.night-mode .letter-body p.letter-mission {
   color: #ffffff;
   font-weight: 600;
-}
-
-body.night-mode #site-footer {
-  background: transparent;
-  border-top-color: rgba(195, 175, 255, 0.20);
-  position: relative;
-  z-index: 1;
-}
-
-body.night-mode .footer-copy p {
-  color: rgba(205, 190, 255, 0.82);
 }
 
 /* Holder for the SVG goo filter that dissolves the hero wordmark */
@@ -633,157 +546,9 @@ body.night-mode .letter-reply { color: #ffffff; }
   color: var(--ink);
 }
 
-/* ---------- Site Footer ----------
-   A mega footer on warm paper with a film grain of its own: a closing line
-   and the waitlist, the site's links in three columns, then MULVIUM as wide
-   as the page, whose letters run through many faces as it arrives
-   (js/footer.js), and the copyright line under it. */
-#site-footer {
-  position: relative;
-  background-color: var(--paper-warm);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  border-top: 1px solid var(--hairline);
-  overflow-x: clip;
-  --sf-gutter: clamp(20px, 4vw, 56px);
-}
-
-.sf-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
-  gap: clamp(32px, 5vw, 96px);
-  margin: 0;
-  /* one gutter for the links, the wordmark and the last line */
-  padding: clamp(56px, 9vh, 104px) var(--sf-gutter) 0;
-}
-
-.sf-line {
-  margin: 0 0 18px;
-  max-width: 13em;
-  font-family: "Newsreader", serif;
-  font-weight: 400;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.sf-join {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--clay-deep);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left 92% / 100% 1px no-repeat;
-  transition: color 0.18s var(--ease-out);
-}
-.sf-join svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.18s var(--ease-out); }
-.sf-join:hover, .sf-join:focus-visible { color: var(--ink); }
-.sf-join:hover svg, .sf-join:focus-visible svg { transform: translateX(3px); }
-
-.sf-cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.sf-head {
-  font-family: "Major Mono Display", monospace;
-  text-transform: lowercase;
-  font-size-adjust: none;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--clay-deep);
-  margin: 6px 0 12px;
-}
-
-.sf-col ul { list-style: none; margin: 0; padding: 0; }
-
-.sf-col a {
-  display: inline-block;
-  padding: 5px 0;
-  font-family: "Newsreader", serif;
-  font-size: 18px;
-  color: var(--ink);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left 85% / 0 1px no-repeat;
-  transition: background-size 0.4s var(--ease), color 0.3s var(--ease);
-}
-
-.sf-col a:hover { background-size: 100% 1px; color: var(--clay-deep); }
-
-/* The wordmark: one line across the page (js/footer.js sets its size
-   and each letter's cell). Every face keeps its own natural size, as in the
-   film, so font-size-adjust is off here. */
-.sf-mark {
-  position: relative;
-  display: block;
-  margin: clamp(48px, 9vh, 112px) 0 0;
-  padding: 0 var(--sf-gutter);
-  color: var(--ink);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-/* a little short of the full width on wider screens, centred */
-@media (min-width: 721px) {
-  .sf-mark { width: 76%; margin-left: auto; margin-right: auto; }
-}
-.sf-mark-word {
-  display: block;
-  height: 0.72em;
-  font-family: "Lora", serif;
-  font-weight: 400;
-  font-size: 17vw; /* until js/footer.js fits it exactly */
-  font-size-adjust: none;
-  line-height: 0.72em;
-  white-space: nowrap;
-  text-align: center;
-  user-select: none;
-}
-.sf-l {
-  display: inline-block;
-  text-align: center;
-  vertical-align: baseline;
-  transform-origin: 50% 70%;
-  transition: color 0.3s var(--ease-out);
-}
-.sf-mark:hover .sf-l:hover { color: var(--clay); }
-.sf-mark:focus-visible { outline: none; }
-.sf-mark:focus-visible .sf-mark-word { color: var(--clay-deep); }
-.sf-mark .sf-tm {
-  position: absolute;
-  top: 0;
-  right: clamp(4px, 1vw, 14px);
-  margin: 0;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: clamp(11px, 1.2vw, 18px);
-  line-height: 1;
-  vertical-align: baseline;
-  color: var(--ink-soft);
-}
-
-body.night-mode .sf-line,
-body.night-mode .sf-mark { color: rgba(255, 255, 255, 0.94); }
-body.night-mode .sf-join { color: #f3d9a8; }
-body.night-mode .sf-join:hover { color: #ffffff; }
-body.night-mode .sf-mark .sf-tm { color: rgba(205, 190, 255, 0.82); }
-body.night-mode .sf-col a { color: rgba(255, 255, 255, 0.92); }
-body.night-mode .sf-head { color: rgba(205, 190, 255, 0.82); }
-body.night-mode .sf-col a:hover { color: #ffffff; }
-
-@media (max-width: 720px) {
-  .sf-inner { grid-template-columns: 1fr; gap: 36px; }
-  .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
-}
-
 /* On the 3D landing the waitlist's pitch scrolls up over the cosmos
    (css/waitlist.css: .wl-drawer), the site's footer at its end, while the
    cosmos drifts up behind it (js/main.js: paintLift) */
-body.cosmos-only #site-footer .rv { opacity: 1; transform: none; }
-
 body.cosmos-only.footer-open .cosmos-hint { opacity: 0; }
 
 /* Rewinds the hero without animating, so its entrance can replay */
@@ -791,17 +556,6 @@ body.hero-reset .hero-wrap,
 body.hero-reset .hero-mission,
 body.hero-reset .hero-actions,
 body.hero-reset .hero-statement .hw > span { transition: none !important; }
-
-.footer-copy {
-  text-align: center;
-  padding: 28px clamp(24px, 5vw, 64px) 32px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: none;
-  color: var(--ink-soft);
-}
-
-.footer-copy p { margin: 0; }
 
 /* ---------- Sub-pages ---------- */
 .page-shell {
@@ -886,17 +640,12 @@ body.hero-reset .hero-statement .hw > span { transition: none !important; }
 
 /* Small tablet and large phone (≤ 720px) */
 @media (max-width: 720px) {
-  .nav-links { gap: 14px; }
-  .nav-trigger { font-size: 11px; letter-spacing: 0.10em; }
   .dropdown { min-width: 220px; }
   #letter-section { padding: 72px clamp(20px, 7vw, 80px); }
 }
 
 /* Small phone (≤ 480px) */
 @media (max-width: 480px) {
-  :root { --nav-h: 60px; }
-  .nav-brand a { font-size: 21px; }
-  .nav-trigger { font-size: 10px; letter-spacing: 0.08em; padding: 10px 8px; }
   .dropdown { min-width: 200px; }
 
   #letter-section { padding: 56px clamp(18px, 5.5vw, 36px); }
@@ -908,7 +657,6 @@ body.hero-reset .hero-statement .hw > span { transition: none !important; }
   .cosmos-hint { font-size: 11px; bottom: 22px; letter-spacing: 0.18em; }
   .fsos-prose { padding-bottom: 72px; }
 
-  .footer-copy { font-size: 10px; letter-spacing: 0.10em; }
 }
 
 /* Landscape mobile — short viewport */
@@ -918,7 +666,6 @@ body.hero-reset .hero-statement .hw > span { transition: none !important; }
   #letter-section { padding-top: 48px; padding-bottom: 48px; }
   .letter-close { margin-top: 32px; }
   .fsos-prose { padding-bottom: 64px; }
-  .footer-copy { font-size: 10px; letter-spacing: 0.10em; }
 }
 
 .hidden-text {
@@ -1081,22 +828,10 @@ html.ls-instant-cover.wl-js::before {
 #ls-f3 .ls-img { background-image: url('../Luxor.webp');        }
 #ls-f4 .ls-img { background-image: url('../Batad.webp'); }
 
-/* ---------- Nav-cap: hides content in the gap above the floating navbar ---------- */
-#nav-cap {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 14px;
-  background: var(--paper);
-  z-index: 41;
-  pointer-events: none;
-}
-body.night-mode #nav-cap { background: #060412; }
-
 /* ---------- Night-mode navbar (background driven by JS; text colours via CSS class) ---------- */
 body.night-mode .nav-trigger { color: rgba(255, 255, 255, 0.88); }
 body.night-mode .nav-trigger:hover,
 body.night-mode .nav-item.open .nav-trigger { color: #ffffff; }
-body.night-mode .nav-trigger::after { background: rgba(255, 255, 255, 0.55); }
 body.night-mode .nav-brand a { color: rgba(255, 255, 255, 0.92); }
 body.night-mode .dropdown {
   background: rgba(8, 6, 20, 0.97);
@@ -1106,27 +841,23 @@ body.night-mode .dropdown a { color: rgba(255, 255, 255, 0.55); }
 body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
 
 /* ---------- Letter-spacing reductions for formerly-uppercase elements ---------- */
-.nav-trigger        { letter-spacing: 0.03em; }
 .cosmos-hint        { letter-spacing: 0.04em; }
-.footer-copy        { letter-spacing: 0.03em; }
 .eyebrow            { letter-spacing: 0.06em; }
 .page-shell .back   { letter-spacing: 0.04em; }
 .static-nav .back-home { letter-spacing: 0.04em; }
 
 /* ---------- Accessibility font-size bumps ---------- */
-.nav-trigger          { font-size: 17px; }
 .dropdown a           { font-size: 15px; }
 .cosmos-hint          { font-size: 15px; }
 .letter-body p        { font-size: 21px; }
 .letter-quote p       { font-size: 19px; }
-.footer-copy          { font-size: 15px; }
 .eyebrow              { font-size: 14px; }
 .page-shell .back     { font-size: 14px; }
 .static-nav .back-home { font-size: 14px; }
 
 /* ---------- Mobile nav: hamburger menu (≤ 720px) ---------- */
 @media (max-width: 720px) {
-  /* Show burger; pill stays at fixed nav-h — never expands */
+  /* Show burger; the bar keeps its height */
   .nav-burger { display: flex; }
 
   .navbar {
@@ -1135,22 +866,19 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
   }
   .nav-brand { flex: 1; }
 
-  /* Menu panel drops below the pill as a separate floating card */
+  /* The menu opens beneath the bar, as more of the same paper */
   .nav-links {
     display: flex;
     flex-direction: column;
     align-items: stretch; /* override desktop center — rows span full width */
     gap: 0;
     position: absolute;
-    top: calc(100% + 8px);
+    top: 100%;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-radius: 10px;
-    padding: 6px 0 10px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    background: var(--paper-bar);
+    border-top: 1px solid rgba(27, 22, 19, 0.2);
+    border-bottom: 1px solid rgba(27, 22, 19, 0.2);
     opacity: 0;
     transform: translateY(-6px);
     pointer-events: none;
@@ -1158,7 +886,7 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
   }
   body.night-mode .nav-links {
     background: rgba(8, 6, 20, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   .navbar.menu-open .nav-links {
@@ -1180,19 +908,13 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
     align-items: center;
     justify-content: space-between;
     text-align: left;
-    padding: 14px 22px;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
+    padding: 14px 20px;
     color: var(--ink);
     min-height: 50px;
   }
   body.night-mode .nav-trigger { color: rgba(255, 255, 255, 0.88); }
   body.night-mode .nav-trigger:hover,
   body.night-mode .nav-item.open .nav-trigger { color: #ffffff; }
-
-  /* Suppress the desktop underline indicator in the menu panel */
-  .nav-trigger::after { display: none; }
 
   /* Group indicator — a fine "+" that turns into "×" when the group opens */
   .nav-item.has-dropdown > .nav-trigger::after {
@@ -1266,35 +988,31 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
   body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.95); }
 
   /* Pull back the big desktop bumps to sensible mobile sizes */
-  .nav-trigger        { font-size: 15px; }
   .letter-body p      { font-size: 17px; }
   .letter-quote p     { font-size: 15px; }
-  .footer-copy        { font-size: 13px; }
   .cosmos-hint        { font-size: 12px; }
 }
 
 /* ---------- Offerings and About Us: floating panels of cards ---------- */
 /* Each panel hangs from the navbar itself rather than its menu item: a
-   separate rounded card a little below the bar's right edge. Offerings
+   square-cornered sheet of its paper within a fine rule. Offerings
    holds a still of each company's animation; About Us is the same panel
    in type alone. */
 .nav-item.has-panel { position: static; }
 
 .dropdown.offer-grid {
-  top: calc(100% + 14px);
-  right: 0;
-  width: min(560px, calc(100vw - 32px));
+  top: 100%;
+  right: 20px;
+  width: min(560px, calc(100vw - 40px));
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(27, 22, 19, 0.06);
-  border-radius: 22px;
-  background: rgba(250, 249, 246, 0.97);
-  box-shadow: 0 28px 70px rgba(27, 22, 19, 0.16), 0 3px 12px rgba(27, 22, 19, 0.06);
-  transform: translateY(-10px) scale(0.985);
-  transform-origin: top right;
+  border: 1px solid rgba(27, 22, 19, 0.2);
+  background: var(--paper);
+  box-shadow: none;
+  transform: translateY(-8px);
   transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
 }
 
@@ -1327,7 +1045,6 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
   height: 100%;
   min-height: 0;
   padding: 8px 8px 16px;
-  border-radius: 16px;
   color: var(--ink);
   text-decoration: none;
   transition: background-color 0.3s var(--ease);
@@ -1342,7 +1059,6 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 12px;
   background: var(--paper);
   box-shadow: 0 0 0 1px rgba(27, 22, 19, 0.06);
 }
@@ -1378,7 +1094,7 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
 
 /* About Us: the same panel and type, without the stills, five across */
 .dropdown.offer-grid--text {
-  width: min(900px, calc(100vw - 32px));
+  width: min(900px, calc(100vw - 40px));
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .offer-grid--text .offer-card { padding: 16px 16px 18px; }
@@ -1387,7 +1103,6 @@ body.night-mode .dropdown a:hover { color: rgba(255, 255, 255, 0.92); }
 body.night-mode .dropdown.offer-grid {
   background: rgba(10, 8, 24, 0.97);
   border-color: rgba(255, 255, 255, 0.10);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
 }
 body.night-mode .offer-grid .offer-card { color: rgba(255, 255, 255, 0.92); }
 body.night-mode .offer-grid .offer-card:hover,
@@ -1404,14 +1119,14 @@ body.night-mode .offer-art { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
   .dropdown.offer-grid {
     width: auto;
     gap: 0;
-    padding: 0 12px 10px 16px;
+    padding: 0 12px 0 16px;
     border: none;
     border-radius: 0;
     box-shadow: none;
     transition: max-height 0.30s ease, opacity 0.22s ease;
   }
   .dropdown.offer-grid::before { display: none; }
-  .nav-item.open .dropdown.offer-grid { max-height: 380px; }
+  .nav-item.open .dropdown.offer-grid { max-height: 380px; padding-bottom: 10px; }
   .offer-grid > li { transform: translateY(6px); }
 
   .offer-grid .offer-card {
@@ -1422,10 +1137,9 @@ body.night-mode .offer-art { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
     align-items: center;
     height: auto;
     padding: 8px 10px;
-    border-radius: 12px;
   }
   .offer-grid .offer-card::before { display: none; }
-  .offer-art { grid-row: 1 / 3; width: 64px; border-radius: 9px; }
+  .offer-art { grid-row: 1 / 3; width: 64px; }
   .offer-grid--text .offer-card { grid-template-columns: 1fr; padding: 8px 10px; }
   .offer-name { margin: 0; font-size: 19px; align-self: end; }
   .offer-line { margin: 2px 0 0; font-size: 12.5px; line-height: 1.35; align-self: start; }
@@ -1439,7 +1153,6 @@ body.night-mode .offer-art { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
 }
 
 @media (max-width: 480px) {
-  .nav-trigger      { font-size: 14px; }
   .letter-body p    { font-size: 15px; }
   .letter-quote p   { font-size: 14px; }
 }
@@ -1857,8 +1570,6 @@ body.ls-done .ar {
    set apart from the Newsreader of its prose and the Major Mono of its labels */
 .nav-trigger,
 .offer-line,
-.sf-col a,
-.footer-copy,
 .cosmos-hint,
 .hint-join,
 .oak-cue,
@@ -1875,42 +1586,26 @@ body.ls-done .ar {
   font-style: normal;
 }
 
-/* ---------- "Join the waitlist" in the main menu: a clay pill ---------- */
-.nav-cta,
-a.nav-cta:visited {
-  padding: 9px 18px;
-  min-height: 0;
-  border-radius: 999px;
-  background: var(--clay-deep);
-  color: var(--paper);
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
-}
-.nav-cta:hover,
-.nav-cta:focus-visible { background: #7b4c37; color: var(--paper); }
-@media (max-width: 720px) {
-  .nav-item--cta { padding: 10px 14px 4px; border-top: 0 !important; }
-  .nav-cta,
-  a.nav-cta:visited { justify-content: center; padding: 12px 18px; }
-}
-
 /* ---------- The landing's navigation (index.html .lnav) ----------
-   Over the cosmos there is no bar: a line of words under a fine rule in the
-   rings' gold, set like the classic navbar's; pointing at a place makes its
-   sphere answer (js/main.js). It arrives with the hero, and gives way to the
-   classic navbar in the orbit view and as the waitlist rises. On phones it is the hamburger alone, which brings
-   in the navbar with its menu open. */
+   The navbar's own layout with the cosmos for its background: the wordmark
+   left, words right; pointing at a place makes its sphere answer
+   (js/main.js). It arrives with the hero, and gives way to the navbar in the
+   orbit view and as the waitlist rises. On phones it is the hamburger alone,
+   which brings in the navbar with its menu open. */
 .lnav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 45;
-  padding: 20px clamp(22px, 4.4vw, 64px) 12px;
-  /* the classic navbar's type (.nav-trigger) */
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
   font-family: "Instrument Sans", sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: 16px;
+  font-size-adjust: none;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -1922,122 +1617,44 @@ body.cosmos-only.cosmos-intro:not(.footer-open):not(.lnav-classic) .lnav {
   transform: none;
   transition: opacity 0.9s var(--ease) 0.5s, transform 0.9s var(--ease) 0.5s, visibility 0s linear 0s;
 }
-/* the rule draws out from the middle, like an orbit traced */
-.lnav::after {
-  content: "";
-  position: absolute;
-  left: clamp(22px, 4.4vw, 64px);
-  right: clamp(22px, 4.4vw, 64px);
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168, 148, 98, 0.55) 14%, rgba(168, 148, 98, 0.55) 86%, transparent);
-  transform: scaleX(0);
-  transition: transform 0.6s var(--ease);
-}
-body.cosmos-only.cosmos-intro:not(.footer-open):not(.lnav-classic) .lnav::after { transform: none; transition: transform 1.6s var(--ease) 0.7s; }
-
-.lnav-sheet { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.lnav-list { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 34px); list-style: none; margin: 0; padding: 0; }
-.lnav a { color: var(--ink); text-decoration: none; }
-.lnav-list > li > a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  transition: color 0.3s ease;
-}
-.lnav-list > li > a:not(.lnav-join):hover, .lnav-list > li > a:not(.lnav-join):focus-visible { color: var(--clay); }
-/* a hairline underline traced from the left */
-.lnav-list > li > a:not(.lnav-join)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2px;
-  height: 1px;
-  background: var(--clay);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--ease);
-}
-.lnav-list > li > a:hover::after, .lnav-list > li > a:focus-visible::after { transform: none; }
-.lnav-join {
-  padding: 6px 15px !important;
-  border: 1px solid rgba(143, 90, 66, 0.45);
-  border-radius: 999px;
-  color: var(--clay-deep) !important;
-  transition: background-color 0.3s ease, border-color 0.3s ease !important;
-}
-.lnav-join:hover, .lnav-join:focus-visible { background: rgba(240, 213, 187, 0.5); border-color: var(--clay-deep); }
+.lnav a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.lnav a:hover, .lnav a:focus-visible { color: var(--clay-deep); }
+.lnav-home { display: block; padding: 14px 4px 14px 0; }
+.lnav-list { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.lnav-list > li > a { display: block; padding: 10px 0; white-space: nowrap; }
 
 /* About Us opens a short list beneath it */
 .lnav-about { position: relative; }
 .lnav-sub {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: -16px;
   min-width: 168px;
   margin: 0;
   padding: 8px 0;
   list-style: none;
-  border-radius: 12px;
-  background: rgba(236, 234, 229, 0.9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 14px 34px rgba(27, 22, 19, 0.08), inset 0 0 0 1px rgba(168, 148, 98, 0.25);
+  background: var(--paper);
+  border: 1px solid rgba(27, 22, 19, 0.2);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
-.lnav-about::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* bridges the gap for the pointer */
 .lnav-about:hover .lnav-sub, .lnav-about:focus-within .lnav-sub { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
 .lnav-sub a { display: block; padding: 6px 16px; font-size: 15px; font-weight: 400; } /* as .dropdown a */
-.lnav-sub a:hover, .lnav-sub a:focus-visible { color: var(--clay); background: rgba(240, 213, 187, 0.35); }
 
 .lnav-burger { display: none !important; }
 
-/* Narrow screens: the same line, a little smaller */
-@media (max-width: 900px) {
-  .lnav { font-size: 15px; }
-  .lnav-list { gap: 16px; }
-  .lnav-join { padding: 5px 12px !important; }
-}
-/* Phones, upright or on their side: the hamburger alone, just where the
-   navbar keeps its own (or its right end, on its side), so the navbar and
-   its menu appear around it (js/main.js) */
+/* Phones, upright or on their side: the hamburger alone, just
+   where the navbar keeps its own (or its right end, on its side), so the
+   navbar and its menu appear around it (js/main.js) */
 @media (max-width: 720px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
-  .lnav { display: flex; justify-content: flex-end; padding: 0; }
-  .lnav::after { display: none; }
-  .lnav-sheet { display: none; }
+  .lnav-list { display: none; }
+  .lnav-home { display: none; } /* the hero's own MULVIUM is right beneath */
   .lnav-burger { display: flex !important; position: absolute; color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lnav, .lnav::after, .lnav-sub { transition: none !important; }
-}
-
-/* ---------- The footer's last line: copyright left, email right ----------
-   Last in the sheet, so it settles the sizes set for the old footer above */
-#site-footer .footer-copy {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: clamp(20px, 3vh, 36px);
-  padding: 20px var(--sf-gutter) 28px;
-  border-top: 1px solid var(--hairline);
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0;
-  text-align: left;
-  color: var(--ink-soft);
-}
-#site-footer .footer-copy a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-#site-footer .footer-copy a:hover { color: var(--clay-deep); }
-body.night-mode #site-footer .footer-copy { border-top-color: rgba(195, 175, 255, 0.2); }
-@media (max-width: 520px) {
-  #site-footer .footer-copy { flex-direction: column; font-size: 13px; }
+  .lnav, .lnav-sub { transition: none !important; }
 }
 
 /* "501(c)(3)" never breaks across lines */

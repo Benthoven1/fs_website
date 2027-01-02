@@ -1,36 +1,15 @@
-/* press.css - the press kit (brand/index.html), over css/waitlist.css.
+/* press.css - the press kit (brand/index.html), over css/waitlist.css, with css/frame.css
+   for its bar and foot.
    One measured column between fine vertical rules: a card for each download,
    the marks on light and dark tiles, the images and film in uneven grids,
    every size in three cards, a line drawing of the cosmos, and the foot. */
 
 body.pk-page:not([data-page]) {
-  --rule: rgba(27, 22, 19, 0.2);
   --gap: 20px;
-  --edge: 20px;
   font-family: "Instrument Sans", sans-serif;
   font-size: 16px;
 }
 .pk-page a { -webkit-tap-highlight-color: transparent; }
-
-/* -- Head */
-.pk-bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-  padding: 0 var(--edge);
-  background: var(--paper);
-}
-.pk-home { display: block; padding: 12px 4px 12px 0; }
-.pk-home img { display: block; width: 128px; height: auto; }
-.pk-bar nav { display: flex; gap: 24px; }
-/* On phones About Us is in the foot alone */
-@media (max-width: 479px) { .pk-bar nav a:first-child { display: none; } }
-.pk-bar nav a { padding: 10px 0; white-space: nowrap; color: var(--ink); text-decoration: none; }
-.pk-bar nav a:hover { color: var(--clay-deep); }
 
 /* -- The column, and the rules either side of it */
 .pk-rails { position: relative; }
@@ -158,22 +137,6 @@ body.pk-page:not([data-page]) {
 .pk-get { display: flex; flex: none; gap: 2px; }
 .pk-get a { padding: 12px 6px; }
 
-/* -- The cosmos in line, cut off by the foot */
-.pk-lines { height: 222px; overflow: hidden; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.pk-lines img { display: block; width: 440px; max-width: none; height: auto; margin: 32px 0 0 50%; transform: translateX(-50%); }
-
-/* -- Foot */
-.pk-foot { padding: 36px var(--edge) 24px; }
-.pk-foot nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-.pk-foot nav a, .pk-contact { font-size: 15px; }
-.pk-foot nav a { padding: 8px 0; color: var(--ink); text-decoration: none; }
-.pk-foot nav a:hover { color: var(--clay-deep); }
-.pk-foot-row { display: grid; gap: 24px; margin-top: 22px; }
-.pk-say { margin: 0; font-family: "Newsreader", serif; font-size: clamp(40px, 11.5vw, 64px); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
-.pk-contact { margin: 0; line-height: 1.55; color: var(--ink-soft); }
-.pk-page .pk-foot a.pk-button { background: var(--clay-deep); }
-.pk-page .pk-foot a.pk-button:hover { background: #7a4b36; }
-
 @media (min-width: 560px) {
   .pk-box .pk-button { width: 292px; }
 }
@@ -196,12 +159,6 @@ body.pk-page:not([data-page]) {
   .pk-film-note { justify-content: center; padding: 16px 30px; }
   .pk-film-note p { margin-bottom: 16px; }
   .pk-film-note .pk-button { margin-top: 0; }
-  .pk-lines { height: 386px; }
-  .pk-lines img { width: 800px; margin-top: 44px; }
-  .pk-foot { padding-top: 56px; }
-  .pk-foot nav { display: flex; justify-content: space-between; }
-  .pk-foot-row { grid-template-columns: auto auto 292px; align-items: end; justify-content: space-between; margin-top: 12px; }
-  .pk-say { font-size: clamp(38px, 4.5vw, 66px); }
 }
 /* Three sizes to a row need the room */
 @media (min-width: 760px) and (max-width: 979px) {
@@ -209,8 +166,6 @@ body.pk-page:not([data-page]) {
   .pk-size { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
   .pk-thumb { grid-row: 1 / 4; border-bottom: 0; border-right: 1px solid var(--rule); }
   .pk-size ul { grid-column: 2; }
-  .pk-foot-row { grid-template-columns: 1fr auto; }
-  .pk-say { grid-column: 1 / -1; }
 }
 
 /* The rules: two at each edge, as far as the column leaves room */
