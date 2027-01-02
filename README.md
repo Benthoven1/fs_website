@@ -9,7 +9,7 @@ be announced.
 ## Publishing
 
 Every page links its own stylesheets and scripts with a version tag
-(`css/style.css?v=20261229b`). Browsers keep the site's files for ten
+(`css/style.css?v=20270102`). Browsers keep the site's files for ten
 minutes, so without it a fresh page can arrive with a stylesheet saved from
 the last version. When a release changes CSS or JS, bump the tag on every
 page in one go (search the HTML for `?v=`).

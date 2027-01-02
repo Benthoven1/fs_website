@@ -983,7 +983,8 @@ body.hero-reset .hero-statement .hw > span { transition: none !important; }
   will-change: opacity;
 }
 #loading-screen,
-.ls-bg {
+.ls-bg,
+html.ls-instant-cover.wl-js::before {
   background-color: #eceae5;
   background-image:
     radial-gradient(ellipse 60% 50% at 38% 18%, rgba(240, 213, 187, 0.55) 0%, transparent 68%),
@@ -1016,6 +1017,18 @@ html.ls-instant-cover #loading-screen {
   display: block !important;
   opacity: 1 !important;
   pointer-events: all !important;
+}
+
+/* The home page's markup arrives before the loader's, which closes the body,
+   and browsers paint what has arrived: the waitlist button would flash on bare
+   paper. This draws the loader's paper from the first paint until js/ls.js
+   takes over and drops the class. (Only the home page has .wl-js; the
+   sub-pages' bodies start transparent.) */
+html.ls-instant-cover.wl-js::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 599;
 }
 
 .ls-frame {
