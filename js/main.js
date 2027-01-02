@@ -1398,11 +1398,12 @@ function updateExpansionScroll() {
 }
 
 
-// ── Scroll reveal — the letter rises in as it enters view ──
+// ── Scroll reveal — the letter and footer rise in as they enter view ──
 {
   const rvSelectors = [
     "#letter-section .letter-body > *",
     "#letter-section .letter-close",
+    "#site-footer .footer-copy",
   ];
   const rvEls = document.querySelectorAll(rvSelectors.join(", "));
   rvEls.forEach((el) => el.classList.add("rv"));

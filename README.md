@@ -95,7 +95,7 @@ and redeploy the script.
 - Type: three faces from Google Fonts. Newsreader for headings and prose (display
   headings at 400 to 500); Instrument Sans for the interface (navigation, footers,
   buttons, forms, the M.SOS demonstrations); Major Mono Display for small labels, always
-  set lowercase. The MULVIUM wordmark (the hero's and the navbar's) stays in Lora, as in
+  set lowercase. The MULVIUM wordmark (the hero's, the navbar's and the home footer's) stays in Lora, as in
   the press kit and the film, and the M.SOS word globe keeps Lora and IBM Plex Sans,
   since its words are packed by the shape of those letters.
 - The main menu: Dear Leader, Offerings (Fiscal Sponsorship and MulviumSOS), About Us,
@@ -169,13 +169,22 @@ and redeploy the script.
   visit's place in it, from waitlist.js's record in sessionStorage: once an
   email is given it reads "Continue the questionnaire" and leads to the
   questionnaire; once the questions are done, "You're on the list".
-- Every page opens and closes the same way (`css/frame.css`), after the press
-  kit: a flat bar with the wordmark (`brand/mulvium-wordmark-ink.svg`, in the
-  colour of its text) on the left and plain links on the right, and a foot
-  with the line drawing of the cosmos (`brand/cosmos-lines.svg`), a row of
-  links, a closing line, the email address and the waitlist. The navbar with
-  menus is in `css/style.css`. Bars over a 3D canvas stay a hair short of
-  opaque (`--paper-bar`): a fully opaque one can cut the canvas short.
+- Every page opens the same way, after the press kit: a flat bar with the
+  wordmark (`brand/mulvium-wordmark-ink.svg`, in the colour of its text) on
+  the left and plain links on the right (`css/frame.css`; the navbar with menus
+  is in `css/style.css`). Bars over a 3D canvas stay a hair short of opaque
+  (`--paper-bar`): a fully opaque one can cut the canvas short.
+- Every page but the home page closes with the press kit's foot
+  (`css/frame.css`): the line drawing of the cosmos (`brand/cosmos-lines.svg`;
+  left out on About Us), a row of links, a closing line, the email address
+  and the waitlist.
+- The home page's footer (`css/home-footer.css`, `js/footer.js`): a closing
+  line and the waitlist, the site's links in three columns, then MULVIUM
+  across the page. As it comes into view its letters run through the film's
+  many faces and settle on their own, as at the end of the launch film;
+  pointing at a letter turns it over again. The faces are fetched only as the
+  footer nears, cut down to the letters of MULVIUM. Under it, the copyright,
+  privacy policy and email address.
 - `images/` — stills of each company's animation, shown in the Offerings menu.
   `offer-fiscal.webp` is the Fiscal Sponsorship page's bowl, rendered at 960 × 720 from
   the page itself, so it shows the four current pictures; render it again when one changes.

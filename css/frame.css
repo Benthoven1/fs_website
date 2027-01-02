@@ -1,9 +1,9 @@
-/* frame.css - what every page shares at its top and bottom: the wordmark,
+/* frame.css - what the pages share at their top and bottom: the wordmark,
    the plain bar of the standalone pages (the press kit, privacy), and the
    foot: the cosmos in line, a row of links, then a statement, a contact and
-   the waitlist. The site's own navbar, with its menus, is in style.css and
-   follows the same measure. Loaded after style.css or waitlist.css, whose
-   colours it uses. */
+   the waitlist. The home page keeps a footer of its own
+   (css/home-footer.css), and the navbar with its menus is in style.css.
+   Loaded after style.css or waitlist.css, whose colours it uses. */
 
 :root { --edge: 20px; --rule: rgba(27, 22, 19, 0.2); }
 
@@ -96,11 +96,3 @@
   .foot-row { grid-template-columns: 1fr auto; }
   .foot-say { grid-column: 1 / -1; }
 }
-
-/* Under the letter, in the night sky */
-body.night-mode { --rule: rgba(195, 175, 255, 0.24); }
-body.night-mode .foot { background: transparent; color: rgba(255, 255, 255, 0.94); z-index: 1; }
-body.night-mode .foot-lines img { filter: invert(1) brightness(1.25); }
-body.night-mode .foot-nav a:hover { color: #f3d9a8; }
-body.night-mode .foot-contact { color: rgba(255, 255, 255, 0.78); }
-body.night-mode .foot-contact a { color: #f3d9a8; }
