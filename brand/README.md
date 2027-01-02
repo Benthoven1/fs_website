@@ -12,6 +12,17 @@ the sphere with the landing page's own material, lights and camera angle
 | `mulvium-sphere-1024.png` | 1024 × 1024 | Profile icon: the sphere on paper, with margin for circular crops |
 | `mulvium-sphere-400.png` | 400 × 400 | The same, at the size most profiles display |
 | `mulvium-sphere-transparent-1024.png` | 1024 × 1024 | The sphere alone, on transparency |
+| `mulvium-sphere-rings-transparent.png` | 2480 × 2306 | The sphere with its rings and planets, on transparency |
+| `mulvium-sphere-blue-transparent.png` | 2480 × 1619 | Fiscal Sponsorship's sphere and its ring, on transparency |
+
+**The wordmark:** `mulvium-wordmark-ink` and `mulvium-wordmark-white`, each as
+SVG and as a 3000-pixel PNG on transparency. MULVIUM in Lora, regular, with
+the home page's spacing (0.3em), as outlines.
+
+**The downloads:** `mulvium-brand-kit.zip` (the wordmark and the sphere) and
+`mulvium-images.zip` (the ringed spheres, and the wordmark and cosmos sets at
+every size). After changing a file in either, run
+`python3 brand/render/kit.py`, or the downloads keep the old one.
 
 **The hero, in three sets.** Every set comes at the same five sizes:
 
@@ -37,8 +48,13 @@ page as it orbits.
 
 - **The sphere:** serve `brand/render/` over HTTP and open `sphere.html`
   (`?bg=paper|none`, `&fill=` the share of the frame it fills, `&size=` in
-  pixels); save the canvas. The files here use `bg=paper&fill=0.62` and
-  `bg=none&fill=0.92`, at 1024.
+  pixels); save the canvas. The files here use `bg=paper&fill=0.62`, at 1024.
+- **The spheres on transparency:** open `render/rings.html` the same way, with
+  `?w=star`, `?w=cosmos` or `?w=blue`; save the canvas, trim it and scale it
+  down. They leave out the scene's light from behind, whose glare looks like a
+  bite out of the sphere on white.
+- **The press kit's line drawing:** `python3 brand/render/lines.py >
+  brand/cosmos-lines.svg`, from the same rings and camera.
 - **The hero:** follow the steps at the top of `render/capture-hero.js` (a third
   argument such as `mulvium-wordmark` makes one set only), then
   scale each `@2x` capture to half size (Lanczos) for the exact sizes above.

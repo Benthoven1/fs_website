@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"></head><body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.min.js"}}</script>
+<script type="module">
+// The spheres on transparency: ?w=cosmos (the landing's, with its rings, js/main.js),
+// ?w=blue (Fiscal Sponsorship's, js/bowl.js) or ?w=star (the landing's alone). Same materials, lights and cameras.
+import * as THREE from "three";
+const q=new URLSearchParams(location.search),what=q.get("w"),N=4096;
+const r=new THREE.WebGLRenderer({canvas:document.getElementById("c"),antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(N,N,false);r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
+const s=new THREE.Scene(),L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);s.add(l)};
+s.add(new THREE.AmbientLight(0xfff7e8,.35),new THREE.HemisphereLight(0xffffff,0xd9cfb0,.75));
+L(0xffffff,1.1,6,10,8);L(0xfff1d8,.5,-8,3,-4);// The scene's third light shines from behind; alone on white its glare reads as a bite
+// out of the sphere, so it is left out here
+
+const M=(c,k=.38)=>new THREE.MeshStandardMaterial({color:c,roughness:k,metalness:0});
+const ball=(R,c,k)=>new THREE.Mesh(new THREE.SphereGeometry(R,256,192),M(c,k)),ring=R=>new THREE.Mesh(new THREE.TorusGeometry(R,.045,48,720),M(0xcdbe96,.35));
+let cam;
+if(what==="blue"){const b=ball(1.55,0xB8CAE0,.34);b.position.y=1.55;s.add(b);const g=ring(2.45);g.rotation.set(Math.PI/2-.22,.18,0);g.position.y=1.15;s.add(g);
+ cam=new THREE.PerspectiveCamera(32,1,.1,200);const at=new THREE.Vector3(0,1.55,0);cam.position.copy(at).addScaledVector(new THREE.Vector3(0,4.85,7.6).normalize(),10.6);cam.lookAt(at);
+}else if(what==="star"){s.add(ball(1.25,0xF0D5BB));const k=new THREE.Vector3(0,2.6,14.5).normalize(),t=Math.tan(Math.PI/12);
+ cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.copy(k.multiplyScalar(1.25/Math.sin(Math.atan(.92*t))));cam.lookAt(0,0,0);
+}else{s.add(ball(1.25,0xF0D5BB));const P=Math.PI;
+ [[3,0xC4DDB8,[0,0,0],1.22],[3.8,0xB8CAE0,[P/2,0,0],2.1],[4.5,0xE0B8C8,[P/3.2,P/5+P/2,0],5.45],[5,0xB8DDD8,[P/3.2,P/5,0],4.0]].forEach(([R,c,t,ph])=>{
+  const g=new THREE.Group();g.rotation.set(...t);g.add(ring(R));if(what==="cosmos"){const b=ball(.42,c);b.position.set(R*Math.cos(ph),R*Math.sin(ph),0);g.add(b)}s.add(g)});
+ cam=new THREE.PerspectiveCamera(42,1,.1,200);cam.position.set(0,2.6,14.5);cam.lookAt(0,0,0);}
+r.render(s,cam);window.ok=r.getContext().getError()===0;
+</script>
+</body></html>
