@@ -10,6 +10,7 @@
 // graph: a ripple spreads outward through the edges and sparks stream from
 // its vertex.
 import * as THREE from "three";
+import { warmUp } from "./warm-up.js?v=20270102e";
 
 const canvas = document.getElementById("mesh-bg");
 if (!canvas) throw new Error("contact-mesh: #mesh-bg not found");
@@ -211,7 +212,7 @@ function startEntrance() {
 // (deferred a tick: the clock below must exist first)
 if (window["__mulvium_ls-hole"]) setTimeout(startEntrance); // flag set by ls.js
 else document.addEventListener("mulvium:ls-hole", startEntrance);
-setTimeout(startEntrance, 3500); // safety if the overlay is absent
+if (!window.mulviumLS) setTimeout(startEntrance); // no loading screen to wait for
 
 // ── Ambient signal pulses — points travelling the edges at constant rate ─────
 const PULSE_N = motionOK ? 8 : 0;
@@ -437,7 +438,9 @@ function animate() {
   camera.position.z += (CAM_BASE.z - camera.position.z) * (1 - Math.pow(0.01, dt));
   camera.lookAt(0, 0, 0);
 
-  renderer.render(scene, camera);
+  if (warm) renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
+let warm = false;
 animate();
+warmUp({ renderer, scene, camera, start: () => { warm = true; } });

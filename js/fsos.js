@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { STYLES, FAMILIES, vocabulary, slotSize, drawWord } from "./fsos-words.js";
 import CLOUD from "./fsos-cloud.js";
 import { scrollCue } from "./scroll-cue.js";
+import { warmUp } from "./warm-up.js?v=20270102e";
 
 const canvas = document.getElementById("fsos-canvas");
 if (!canvas) throw new Error("fsos: #fsos-canvas not found");
@@ -270,8 +271,9 @@ function repaintIfFontsArrived() {
 }
 document.fonts.addEventListener("loadingdone", repaintIfFontsArrived);
 function fontsReady() {
-  const link = document.querySelector('link[href*="fonts.googleapis"]');
-  const sheet = !link || link.sheet ? Promise.resolve() : new Promise((r) => {
+  // (it applies once loaded: see its onload, which turns it from print to all)
+  const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
+  const sheet = !link || (link.sheet && link.media !== "print") ? Promise.resolve() : new Promise((r) => {
     link.addEventListener("load", r, { once: true });
     link.addEventListener("error", r, { once: true });
   });
@@ -280,7 +282,7 @@ function fontsReady() {
 const planetColor = new THREE.Color(PASTEL_FSOS);
 let cloudReady = false;
 const fontsLoaded = fontsReady().catch(() => {});
-Promise.race([fontsLoaded, new Promise((r) => setTimeout(r, 4000))]).then(() => {
+const cloudBuilt = Promise.race([fontsLoaded, new Promise((r) => setTimeout(r, 4000))]).then(() => {
   buildCloud();
   cloudReady = true;
   fontsLoaded.then(repaintIfFontsArrived);
@@ -428,7 +430,7 @@ function onDone() { onHole(); if (!isFinite(doneT)) doneT = clock.getElapsedTime
 // ls.js flags each event on window (e.g. window["__mulvium_ls-hole"]) for late listeners
 if (window["__mulvium_ls-hole"]) onHole(); else document.addEventListener("mulvium:ls-hole", onHole);
 if (window["__mulvium_ls-done"]) onDone(); else document.addEventListener("mulvium:ls-done", onDone);
-setTimeout(onDone, 10000); // safety if the overlay never reports
+if (!window.mulviumLS) onDone(); // no loading screen to wait for
 
 const RESOLVE = 3.0;        // planet → words
 const GROW = 2.8;           // the body grows, from the neck down
@@ -445,6 +447,7 @@ const easeOutBack = (t) => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1,
 const tmpColor = new THREE.Color(), camDir = new THREE.Vector3(), nWorld = new THREE.Vector3();
 const target = new THREE.Vector3(), viewDir = new THREE.Vector3();
 const viewHead = new THREE.Vector3(0, 0.16, 1).normalize(), viewQ = new THREE.Vector3(0.35, 0.1, 1).normalize();
+let warm = false;
 let lastT = 0, nextGlint = 0, colorsDirty = false, settled = false;
 
 function animate() {
@@ -452,7 +455,7 @@ function animate() {
   const t = clock.getElapsedTime();
   const dt = Math.min(0.05, t - lastT);
   lastT = t;
-  if (!onScreen) return;
+  if (!warm || !onScreen) return;
 
   // The resolve begins once the overlay has gone and the cloud is built;
   // words facing the viewer go first
@@ -542,3 +545,4 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
+warmUp({ renderer, scene, camera, after: cloudBuilt, start: () => { warm = true; } });
