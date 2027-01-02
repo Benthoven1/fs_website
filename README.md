@@ -172,7 +172,9 @@ and redeploy the script.
 - Every page opens the same way, after the press kit: a flat bar with the
   wordmark (`brand/mulvium-wordmark-ink.svg`, in the colour of its text) on
   the left and plain links on the right (`css/frame.css`; the navbar with menus
-  is in `css/style.css`). Bars over a 3D canvas stay a hair short of opaque
+  is in `css/style.css`). On the home page the same navbar stands over the cosmos
+  from the start; its wordmark appears once the hero has scrolled away
+  (`body.past-hero`), or in the orbit view. Bars over a 3D canvas stay a hair short of opaque
   (`--paper-bar`): a fully opaque one can cut the canvas short.
 - Every page but the home page closes with the press kit's foot
   (`css/frame.css`): the line drawing of the cosmos (`brand/cosmos-lines.svg`;
