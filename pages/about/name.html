@@ -11,22 +11,21 @@
   <meta property="og:url" content="https://mulvium.org/pages/about/name.html" />
   <meta property="og:title" content="On the Name" />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="../../css/style.css?v=20270102b" />
-  <link rel="stylesheet" href="../../css/name.css?v=20270102b" />
+  <link rel="stylesheet" href="../../css/style.css?v=20270102c" />
+  <link rel="stylesheet" href="../../css/frame.css?v=20270102c" />
+  <link rel="stylesheet" href="../../css/name.css?v=20270102c" />
   <link rel="preload" as="image" type="image/webp" href="../../Musical.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Pictorial.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Luxor.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Batad.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+SC:wght@500&family=Inter:wght@600&family=Italiana&family=Playfair+Display:wght@500&text=MULViuM&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
 </head>
 <body style="opacity:0" class="name-page">
-  <div id="nav-cap" aria-hidden="true"></div>
   <nav class="navbar visible" aria-hidden="false">
     <div class="nav-brand">
-      <a href="../../" id="brand-link"><span class="bl bl-1">M</span><span class="bl bl-2">U</span><span class="bl bl-3">L</span><span class="bl bl-4">V</span><span class="bl bl-5">i</span><span class="bl bl-6">u</span><span class="bl bl-7">M</span></a>
+      <a href="../../" id="brand-link" aria-label="Mulvium, home"><span class="wordmark"></span></a>
     </div>
     <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
@@ -68,8 +67,8 @@
           </a></li>
         </ul>
       </li>
-      <li class="nav-item nav-item--cta">
-        <a href="../../#waitlist" class="nav-trigger nav-cta">Join the waitlist</a>
+      <li class="nav-item">
+        <a href="../../#waitlist" class="nav-trigger">Join the waitlist</a>
       </li>
     </ul>
   </nav>
@@ -303,47 +302,26 @@
     </article>
   </main>
 
-  <footer id="site-footer" class="site-footer">
-    <div class="sf-inner">
-      <div class="sf-brand">
-        <p class="sf-line">Start something that matters.</p>
-        <a class="sf-join" href="../../#waitlist">Join the waitlist<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
-      </div>
-      <nav class="sf-cols" aria-label="Site">
-        <div class="sf-col">
-          <p class="sf-head">Mulvium</p>
-          <ul>
-            <li><a href="../../#orbit">Dear Leader</a></li>
-          </ul>
-        </div>
-        <div class="sf-col">
-          <p class="sf-head">Offerings</p>
-          <ul>
-            <li><a href="../../pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a></li>
-            <li><a href="../../pages/offerings/msos.html">MulviumSOS</a></li>
-          </ul>
-        </div>
-        <div class="sf-col">
-          <p class="sf-head">About Us</p>
-          <ul>
-            <li><a href="../../pages/about/about.html#people">People</a></li>
-            <li><a href="../../pages/about/about.html#careers">Careers</a></li>
-            <li><a href="../../pages/about/about.html#contact">Contact Us</a></li>
-            <li><a href="../../pages/about/name.html">On the Name</a></li>
-            <li><a href="../../pages/about/values.html">Values</a></li>
-            <li><a href="../../brand/">Press kit</a></li>
-          </ul>
-        </div>
+  <!-- The foot every page shares (css/frame.css): the cosmos in line, as in
+       the press kit, over the site's links and the waitlist -->
+  <footer id="site-footer" class="foot">
+    <div class="foot-lines" aria-hidden="true"><img src="../../brand/cosmos-lines.svg" width="1000" height="860" alt="" loading="lazy" decoding="async" /></div>
+    <div class="foot-in">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="../../#orbit">Dear Leader</a>
+        <a href="../../pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a>
+        <a href="../../pages/offerings/msos.html">MulviumSOS</a>
+        <a href="../../pages/about/about.html">About Us</a>
+        <a href="../../pages/about/name.html">On the Name</a>
+        <a href="../../pages/about/values.html">Values</a>
+        <a href="../../brand/">Press kit</a>
+        <a href="../../privacy/">Privacy</a>
       </nav>
-    </div>
-    <!-- The wordmark, as wide as the page: as it comes into view its letters
-         run through many faces and settle on their own, as at the end of the
-         launch film (js/footer.js); pointing at a letter turns it over again.
-           It is the brand's signature, not a link -->
-    <div class="sf-mark" role="img" aria-label="Mulvium"><span class="sf-mark-word" aria-hidden="true">MULVIUM</span><sup class="sf-tm" aria-hidden="true">&trade;</sup></div>
-    <div class="footer-copy">
-      <p>&copy; <span id="year"></span> Mulvium. All rights reserved. &middot; <a href="../../privacy/">Privacy</a></p>
-      <p><a href="mailto:hello@mulvium.org">hello@mulvium.org</a></p>
+      <div class="foot-row">
+        <p class="foot-say">Start something that matters</p>
+        <p class="foot-contact">Questions<br /><a href="mailto:hello@mulvium.org">hello@mulvium.org</a><br />&copy; <span id="year">2027</span> Mulvium</p>
+        <a class="foot-join" href="../../#waitlist">Join the waitlist <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+      </div>
     </div>
   </footer>
 
@@ -357,13 +335,12 @@
     <div id="ls-f4" class="ls-frame"><div class="ls-img"></div></div>
   </div>
 
-  <script src="../../js/ls.js?v=20270102b" data-no-scene></script>
-  <script type="module" src="../../js/name.js?v=20270102b"></script>
-  <script src="../../js/cursor.js?v=20270102b" defer></script>
-  <script src="../../js/nav.js?v=20270102b"></script>
-  <script src="../../js/page-transition.js?v=20270102b"></script>
+  <script src="../../js/ls.js?v=20270102c" data-no-scene></script>
+  <script type="module" src="../../js/name.js?v=20270102c"></script>
+  <script src="../../js/cursor.js?v=20270102c" defer></script>
+  <script src="../../js/nav.js?v=20270102c"></script>
+  <script src="../../js/page-transition.js?v=20270102c"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="../../js/footer.js?v=20270102b" defer></script>
-  <script src="../../js/waitlist-state.js?v=20270102b" defer></script>
+  <script src="../../js/waitlist-state.js?v=20270102c" defer></script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+/* frame.css - what every page shares at its top and bottom: the wordmark,
+   the plain bar of the standalone pages (the press kit, privacy), and the
+   foot: the cosmos in line, a row of links, then a statement, a contact and
+   the waitlist. The site's own navbar, with its menus, is in style.css and
+   follows the same measure. Loaded after style.css or waitlist.css, whose
+   colours it uses. */
+
+:root { --edge: 20px; --rule: rgba(27, 22, 19, 0.2); }
+
+/* -- The wordmark: the press kit's own file, in the colour of its text */
+.wordmark {
+  display: block;
+  width: 128px;
+  aspect-ratio: 6555 / 716;
+  background: currentColor;
+  -webkit-mask: url("../brand/mulvium-wordmark-ink.svg") center / contain no-repeat;
+  mask: url("../brand/mulvium-wordmark-ink.svg") center / contain no-repeat;
+}
+
+/* -- The plain bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 var(--edge);
+  background: var(--paper);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 16px;
+  font-size-adjust: none;
+}
+.bar a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.bar a:hover { color: var(--clay-deep); }
+.bar-home { display: block; padding: 14px 4px 14px 0; }
+.bar nav { display: flex; gap: 24px; }
+.bar nav a { padding: 10px 0; white-space: nowrap; }
+/* On phones About Us is in the foot alone */
+@media (max-width: 479px) { .bar nav a:first-child { display: none; } }
+
+/* -- The foot */
+.foot {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 15px;
+  font-size-adjust: none;
+  letter-spacing: 0;
+  overflow-x: clip;
+}
+.foot a { text-decoration: none; }
+/* The cosmos in line (brand/render/lines.py), cut off by the rule beneath */
+.foot-lines { height: 222px; overflow: hidden; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.foot-lines img { display: block; width: 440px; max-width: none; height: auto; margin: 32px 0 0 50%; transform: translateX(-50%); }
+.foot-in { padding: 36px var(--edge) 24px; }
+.foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.foot-nav a { padding: 8px 0; color: inherit; line-height: 1.5; transition: color 0.2s; }
+.foot-nav a:hover { color: var(--clay-deep); }
+.foot-row { display: grid; gap: 24px; margin-top: 22px; }
+.foot-say { margin: 0; font-family: "Newsreader", serif; font-weight: 400; font-size: clamp(40px, 11.5vw, 64px); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.foot-contact { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+.foot-contact a { color: var(--clay-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.foot a.foot-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 16px;
+  background: var(--clay-deep);
+  color: #fff;
+  font-family: "Major Mono Display", monospace;
+  text-transform: lowercase;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+.foot a.foot-join:hover { background: #7a4b36; }
+.foot-join svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.foot-join:hover svg { transform: translateX(3px); }
+
+@media (min-width: 760px) {
+  .foot-lines { height: 386px; }
+  .foot-lines img { width: 800px; margin-top: 44px; }
+  .foot-in { padding-top: 56px; }
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .foot-row { grid-template-columns: auto auto 292px; align-items: end; justify-content: space-between; margin-top: 12px; }
+  .foot-say { font-size: clamp(38px, 4.5vw, 66px); }
+}
+@media (min-width: 760px) and (max-width: 979px) {
+  .foot-row { grid-template-columns: 1fr auto; }
+  .foot-say { grid-column: 1 / -1; }
+}
+
+/* Under the letter, in the night sky */
+body.night-mode { --rule: rgba(195, 175, 255, 0.24); }
+body.night-mode .foot { background: transparent; color: rgba(255, 255, 255, 0.94); z-index: 1; }
+body.night-mode .foot-lines img { filter: invert(1) brightness(1.25); }
+body.night-mode .foot-nav a:hover { color: #f3d9a8; }
+body.night-mode .foot-contact { color: rgba(255, 255, 255, 0.78); }
+body.night-mode .foot-contact a { color: #f3d9a8; }

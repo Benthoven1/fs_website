@@ -15,7 +15,7 @@
   --tint-edge: rgba(104, 146, 90, 0.34);
   --home: rgba(184, 202, 224, 0.52);       /* Fiscal Sponsorship's blue */
   --home-edge: rgba(84, 116, 158, 0.32);
-  --bar-h: 52px;
+  --bar-h: 56px;
   /* the cosmos's pastels, for the questions' choices */
   --q-star: #f0d5bb;
   --q-green: #c4ddb8;
@@ -66,31 +66,6 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   outline-offset: 3px;
 }
 [hidden] { display: none !important; }
-
-/* -- Header */
-.wl-bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  height: var(--bar-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  background: rgba(236, 234, 229, 0.92);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--hairline);
-}
-.wl-mark {
-  font-family: "Major Mono Display", monospace;
-  text-transform: lowercase;
-  font-size-adjust: none;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  text-decoration: none;
-}
 
 /* -- Signup */
 .wl-signup { max-width: 34em; }
@@ -835,21 +810,9 @@ html.wl-js .wl-bubble.is-in .wl-cloud > * { opacity: 1; translate: none; }
   .wl-bubble.is-in .wl-cloud, .wl-bubble.is-in .wl-dot { animation: none !important; }
 }
 
-/* -- Footer */
-.wl-foot {
-  margin-top: 40px;
-  padding: 26px 20px 34px;
-  border-top: 1px solid var(--hairline);
-  text-align: center;
-  font-size: 16px;
-  color: var(--ink-soft);
-}
-.wl-foot p { margin: 0 0 6px; }
-.wl-brandline { font-style: italic; font-size: 18px; }
-
 /* -- The privacy page */
 .wl-h1--apply { font-size: clamp(30px, 6vw, 44px); }
-.wl-doc { max-width: 680px; margin: 0 auto; padding: 22px 20px 0; }
+.wl-doc { max-width: 680px; margin: 0 auto; padding: 22px 20px 72px; }
 .wl-doc h2 { font-weight: 500; font-size: 24px; margin: 30px 0 8px; }
 .wl-doc p, .wl-doc li { color: var(--ink-soft); }
 .wl-doc ul { padding-left: 1.2em; }
@@ -862,7 +825,6 @@ html.wl-js .wl-bubble.is-in .wl-cloud > * { opacity: 1; translate: none; }
   .wl-choices button { padding: 9px 16px 10px; font-size: 18px; }
 }
 @media (min-width: 960px) {
-  .wl-bar { padding: 0 40px; }
   .wl-content { padding: 0 40px; }
   .wl-sec { padding-top: 88px; }
   .wl-sec--lead { padding-top: 104px; }

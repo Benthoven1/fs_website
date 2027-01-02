@@ -15,15 +15,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/waitlist.css?v=20270102b" />
-  <link rel="stylesheet" href="../css/press.css?v=20270102b" />
+  <link rel="stylesheet" href="../css/waitlist.css?v=20270102c" />
+  <link rel="stylesheet" href="../css/frame.css?v=20270102c" />
+  <link rel="stylesheet" href="../css/press.css?v=20270102c" />
 </head>
 <body class="pk-page">
   <!-- The press kit: a card for each download, the marks on light and dark,
        the images, the film, and every size. Previews come from thumbs/; how
        the files are made is in README.md. -->
-  <header class="pk-bar">
-    <a class="pk-home" href="../" aria-label="Mulvium, home"><img src="mulvium-wordmark-ink.svg" width="128" height="14" alt="" /></a>
+  <header class="bar">
+    <a class="bar-home" href="../" aria-label="Mulvium, home"><span class="wordmark"></span></a>
     <nav aria-label="Site">
       <a href="../pages/about/about.html">About Us</a>
       <a href="../#waitlist">Join the waitlist</a>
@@ -119,19 +120,26 @@
     </main>
   </div>
 
-  <div class="pk-lines" aria-hidden="true"><img src="cosmos-lines.svg" width="1000" height="860" alt="" loading="lazy" decoding="async" /></div>
-
-  <footer class="pk-foot">
-    <nav aria-label="Footer">
-      <a href="../privacy/">Privacy</a>
-      <a href="../pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a>
-      <a href="../pages/offerings/msos.html">MulviumSOS</a>
-      <a href="../pages/about/about.html">About Us</a>
-    </nav>
-    <div class="pk-foot-row">
-      <p class="pk-say">Start something that matters</p>
-      <p class="pk-contact">Press &amp; questions<br /><a href="mailto:hello@mulvium.org">hello@mulvium.org</a><br />&copy; <span id="year">2026</span> Mulvium</p>
-      <a class="pk-button" href="../#waitlist">Join the waitlist <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+  <!-- The foot every page shares (css/frame.css): the cosmos in line, as in
+       the press kit, over the site's links and the waitlist -->
+  <footer id="site-footer" class="foot">
+    <div class="foot-lines" aria-hidden="true"><img src="../brand/cosmos-lines.svg" width="1000" height="860" alt="" loading="lazy" decoding="async" /></div>
+    <div class="foot-in">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="../#orbit">Dear Leader</a>
+        <a href="../pages/offerings/fiscal-sponsorship.html">Fiscal Sponsorship</a>
+        <a href="../pages/offerings/msos.html">MulviumSOS</a>
+        <a href="../pages/about/about.html">About Us</a>
+        <a href="../pages/about/name.html">On the Name</a>
+        <a href="../pages/about/values.html">Values</a>
+        <a href="../brand/">Press kit</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+      <div class="foot-row">
+        <p class="foot-say">Start something that matters</p>
+        <p class="foot-contact">Questions<br /><a href="mailto:hello@mulvium.org">hello@mulvium.org</a><br />&copy; <span id="year">2027</span> Mulvium</p>
+        <a class="foot-join" href="../#waitlist">Join the waitlist <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+      </div>
     </div>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

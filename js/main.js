@@ -70,7 +70,6 @@ const ORBITS = [
 
 const canvas            = document.getElementById("cosmos");
 const navbar            = document.getElementById("navbar");
-const navCap            = document.getElementById("nav-cap");
 const brandLink         = document.getElementById("brand-link");
 const body              = document.body;
 const expansionWrapper  = document.getElementById("expansion-wrapper");
@@ -935,10 +934,10 @@ function fadeInLoadingScreen(onReady, zoom) {
   });
 }
 
-brandLink.addEventListener("click", (e) => {
+[brandLink, document.querySelector(".lnav-home")].forEach((el) => el && el.addEventListener("click", (e) => {
   e.preventDefault();
   window.location.reload();
-});
+}));
 
 // "Dear Leader" links (navbar and footer) and the waitlist's thought bubbles
 // open the overhead orbit view, from the start of its animation
@@ -1168,7 +1167,7 @@ function pointToSphere(id) {
       // On a phone on its side the navbar shows its links, not its burger:
       // the hamburger sits at the navbar's right end instead
       const shown = own.offsetParent !== null;
-      burger.style.left = navbar.offsetLeft + (shown ? own.offsetLeft : navbar.offsetWidth - 44 - 22) + "px";
+      burger.style.left = navbar.offsetLeft + (shown ? own.offsetLeft : navbar.offsetWidth - 44 - 20) + "px";
       burger.style.top = navbar.offsetTop + (shown ? own.offsetTop : (navbar.offsetHeight - 44) / 2) + "px";
     };
     placeBurger();
@@ -1352,12 +1351,12 @@ function animate() {
     m.mesh.material.opacity = Math.sin(Math.PI * Math.min(1, m.t)) * 0.85 * p1e;
   });
 
-  // Keep navbar and nav-cap background in exact sync with the canvas lerp
-  { const _r = (a, b) => Math.round(a + (b - a) * p1e);
-    if (navbar) navbar.style.backgroundColor =
-      `rgba(${_r(255,6)},${_r(255,4)},${_r(255,18)},${(0.86+0.02*p1e).toFixed(3)})`;
-    if (navCap) navCap.style.backgroundColor =
-      `rgb(${_r(236,6)},${_r(234,4)},${_r(229,18)})`; }
+  // Keep the navbar's background in exact sync with the canvas lerp
+  if (navbar) {
+    const _r = (a, b) => Math.round(a + (b - a) * p1e);
+    // (a hair short of opaque: css/style.css --paper-bar)
+    navbar.style.backgroundColor = `rgba(${_r(236,6)},${_r(234,4)},${_r(229,18)},0.996)`;
+  }
 
   // ── Hero choreography ───────────────────────────────────────────────────────
   // MULVIUM dissolves over the first half of the 3D→2D camera transition, and
@@ -1399,12 +1398,11 @@ function updateExpansionScroll() {
 }
 
 
-// ── Scroll reveal — the letter and footer rise in as they enter view ──
+// ── Scroll reveal — the letter rises in as it enters view ──
 {
   const rvSelectors = [
     "#letter-section .letter-body > *",
     "#letter-section .letter-close",
-    "#site-footer .footer-copy",
   ];
   const rvEls = document.querySelectorAll(rvSelectors.join(", "));
   rvEls.forEach((el) => el.classList.add("rv"));

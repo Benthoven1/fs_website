@@ -96,8 +96,7 @@ html:has(body.contact-page) { scroll-behavior: smooth; }
 body.contact-page #site-footer {
   position: relative;
   z-index: 2;
-  background: transparent;
-  border-top: none;
+  background: var(--paper-bar); /* covers the network behind the page */
 }
 
 @media (max-height: 720px) {
