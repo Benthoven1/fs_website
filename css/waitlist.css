@@ -1,6 +1,6 @@
 /* waitlist.css - the waitlist drawer on the home page (index.html, with
-   css/style.css and css/pitch.css), the privacy page and the press kit
-   (brand/), which load it alone. Its base rules (body, links) apply only to
+   css/style.css and css/pitch.css), the privacy page, which loads it alone,
+   and the press kit (brand/), with css/press.css. Its base rules (body, links) apply only to
    those standalone pages, so the home page's own stay as they are. */
 
 :root {
@@ -868,25 +868,6 @@ html.wl-js .wl-bubble.is-in .wl-cloud > * { opacity: 1; translate: none; }
   .wl-sec--lead { padding-top: 104px; }
   #waitlist .wl-elsewhere { text-align: center; }
 }
-
-/* -- The press kit (brand/index.html) */
-.wl-doc.pk { max-width: 1080px; }
-.pk-group { margin-top: 40px; }
-.pk-group h2 { margin-bottom: 2px; }
-.pk-group > p { margin: 0 0 16px; }
-.pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
-.pk-card { margin: 0; }
-.pk-card--sq { max-width: 260px; }
-.pk-img { display: block; border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; background: #eceae5; }
-.pk-img img { display: block; width: 100%; height: auto; }
-.pk-films { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; }
-.pk-films .pk-card:first-child { flex: 1 1 420px; max-width: 720px; }
-.pk-films .pk-card:last-child { flex: 0 1 240px; }
-.pk-video { width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 0; }
-.pk-video--tall { aspect-ratio: 9 / 16; }
-.pk-card figcaption { margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); }
-.pk-card strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
-.pk-dl { display: block; font-size: 15px; }
 
 /* "501(c)(3)" never breaks across lines */
 .nb { white-space: nowrap; }
