@@ -7,6 +7,7 @@
 // below use the same pictures.
 import * as THREE from "three";
 import { scrollCue } from "./scroll-cue.js";
+import { warmUp } from "./warm-up.js?v=20270102e";
 
 const canvas = document.getElementById("fs-canvas");
 if (!canvas) throw new Error("bowl: #fs-canvas not found");
@@ -124,7 +125,7 @@ function glazeOnto(material, src) {
   const img = new Image();
   img.decoding = "async";
   img.src = new URL(src, document.baseURI).href;
-  img.decode().then(() => {
+  return img.decode().then(() => {
     const c = document.createElement("canvas");
     c.width = 1024; c.height = 512;
     const ctx = c.getContext("2d");
@@ -144,6 +145,7 @@ function glazeOnto(material, src) {
 
 // ── The projects: four painted spheres that settle against the bowl's floor ──
 const SR = 0.5, SD = 0.7, DROP = 5;
+const pictures = []; // each resolves once its sphere is painted
 const projects = IVORY.map((color, i) => {
   const ang = i * Math.PI / 2 + 0.5;
   const x = Math.cos(ang) * SD, z = Math.sin(ang) * SD;
@@ -154,7 +156,7 @@ const projects = IVORY.map((color, i) => {
   // to meet the camera's downward gaze (kept so as the bowl turns; see animate)
   mesh.rotation.order = "YXZ";
   mesh.rotation.x = -0.74;
-  glazeOnto(mesh.material, PICTURES[i]);
+  pictures.push(glazeOnto(mesh.material, PICTURES[i]));
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.visible = false;
@@ -209,7 +211,7 @@ function onDone() {
 // ls.js flags each event on window (e.g. window["__mulvium_ls-hole"]) for late listeners
 if (window["__mulvium_ls-hole"]) onHole(); else document.addEventListener("mulvium:ls-hole", onHole);
 if (window["__mulvium_ls-done"]) onDone(); else document.addEventListener("mulvium:ls-done", onDone);
-setTimeout(onDone, 10000); // safety if the overlay never reports
+if (!window.mulviumLS) onDone(); // no loading screen to wait for
 
 const LIFT_DUR = 1.6;          // the upper half lifts and fades
 const DROP_START = 0.9;        // first project begins to fall (after openT)
@@ -224,13 +226,13 @@ const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
 const easeOutBack = (t) => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
 const cue = scrollCue(document.getElementById("fs-cue"));
-let lastT = 0;
+let lastT = 0, warm = false;
 function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
   const dt = Math.min(0.05, t - lastT);
   lastT = t;
-  if (!onScreen) return;
+  if (!warm || !onScreen) return;
 
   // Arrival: the planet swells into place and its ring closes in around it
   const a = isFinite(holeT) ? (motionOK ? clamp01((t - holeT) / 1.1) : 1) : 0;
@@ -293,3 +295,4 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
+warmUp({ renderer, scene, camera, after: Promise.all(pictures), start: () => { warm = true; } });

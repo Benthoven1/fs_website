@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { warmUp, drawAll } from "./warm-up.js?v=20270102e";
 
 // Pastel porcelain colors
 const PASTEL_STAR    = 0xF0D5BB;
@@ -722,14 +723,17 @@ function closeFooter(now) {
 // ── Loading screen ────────────────────────────────────────────────────────────
 // The nested-frame reveal: Musical → Pictorial → Luxor → Batad open
 // as slits, a window opens inside them onto the live canvas, and the window
-// expands to fill the viewport. js/ls.js plays it (shared with the sub-pages,
-// loaded here with data-manual); this page adds the cosmos's own reveal.
+// expands to fill the viewport. js/ls.js plays it, on arrival from before this
+// script has loaded until the cosmos is ready (js/warm-up.js), when this page
+// joins in to add the cosmos's own reveal; and again between its views.
 const loadingScreen = document.getElementById("loading-screen");
 let lsPlay        = null;
 let lsActive      = false;
 let lsHoleVisible = false; // true once the canvas window first opens
+let warm          = false; // the cosmos is on the GPU, and may be drawn
+let arriving      = true;  // the loading screen of the page's own arrival
 
-function showLoadingScreen(onReady, duration, zoom) {
+function showLoadingScreen(onReady, duration, zoom, screen = window.mulviumLS.play) {
   if (lsActive) return;
   lsActive = true;
   lsHoleVisible = false;
@@ -746,9 +750,10 @@ function showLoadingScreen(onReady, duration, zoom) {
     layoutHero();
     lsActive = false;
     lsHoleVisible = false;
+    arriving = false;
   }
 
-  lsPlay = window.mulviumLS.play({
+  lsPlay = screen({
     duration: duration || 4000,
     zoom,
     onFrame(t) {
@@ -1327,9 +1332,11 @@ function animate() {
   trackLabel(dt);
 
   // Skip the GPU render while the loading screen fully covers the canvas (hole
-  // not open yet) or the canvas is scrolled out of view. All scene state still
+  // not open yet; but on arrival it is drawn from the moment it is ready, so
+  // it is already running smoothly when the window opens on it) or the canvas
+  // is scrolled out of view. All scene state still
   // updates, so the 3D world is in the right place when it is seen again.
-  if ((!lsActive || lsHoleVisible) && canvasOnScreen && !cosmosCovered) renderer.render(scene, camera);
+  if (warm && (arriving || !lsActive || lsHoleVisible) && canvasOnScreen && !cosmosCovered) renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
 
@@ -1384,26 +1391,38 @@ window.addEventListener("resize", () => {
 
 animate();
 
-// When arriving from a sub-page (sessionStorage flag set by page-transition.js),
-// play the full loading screen animation so the canvas is revealed through the
-// same frame-sequence the user already saw start on the previous page.
-// The canvas background is white on load, so the overlay fade-in (t 0→0.10)
-// is invisible — both are #ffffff until the frames appear.
+// On arrival the loading screen is already playing. Put the view the address
+// asks for beneath it, get the cosmos ready in that view, and let it open.
 {
-  const _entering = sessionStorage.getItem("ls-entering");
-  if (_entering) {
-    sessionStorage.removeItem("ls-entering");
-  }
+  sessionStorage.removeItem("ls-entering"); // set by page-transition.js
   const _hash     = window.location.hash;
   const _orbit    = _hash === "#orbit";
   const _letter   = _hash === "#letter";
   const _waitlist = _hash === "#waitlist" || _hash === "#join";
   if (_orbit || _letter || _waitlist) history.replaceState(null, "", window.location.pathname + window.location.search);
-  showLoadingScreen(() => {
-    if (_orbit) jumpTo2D();
-    if (_letter) toLetter();
-    if (_waitlist) openFooter(true);
-  }, _waitlist ? 2600 : _entering ? 5000 : 4000, _waitlist ? waitlistZoom : undefined);
+  showLoadingScreen(null, _waitlist ? 2600 : 4000, _waitlist ? waitlistZoom : undefined, window.mulviumLS.join);
+  state.lsRevealP = 0; // as the window will find it
+  if (_orbit) jumpTo2D();
+  if (_letter) toLetter();
+  if (_waitlist) openFooter(true);
+
+  // Every label the day sky shows, drawn once the typefaces are in
+  const labels = () => [
+    labelTexture("Enter Mulvium", "", false, true),
+    ...ORBITS.flatMap((o) => [false, true].map((flip) => labelTexture(o.name, o.status, false, flip))),
+  ];
+  const faces = Promise.all([
+    document.fonts.load("58px 'Major Mono Display'"), document.fonts.load("italic 44px 'Newsreader'"), document.fonts.ready,
+  ]).catch(() => {}).then(() => { labelSprite.material.map = labels()[0]; layoutHero(); });
+  warmUp({
+    renderer, scene, camera,
+    after: faces,
+    once() {
+      labels().forEach((tex) => renderer.initTexture(tex));
+      drawAll(renderer, scene, camera);
+    },
+    start() { warm = true; },
+  });
 }
 
 // When the page is restored from the browser back-forward cache the WebGL

@@ -11,17 +11,21 @@
   <meta property="og:url" content="https://mulvium.org/pages/about/about.html" />
   <meta property="og:title" content="About Us" />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="../../css/style.css?v=20270102d" />
-  <link rel="stylesheet" href="../../css/frame.css?v=20270102d" />
-  <link rel="stylesheet" href="../../css/about.css?v=20270102d" />
+  <link rel="stylesheet" href="../../css/style.css?v=20270102e" />
+  <link rel="stylesheet" href="../../css/frame.css?v=20270102e" />
+  <link rel="stylesheet" href="../../css/about.css?v=20270102e" />
   <link rel="preload" as="image" type="image/webp" href="../../Musical.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Pictorial.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Luxor.webp" />
   <link rel="preload" as="image" type="image/webp" href="../../Batad.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400;0,500;1,400&family=Major+Mono+Display&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.min.js" } }
+  </script>
   <link rel="modulepreload" href="https://unpkg.com/three@0.161.0/build/three.module.min.js" crossorigin />
+  <link rel="modulepreload" href="../../js/contact-mesh.js?v=20270102e" />
 </head>
 <body style="opacity:0" class="contact-page">
   <nav class="navbar visible" aria-hidden="false">
@@ -131,15 +135,12 @@
     <div id="ls-f4" class="ls-frame"><div class="ls-img"></div></div>
   </div>
 
-  <script src="../../js/ls.js?v=20270102d"></script>
-  <script type="importmap">
-    { "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.min.js" } }
-  </script>
-  <script type="module" src="../../js/contact-mesh.js?v=20270102d"></script>
-  <script src="../../js/cursor.js?v=20270102d" defer></script>
-  <script src="../../js/nav.js?v=20270102d"></script>
-  <script src="../../js/page-transition.js?v=20270102d"></script>
+  <script src="../../js/ls.js?v=20270102e" data-scene></script>
+  <script type="module" src="../../js/contact-mesh.js?v=20270102e"></script>
+  <script src="../../js/cursor.js?v=20270102e" defer></script>
+  <script src="../../js/nav.js?v=20270102e"></script>
+  <script src="../../js/page-transition.js?v=20270102e"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="../../js/waitlist-state.js?v=20270102d" defer></script>
+  <script src="../../js/waitlist-state.js?v=20270102e" defer></script>
 </body>
 </html>

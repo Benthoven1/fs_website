@@ -7,6 +7,7 @@
 // lifts as the camera retreats.
 import * as THREE from "three";
 import { scrollCue } from "./scroll-cue.js";
+import { warmUp } from "./warm-up.js?v=20270102e";
 
 const canvas = document.getElementById("oak-canvas");
 if (!canvas) throw new Error("oak: #oak-canvas not found");
@@ -636,19 +637,10 @@ function resize() {
 window.addEventListener("resize", resize);
 resize();
 
-// ── Warm-up: the tree and the esplanade are hidden until the pull-back, so
-// left alone their shaders would compile and their buffers and textures
-// upload on the first frame of scrolling, a visible stall. Their shaders
-// compile now, off the main thread where the browser allows; then, once,
-// the whole scene is drawn from the end of the path and drawn over in the
-// same frame, so everything is on the GPU before the reader can scroll.
-let warm = 0; // 0 compiling, 1 ready to draw once, 2 done
-{
-  tree.visible = esplanade.visible = true;
-  const compiled = renderer.compileAsync(scene, camera);
-  tree.visible = esplanade.visible = false;
-  compiled.then(() => { warm = 1; }, () => { warm = 1; });
-}
+// ── Warm-up (js/warm-up.js): the tree and the esplanade are hidden until the
+// pull-back, so they are drawn once behind the loading screen, from the end
+// of the path, and everything is on the GPU before the reader can scroll.
+let warm = false;
 const warmCam = camera.clone();
 function drawWarmUp() {
   warmCam.aspect = camera.aspect;
@@ -659,7 +651,7 @@ function drawWarmUp() {
   warmCam.updateProjectionMatrix();
   tree.visible = esplanade.visible = true;
   renderer.render(scene, warmCam);
-  warm = 2;
+  tree.visible = esplanade.visible = false;
 }
 
 // ── Entrance: the planet appears as the loading screen opens, then becomes
@@ -674,8 +666,7 @@ function onDone() {
 // ls.js flags each event on window (e.g. window["__mulvium_ls-hole"]) for late listeners
 if (window["__mulvium_ls-hole"]) onHole(); else document.addEventListener("mulvium:ls-hole", onHole);
 if (window["__mulvium_ls-done"]) onDone(); else document.addEventListener("mulvium:ls-done", onDone);
-setTimeout(onDone, 10000); // safety if the overlay never reports
-setTimeout(() => { if (warm < 2) warm = 2; }, 9000); // and if the warm-up never settles
+if (!window.mulviumLS) onDone(); // no loading screen to wait for
 
 const PINK = new THREE.Color(PASTEL_OAK), NUTC = new THREE.Color(ACORN_NUT);
 const MORPH_DUR = 2.6;
@@ -729,7 +720,7 @@ function animate() {
   // Title fades as the camera retreats; the scroll cue waits for the acorn
   if (heroText) heroText.style.opacity = String(1 - smooth(0.02, 0.14, pSmooth));
   cue.ready(m >= 0.9);
-  if (m >= 0.95 && warm === 2) releaseScroll();
+  if (m >= 0.95 && warm) releaseScroll();
 
   // If the pull-back can't hold ~45 fps for half a second, draw fewer pixels
   if (pSmooth > 0.002 && pSmooth < 1 && !covered) {
@@ -737,11 +728,13 @@ function animate() {
     if (slowFrames > 24 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); resize(); }
   }
 
-  if (warm === 1) { drawWarmUp(); placeCamera(pSmooth, easeInOut(smooth(0.25, 0.95, m))); }
-  if (!covered) renderer.render(scene, camera);
+  if (warm && !covered) renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
 animate();
+tree.visible = esplanade.visible = true; // so that their shaders compile too
+warmUp({ renderer, scene, camera, once: drawWarmUp, start: () => { warm = true; } });
+tree.visible = esplanade.visible = false;
 
 // ── The evening's conversation, in three states tied to scrolling: plain as
 // the transcript rises into view, every specific highlighted once it is well

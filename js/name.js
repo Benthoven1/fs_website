@@ -21,7 +21,7 @@ const cue = scrollCue(document.getElementById("nm-cue"));
 function onDone() { setTimeout(() => cue.ready(true), motionOK ? 1200 : 0); }
 // ls.js flags each event on window for late listeners
 if (window["__mulvium_ls-done"]) onDone(); else document.addEventListener("mulvium:ls-done", onDone);
-setTimeout(onDone, 10000); // safety if the overlay never reports
+if (!window.mulviumLS) onDone(); // no loading screen to wait for
 
 // ── Fig. 1: three roads, four roads, many roads ──────────────────────────────
 // Roads leave a centre at the given angles (degrees, 0 = east, clockwise).

@@ -1,19 +1,28 @@
-// ls.js — the loading screen. Four photographs open as slits one after
-// another, a window opens inside them onto the page, the photographs converge
-// into the window, and the window expands to the full viewport.
+// ls.js — the loading screen. It starts as soon as the page arrives and stays
+// for as long as the page is loading: four photographs open as slits, each
+// once it has itself arrived, and hold, drifting. Only when the page is ready
+// does a window open inside them onto it; the photographs converge into the
+// window, and the window expands to the full viewport.
 //
-// Sub-pages play it on load and dispatch:
+// Ready means the typefaces are in and, on a page with a 3D scene
+// (data-scene), that the scene has called mulviumLS.ready(): its code loaded,
+// its shaders compiled, everything on the GPU, and frames coming steadily
+// (js/warm-up.js). If that takes more than a moment, a fine line under the
+// photographs shows how far along it is. A scene that fails to load, or takes
+// longer than MAX_WAIT, doesn't keep anyone out: the page opens without it.
+//
+// Every page gets:
 //   'mulvium:ls-hole' — the window first opens (start the scene's entrance)
 //   'mulvium:ls-done' — overlay gone (page content may fade in)
-// and add body.ls-hole and body.ls-done for CSS-gated reveals.
+// with body.ls-hole and body.ls-done for CSS-gated reveals.
 // A page with no scene to show through the window loads this with
 // data-no-scene: the window doesn't hold open for an entrance, and the
 // photographs close into it and it expands as soon as they have all opened.
 // The page itself shows through it whole, shrunk to fill the window, and
 // grows with the window to full size. The home page can ask for the same of
-// what it opens beneath the cover (play's `zoom`: the waitlist, arriving).
-// The home page loads this with data-manual and plays it itself through
-// window.mulviumLS (js/main.js).
+// what it opens beneath the cover (`zoom`: the waitlist, arriving).
+// The home page's script joins the screen already playing (mulviumLS.join),
+// and plays it again between its own views (mulviumLS.play).
 //
 // The motion is compositor work only, so it holds its frame rate:
 //  - the photographs are decoded, then rastered while still invisible, before
@@ -28,7 +37,7 @@
   var ls = document.getElementById('loading-screen');
   if (!ls) return;
   var script = document.currentScript;
-  var manual = !!(script && script.hasAttribute('data-manual'));
+  var hasScene = !!(script && script.hasAttribute('data-scene'));
   var noScene = !!(script && script.hasAttribute('data-no-scene'));
 
   var frames = ['ls-f1', 'ls-f2', 'ls-f3', 'ls-f4'].map(function (id) { return document.getElementById(id); });
@@ -49,25 +58,32 @@
   var pane = div('ls-pane', ls, frames[0]);
   frames.forEach(function (f) { pane.appendChild(f); });
   var edges = [0, 1, 2, 3].map(function () { return div('ls-edge', ls); });
+  var bar = div('ls-bar', ls), fill = div('ls-bar-fill', bar);
 
   // ── The photographs ────────────────────────────────────────────────────────
   // Each picture's natural size, once decoded: its box is the picture at
   // cover size for the frame's largest size, so the image never resizes.
   var nat = [null, null, null, null];
   var keep = []; // decoded images, held so the decodes stay cached
-  var decoded = Promise.all(imgs.map(function (el, i) {
+  var arrived = [false, false, false, false]; // each may open once it is here
+  imgs.forEach(function (el, i) {
     var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(el).backgroundImage);
-    if (!m) return null;
+    if (!m) { arrived[i] = true; return; }
     var im = new Image();
     im.src = m[1];
     keep.push(im);
     var done = function () {
-      if (!im.naturalWidth) return;
-      nat[i] = [im.naturalWidth, im.naturalHeight];
-      sized = false;
+      if (im.naturalWidth) { nat[i] = [im.naturalWidth, im.naturalHeight]; sized = false; }
+      // laid out at its natural size, unseen, for a few frames first, so it
+      // is rastered before it opens
+      var n = 0;
+      requestAnimationFrame(function settle() {
+        if (++n < 4) requestAnimationFrame(settle); else { arrived[i] = true; step('photo' + i); }
+      });
     };
-    return (im.decode ? im.decode() : new Promise(function (r) { im.onload = im.onerror = r; })).then(done, done);
-  }));
+    (im.decode ? im.decode() : new Promise(function (r) { im.onload = im.onerror = r; })).then(done, done);
+    setTimeout(function () { arrived[i] = true; }, 6000); // never held up by one picture
+  });
 
   // ── Timing ─────────────────────────────────────────────────────────────────
   // Frame i opens at OPEN[i]: its width snaps over 0.06, its height reveals
@@ -86,6 +102,17 @@
   var P = noScene
     ? { win: 0.47, winW: 0.51, winH: 0.56, conv: 0.47, exp: 0.58, expEnd: 0.80, fade: 0.70, end: 0.90 }
     : { win: 0.30, winW: 0.36, winH: 0.48, conv: 0.54, exp: 0.67, expEnd: 0.90, fade: 0.78, end: 1 };
+  // Photograph i opens at OPEN[i], or when it arrives if that is later, and
+  // then runs on its own clock, late by lag[i]
+  var lag = [0, 0, 0, 0], begun = [false, false, false, false];
+  function begin(tp) {
+    for (var i = 0; i < 4; i++) {
+      if (begun[i]) continue;
+      if (!arrived[i] || tp < OPEN[i] || (i && (!begun[i - 1] || tp - lag[i - 1] < OPEN[i]))) return;
+      begun[i] = true;
+      lag[i] = Math.max(0, tp - OPEN[i]);
+    }
+  }
   var HIDDEN = '0.001'; // a frame waiting to open: drawn, so rastered, but unseen
 
   function eRise(t)     { return 1 - Math.pow(1 - t, 3); }
@@ -149,7 +176,8 @@
   function setPicture(i, t, w, h, cover) {
     var d = ph(t, OPEN[i], 1.0), D = DRIFT[i];
     if (cover == null) cover = Math.max(w / box[i][0], h / box[i][1]);
-    var s = (1.3 - 0.3 * ph(t, OPEN[i], Z_END[i], eRise)) * cover;
+    var s = (1.3 - 0.265 * ph(t, OPEN[i], Z_END[i], eRise)) * cover;
+    if (t > 1) d -= 0.5 * (1 - Math.cos((t - 1) * 1.6)); // a long wait: it sways on
     var x = (w - box[i][0]) / 2 + D[0] + D[2] * d, y = (h - box[i][1]) / 2 + D[1] + D[3] * d;
     set(imgs[i], 'transform', 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')');
   }
@@ -247,6 +275,7 @@
     imgs.forEach(function (el) { set(el, 'transform', ''); });
     set(pane, 'clipPath', '');
     hideOutline();
+    bar.classList.remove('is-on');
   }
 
   function hide() {
@@ -258,13 +287,15 @@
     ls.setAttribute('aria-hidden', 'true');
   }
 
-  function frame(t) {
+  // tp: the photographs' clock. t: the window's, which stands just short of
+  // P.win until the page is ready
+  function frame(tp, t) {
     if (!sized) measure();
     if (zoomPending && t >= P.win) { zoomPending = false; findShrink(); }
     set(ls, 'opacity', String(1 - ph(t, P.fade, P.end)));
 
     // The group rises from below and locks into the centre
-    var holeCY = vh / 2 + vh * 0.5 * (1 - ph(t, 0.06, 0.28, eRise));
+    var holeCY = vh / 2 + vh * 0.5 * (1 - ph(tp, 0.06, 0.28, eRise));
     var cy = holeCY - vh / 2;
 
     // The window, while it opens
@@ -279,18 +310,19 @@
       // the picture is rastered before it is ever seen.
       for (var i = 0; i < 4; i++) {
         set(frames[i], 'visibility', 'visible');
-        if (t < OPEN[i]) {
+        var ti = tp - lag[i];
+        if (!begun[i]) {
           set(frames[i], 'opacity', HIDDEN);
           var ww = Math.min(box[i][0] * 1.3, vw), wh = Math.min(box[i][1] * 1.3, vh);
           setFrame(i, ww, wh, 0);
-          setPicture(i, t, ww, wh, 1);
+          setPicture(i, 0, ww, wh, 1);
           continue;
         }
-        var w = Math.max(1, EF[i][0] * ph(t, OPEN[i], OPEN[i] + 0.06, eRise));
-        var h = Math.max(3, EF[i][1] * ph(t, OPEN[i], H_END[i], eSlit));
+        var w = Math.max(1, EF[i][0] * ph(ti, OPEN[i], OPEN[i] + 0.06, eRise));
+        var h = Math.max(3, EF[i][1] * ph(ti, OPEN[i], H_END[i], eSlit));
         set(frames[i], 'opacity', '1');
         setFrame(i, w, h, cy);
-        setPicture(i, t, w, h);
+        setPicture(i, ti, w, h);
       }
       // The window opens as a slit too
       if (t >= P.win) setWindow(winW, winH, holeCY, true);
@@ -304,7 +336,7 @@
         var fh = EF[j][1] + (EWIN[1] - EF[j][1]) * cp;
         set(frames[j], 'opacity', '1');
         setFrame(j, fw, fh, 0);
-        setPicture(j, t, fw, fh);
+        setPicture(j, tp - lag[j], fw, fh);
       }
       if (t >= P.win) setWindow(winW, winH, vh / 2, true);
       else closedWindow();
@@ -320,112 +352,167 @@
     if (shrink.length) setShrink(fit);
   }
 
+  // ── Readiness ──────────────────────────────────────────────────────────────
+  // What the page is waiting for, each worth its share of the line. Scenes
+  // report 'scene' (code loaded, scene built) and 'gpu' (compiled, uploaded)
+  // on their way to ready().
+  var MAX_WAIT = 20000;
+  var SHARE = hasScene
+    ? { photo0: 0.08, photo1: 0.08, photo2: 0.08, photo3: 0.08, fonts: 0.13, scene: 0.25, gpu: 0.2, steady: 0.1 }
+    : { photo0: 0.2, photo1: 0.2, photo2: 0.2, photo3: 0.2, fonts: 0.2 };
+  var got = {}, sceneIn = !hasScene, fontsIn = false;
+  var loaded = false, onLoaded = [];
+  function step(name) {
+    got[name] = true;
+    var p = 0;
+    for (var k in SHARE) if (got[k]) p += SHARE[k];
+    fill.style.transform = 'scaleX(' + Math.min(1, p).toFixed(3) + ')';
+  }
+  function settle() {
+    if (loaded || !sceneIn || !fontsIn) return;
+    loaded = true;
+    onLoaded.splice(0).forEach(function (f) { f(); });
+  }
+  function ready() { ['scene', 'gpu', 'steady'].forEach(step); sceneIn = true; settle(); }
+
+  // The typefaces: their stylesheet, then the faces the page uses
+  (function () {
+    var link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
+    var sheet = !link || link.sheet ? Promise.resolve() : new Promise(function (r) {
+      link.addEventListener('load', r); link.addEventListener('error', r);
+    });
+    var faces = sheet.then(function () {
+      // the stylesheet applies, and the page asks for its faces, a frame later
+      return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); });
+    }).then(function () { return document.fonts && document.fonts.ready; });
+    Promise.race([faces, new Promise(function (r) { setTimeout(r, 5000); })]).then(function () {
+      step('fonts'); fontsIn = true; settle();
+    });
+  })();
+
+  if (hasScene) {
+    // A scene that can't load or can't run: open the page without it
+    var fail = function () {
+      if (sceneIn) return;
+      document.documentElement.classList.add('no-scene');
+      ready();
+    };
+    window.addEventListener('error', function (e) {
+      var src = e.target && e.target.tagName === 'SCRIPT' ? (e.target.type === 'module' ? 'module' : '') : (e.filename || '');
+      if (src === 'module' || /three\.module/.test(src) ||
+          [].some.call(document.querySelectorAll('script[type="module"][src]'), function (m) { return src && m.src === src; })) fail();
+    }, true);
+    setTimeout(fail, MAX_WAIT);
+  }
+
   // ── Playback ───────────────────────────────────────────────────────────────
   // The overlay, opaque, laid out at t=0: the frames wait near-invisible, so
-  // their pictures (and the paper bands) raster before the clock starts
+  // their pictures (and the paper bands) raster before they are wanted
   function prepare() {
     reset();
     clearShrink();
-    zoomPending = !!zoomOf;
+    lag = [0, 0, 0, 0];
+    begun = [false, false, false, false];
     ls.classList.add('ls-banded');
     set(ls, 'opacity', '1');
     ls.style.display = 'block';
     ls.style.pointerEvents = 'all';
     ls.setAttribute('aria-hidden', 'false');
-    frame(0);
+    frame(0, 0);
   }
 
-  // opts: duration (ms), onFrame(t), onHole(), onDone(), zoom() (the
-  // elements to grow with the window)
-  var raf = null, waiting = null;
+  // opts: duration (ms, start to finish when nothing has to be waited for),
+  // onFrame(t), onHole(), onDone(), zoom() (the elements to grow with the
+  // window), plain (reduced motion: the cover alone, then the page)
+  var raf = null, now = null; // now: the options of what is playing
   function play(opts) {
     opts = opts || {};
-    var dur = opts.duration || 4000;
-    zoomOf = opts.zoom || (noScene ? pageParts : null);
+    now = opts;
     if (raf) cancelAnimationFrame(raf);
-    if (waiting) clearTimeout(waiting);
-    raf = waiting = null;
 
+    zoomPending = true;
     prepare();
     document.documentElement.classList.remove('ls-instant-cover');
 
-    var t0 = null, holed = false, token = {};
+    var tp = 0, last = null, hold = null, holed = false, shown = 0;
     function tick(ts) {
       try {
-        if (t0 === null) t0 = ts;
-        var t = Math.min(P.end, (ts - t0) / dur);
-        frame(t);
-        if (!holed && t >= P.win) { holed = true; if (opts.onHole) opts.onHole(); }
+        // The clock runs by frames, none counted for more than 50 ms, so
+        // work on the main thread delays the motion but never makes it jump
+        var dt = last === null ? 0 : Math.min(50, ts - last);
+        last = ts;
+        shown += dt;
+        tp += dt / (opts.duration || 4000);
+        begin(tp);
+
+        if (hold === null && loaded && (opts.plain || begun[3] && tp - lag[3] >= P.win)) hold = tp - P.win;
+        var t = hold === null ? Math.min(tp, P.win - 0.0001) : Math.min(P.end, tp - hold);
+        // Still loading once the photographs are up: say how far along
+        if (hold !== null) bar.classList.remove('is-on');
+        else if (!loaded && shown > (opts.plain ? 400 : 2000)) bar.classList.add('is-on');
+
+        if (hold !== null && !holed) {
+          holed = true;
+          zoomOf = opts.zoom || (noScene ? pageParts : null);
+          zoomPending = !!zoomOf;
+          if (opts.onHole) opts.onHole();
+        }
+        if (opts.plain && holed) t = P.end;
         if (opts.onFrame) opts.onFrame(t);
+        if (!opts.plain) frame(tp, t);
         if (t < P.end) { raf = requestAnimationFrame(tick); return; }
       } catch (err) {
         console.error('Loading screen animation error:', err);
         if (!holed && opts.onHole) opts.onHole();
       }
       raf = null;
+      now = null;
       hide();
       if (opts.onDone) opts.onDone();
     }
-
-    // The pictures were preloaded by the page. Once decoded (or after a
-    // short wait, if the network is slow), lay out t=0 again at their natural
-    // sizes, let three frames go by while the rasters get under way, and
-    // start the clock. Nothing moves until the first frame opens 0.32 s in.
-    var started = false;
-    function start() {
-      if (started || play.token !== token) return;
-      started = true;
-      if (waiting) clearTimeout(waiting);
-      waiting = null;
-      frame(0);
-      var n = 0;
-      raf = requestAnimationFrame(function settle(ts) {
-        raf = ++n < 3 ? requestAnimationFrame(settle) : requestAnimationFrame(tick);
-      });
-    }
-    play.token = token;
-    decoded.then(start);
-    waiting = setTimeout(start, 900);
-    return {
-      cancel: function () {
-        if (play.token === token) play.token = null;
-        if (raf) cancelAnimationFrame(raf);
-        if (waiting) clearTimeout(waiting);
-        raf = waiting = null;
-      },
-    };
+    raf = requestAnimationFrame(tick);
+    return { cancel: function () { if (now === opts && raf) { cancelAnimationFrame(raf); raf = null; now = null; } } };
   }
 
-  window.mulviumLS = { play: play, reset: reset };
-  if (manual) {
-    // The page will play it once its scene has loaded; while the overlay
-    // already covers the page, get the rasters done now
-    if (document.documentElement.classList.contains('ls-instant-cover')) prepare();
-    return;
-  }
-
-  // ── Sub-pages: play on load ────────────────────────────────────────────────
+  // ── On arrival: play while the page loads ──────────────────────────────────
   function dispatch(name) {
     // Flag for late listeners — module scripts (the scene) may finish loading
     // after this event has already fired
     window['__' + name.replace(':', '_')] = true;
     document.dispatchEvent(new CustomEvent(name));
   }
-  function hole() {
-    document.body.classList.add('ls-hole');
-    dispatch('mulvium:ls-hole');
-  }
-  function done() {
-    document.body.classList.add('ls-done');
-    dispatch('mulvium:ls-done');
-  }
+  var arrival = {
+    duration: 4000,
+    plain: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    onHole: function () {
+      document.body.classList.add('ls-hole');
+      if (arrival.join && arrival.join.onHole) arrival.join.onHole();
+      dispatch('mulvium:ls-hole');
+    },
+    onFrame: function (t) { if (arrival.join && arrival.join.onFrame) arrival.join.onFrame(t); },
+    onDone: function () {
+      document.body.classList.add('ls-done');
+      arrival.over = true;
+      if (arrival.join && arrival.join.onDone) arrival.join.onDone();
+      dispatch('mulvium:ls-done');
+    },
+  };
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.remove('ls-instant-cover');
-    hide();
-    hole();
-    done();
-    return;
-  }
-  play({ duration: 4000, onHole: hole, onDone: done });
+  window.mulviumLS = {
+    play: play,
+    reset: reset,
+    step: step,
+    ready: ready,
+    // The page's script takes part in the screen already playing; it hears of
+    // whatever it missed if the screen gave up waiting for it
+    join: function (opts) {
+      arrival.join = opts;
+      if (opts.duration) arrival.duration = opts.duration;
+      arrival.zoom = opts.zoom;
+      if (document.body.classList.contains('ls-hole') && opts.onHole) opts.onHole();
+      if (arrival.over && opts.onDone) opts.onDone();
+      return { cancel: function () {} };
+    },
+  };
+  play(arrival);
 })();

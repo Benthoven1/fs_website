@@ -9,10 +9,10 @@ be announced.
 ## Publishing
 
 Every page links its own stylesheets and scripts with a version tag
-(`css/style.css?v=20270102c`). Browsers keep the site's files for ten
+(`css/style.css?v=20270102e`). Browsers keep the site's files for ten
 minutes, so without it a fresh page can arrive with a stylesheet saved from
 the last version. When a release changes CSS or JS, bump the tag on every
-page in one go (search the HTML for `?v=`).
+page in one go (search the HTML and `js/` for `?v=`: the scenes import `js/warm-up.js` with it).
 
 ## Tax status
 
@@ -192,6 +192,17 @@ and redeploy the script.
   the page itself, so it shows the four current pictures; render it again when one changes.
 
 ## Images and speed
+
+The loading screen (`js/ls.js`) is a real one. It starts with the page's first
+paint and stays until the page is ready: the photographs open as each arrives
+and hold, and the window opens only once the typefaces are in and, on a page
+with a 3D scene (`data-scene`), the scene has reported itself ready. A fine
+line shows progress if that takes over two seconds. `js/warm-up.js` gets a
+scene ready behind it: shaders compiled, everything drawn once, then frames
+timed; a device that can't keep pace gets a slightly less sharp picture, chosen
+there rather than in view. A new scene must call `warmUp()`. If a scene fails
+to load, or takes over 20 seconds, the page opens without it. The import map
+stands before the `modulepreload` links, which need it.
 
 Pictures are WebP, sized no wider than they are ever shown (1920 px for the
 loading screen's). To swap one, export a WebP at that size under the same name;
