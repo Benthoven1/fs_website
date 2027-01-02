@@ -12,7 +12,7 @@
   var JOIN = "Join the waitlist";
   var LABEL = { started: "Continue the questionnaire", done: "You’re on the list" };
   // Buttons and pills with no arrow of their own take one while it continues
-  var BARE = ".navbar a, .lnav a, .hint-join";
+  var BARE = ".navbar a, .hint-join";
 
   function where() {
     try {

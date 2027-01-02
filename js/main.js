@@ -393,7 +393,7 @@ const state = {
   target: 0,
   hoverStar: false,
   hoverPlanet: null,
-  navSphere: null, // the sphere the landing's navigation is pointing at
+  navSphere: null, // the sphere the navbar is pointing at
   labelPlanet: null,
   labelStar: false,
   clock: new THREE.Clock(),
@@ -518,7 +518,10 @@ function layoutHero() {
   if (side) {
     root.style.setProperty("--hero-edge", `${edge}px`);
     root.style.setProperty("--hero-col", `${col}px`);
-    root.style.setProperty("--hero-mid", `${(T + B) / 2}px`);
+    // Level with the cosmos, or lower where that would put the taller of the
+    // two under the navbar (a phone on its side)
+    const tall = Math.max(heroMission.offsetHeight, heroStatement.parentNode.offsetHeight);
+    root.style.setProperty("--hero-mid", `${Math.max((T + B) / 2, navbar.offsetHeight + 10 + tall / 2)}px`);
   } else {
     // Statement under the wordmark; mission under the cosmos, clear of the
     // hint. Measured from the cosmos's own top, so a resize while it is
@@ -638,8 +641,8 @@ canvas.addEventListener("click", () => {
 // touch, keys): it is linear, with its own momentum, and nothing snaps or
 // eases. The pitch ends with the site's footer, which lives in it in the 3D
 // view and returns under the letter in the orbit view. Once the pitch is
-// halfway up it counts as open: the navbar replaces the landing's
-// navigation and the cosmos stops answering the pointer.
+// halfway up it counts as open, and the cosmos stops answering the
+// pointer; once it has covered the hero, the navbar's wordmark appears.
 const drawer     = document.getElementById("waitlist");
 const siteFooter = document.getElementById("site-footer");
 const footerHome = siteFooter ? siteFooter.parentNode : null;
@@ -662,15 +665,7 @@ function setOpen(open) {
   if (open === footerOpen) return;
   footerOpen = open;
   body.classList.toggle("footer-open", open);
-  if (open) {
-    // The landing's line of words gives way to the classic navbar
-    navbar.classList.add("visible");
-    navbar.setAttribute("aria-hidden", "false");
-    labelVisTarget = 0;
-  } else if (state.mode === "3d") {
-    navbar.classList.remove("visible", "menu-open");
-    navbar.setAttribute("aria-hidden", "true");
-  }
+  if (open) labelVisTarget = 0;
 }
 
 // The cosmos's drift, from where the page is scrolled. Where the browser
@@ -682,12 +677,14 @@ function paintLift() {
   if (!body.classList.contains("cosmos-only")) {
     canvasWrap.style.transform = "";
     cosmosCovered = false;
+    body.classList.remove("past-hero");
     setOpen(false);
     return;
   }
   const top = pitchTop(), y = Math.max(0, Math.min(window.scrollY, top));
   if (!cssDrift) canvasWrap.style.transform = y > 0 ? `translate3d(0, ${(-y * 0.55).toFixed(1)}px, 0)` : "";
   cosmosCovered = window.scrollY >= top;
+  body.classList.toggle("past-hero", window.scrollY >= top - navbar.offsetHeight);
   setOpen(window.scrollY >= top * 0.5);
 }
 window.addEventListener("scroll", paintLift, { passive: true });
@@ -826,8 +823,6 @@ function goTo2D() {
   targetFov = FOV_DEFAULT;
   state.mode = "transitioning";
   state.target = 1;
-  navbar.classList.add("visible");
-  navbar.setAttribute("aria-hidden", "false");
   body.classList.remove("cosmos-only");
   body.classList.add("mode-2d");
   labelVisTarget = 0;
@@ -870,8 +865,6 @@ function snapTo3D() {
   body.classList.add("cosmos-only");
   body.classList.remove("mode-2d", "expansion-active", "night-mode");
   document.querySelectorAll(".nav-item.open").forEach((el) => el.classList.remove("open"));
-  navbar.classList.remove("visible");
-  navbar.setAttribute("aria-hidden", "true");
   labelVisTarget = 0;
   state.labelPlanet  = null;
   state.labelStar    = false;
@@ -891,8 +884,6 @@ function jumpTo2D() {
   state.target = 1;
   state.mode   = "2d";
   footerTo(false);
-  navbar.classList.add("visible");
-  navbar.setAttribute("aria-hidden", "false");
   body.classList.remove("cosmos-only");
   body.classList.add("mode-2d", "expansion-active");
   labelVisTarget = 0;
@@ -934,10 +925,10 @@ function fadeInLoadingScreen(onReady, zoom) {
   });
 }
 
-[brandLink, document.querySelector(".lnav-home")].forEach((el) => el && el.addEventListener("click", (e) => {
+brandLink.addEventListener("click", (e) => {
   e.preventDefault();
   window.location.reload();
-}));
+});
 
 // "Dear Leader" links (navbar and footer) and the waitlist's thought bubbles
 // open the overhead orbit view, from the start of its animation
@@ -1136,9 +1127,9 @@ function updateHover() {
   }
 }
 
-// The landing's navigation makes the sphere of the place it names answer
+// Over the cosmos, the navbar makes the sphere of the place it names answer
 // as hovering the sphere itself would: it swells, and its label shows
-// (index.html .lnav)
+// (index.html [data-sphere])
 function pointToSphere(id) {
   if (state.mode !== "3d" || footerOpen) return;
   state.navSphere = id;
@@ -1156,49 +1147,14 @@ function pointToSphere(id) {
   }
   labelVisTarget = 1;
 }
-{
-  const lnav = document.getElementById("lnav");
-  if (lnav) {
-    // Phones: the hamburger sits where the navbar keeps its own, and opens
-    // the navbar with its menu; when the menu closes over the cosmos, the
-    // navbar goes again
-    const burger = lnav.querySelector(".lnav-burger"), own = navbar.querySelector(".nav-burger");
-    const placeBurger = () => {
-      // On a phone on its side the navbar shows its links, not its burger:
-      // the hamburger sits at the navbar's right end instead
-      const shown = own.offsetParent !== null;
-      burger.style.left = navbar.offsetLeft + (shown ? own.offsetLeft : navbar.offsetWidth - 44 - 20) + "px";
-      burger.style.top = navbar.offsetTop + (shown ? own.offsetTop : (navbar.offsetHeight - 44) / 2) + "px";
-    };
-    placeBurger();
-    window.addEventListener("resize", placeBurger);
-    burger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      body.classList.add("lnav-classic");
-      navbar.classList.add("visible", "menu-open");
-      navbar.setAttribute("aria-hidden", "false");
-      own.setAttribute("aria-expanded", "true");
-      own.setAttribute("aria-label", "Close menu");
-      if (own.offsetParent !== null) own.focus({ preventScroll: true });
-    });
-    new MutationObserver(() => {
-      if (!body.classList.contains("lnav-classic") || navbar.classList.contains("menu-open")) return;
-      body.classList.remove("lnav-classic");
-      if (state.mode === "3d" && !footerOpen) {
-        navbar.classList.remove("visible");
-        navbar.setAttribute("aria-hidden", "true");
-      }
-    }).observe(navbar, { attributes: true, attributeFilter: ["class"] });
-    lnav.querySelectorAll("[data-sphere]").forEach((a) => {
-      const point = () => pointToSphere(a.dataset.sphere);
-      const letGo = () => { if (state.navSphere === a.dataset.sphere) state.navSphere = null; };
-      a.addEventListener("mouseenter", point);
-      a.addEventListener("focus", point);
-      a.addEventListener("mouseleave", letGo);
-      a.addEventListener("blur", letGo);
-    });
-  }
-}
+navbar.querySelectorAll("[data-sphere]").forEach((a) => {
+  const point = () => pointToSphere(a.dataset.sphere);
+  const letGo = () => { if (state.navSphere === a.dataset.sphere) state.navSphere = null; };
+  a.addEventListener("mouseenter", point);
+  a.addEventListener("focus", point);
+  a.addEventListener("mouseleave", letGo);
+  a.addEventListener("blur", letGo);
+});
 
 // Tracks the annotation sprite to its sphere and eases its opacity. Runs in
 // animate(); the sprite's depthTest handles occlusion by rings and spheres.
@@ -1271,7 +1227,7 @@ function animate() {
   // Star: shrinks as expansion progresses, then drifts to a flower centre once tiny
   const pulse      = 1 + Math.sin(performance.now() * 0.0011) * 0.01;
   const starShrink = lerp(1, 0.04, p1e);
-  const navOn = state.mode === "3d" && !footerOpen; // the landing's navigation shows
+  const navOn = state.mode === "3d" && !footerOpen; // the navbar is over the cosmos
   const starTarget = ((state.hoverStar && (state.mode === "3d" || state.mode === "2d")) || (navOn && state.navSphere === "star") ? 1.1 : pulse) * starShrink;
   star.scale.lerp(tmpVec.set(starTarget, starTarget, starTarget), 1 - Math.pow(0.0005, dt));
 
@@ -1299,9 +1255,6 @@ function animate() {
       if (state.mode === "2d") {
         body.classList.add("expansion-active");
         footerTo(false);
-      } else {
-        navbar.classList.remove("visible");
-        navbar.setAttribute("aria-hidden", "true");
       }
     }
   }

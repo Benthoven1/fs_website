@@ -103,16 +103,21 @@ button {
   pointer-events: auto;
 }
 
-.navbar.hidden { display: flex; }
-
 /* The wordmark leads home */
 .nav-brand a {
   display: block;
   padding: 14px 4px 14px 0;
   color: var(--ink);
-  transition: color 0.2s;
+  transition: color 0.2s, opacity 0.4s var(--ease), visibility 0s;
 }
 .nav-brand a:hover { color: var(--clay-deep); }
+/* On the landing it waits until the hero, with its own MULVIUM, has scrolled
+   away (js/main.js: paintLift) */
+body.cosmos-only:not(.past-hero) .nav-brand a {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease), visibility 0s linear 0.25s;
+}
 
 .nav-links {
   display: flex;
@@ -1584,77 +1589,6 @@ body.ls-done .ar {
 .wl-suggest {
   font-family: "Instrument Sans", sans-serif;
   font-style: normal;
-}
-
-/* ---------- The landing's navigation (index.html .lnav) ----------
-   The navbar's own layout with the cosmos for its background: the wordmark
-   left, words right; pointing at a place makes its sphere answer
-   (js/main.js). It arrives with the hero, and gives way to the navbar in the
-   orbit view and as the waitlist rises. On phones it is the hamburger alone,
-   which brings in the navbar with its menu open. */
-.lnav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 45;
-  height: var(--nav-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 16px;
-  font-size-adjust: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0.6s;
-}
-body.cosmos-only.cosmos-intro:not(.footer-open):not(.lnav-classic) .lnav {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.9s var(--ease) 0.5s, transform 0.9s var(--ease) 0.5s, visibility 0s linear 0s;
-}
-.lnav a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
-.lnav a:hover, .lnav a:focus-visible { color: var(--clay-deep); }
-.lnav-home { display: block; padding: 14px 4px 14px 0; }
-.lnav-list { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
-.lnav-list > li > a { display: block; padding: 10px 0; white-space: nowrap; }
-
-/* About Us opens a short list beneath it */
-.lnav-about { position: relative; }
-.lnav-sub {
-  position: absolute;
-  top: 100%;
-  left: -16px;
-  min-width: 168px;
-  margin: 0;
-  padding: 8px 0;
-  list-style: none;
-  background: var(--paper);
-  border: 1px solid rgba(27, 22, 19, 0.2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-}
-.lnav-about:hover .lnav-sub, .lnav-about:focus-within .lnav-sub { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
-.lnav-sub a { display: block; padding: 6px 16px; font-size: 15px; font-weight: 400; } /* as .dropdown a */
-
-.lnav-burger { display: none !important; }
-
-/* Phones, upright or on their side: the hamburger alone, just
-   where the navbar keeps its own (or its right end, on its side), so the
-   navbar and its menu appear around it (js/main.js) */
-@media (max-width: 720px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
-  .lnav-list { display: none; }
-  .lnav-home { display: none; } /* the hero's own MULVIUM is right beneath */
-  .lnav-burger { display: flex !important; position: absolute; color: var(--ink); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lnav, .lnav-sub { transition: none !important; }
 }
 
 /* "501(c)(3)" never breaks across lines */

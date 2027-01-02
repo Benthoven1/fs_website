@@ -48,11 +48,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20270102c" />
-  <link rel="stylesheet" href="css/frame.css?v=20270102c" />
-  <link rel="stylesheet" href="css/home-footer.css?v=20270102c" />
-  <link rel="stylesheet" href="css/waitlist.css?v=20270102c" />
-  <link rel="stylesheet" href="css/pitch.css?v=20270102c" />
+  <link rel="stylesheet" href="css/style.css?v=20270102d" />
+  <link rel="stylesheet" href="css/frame.css?v=20270102d" />
+  <link rel="stylesheet" href="css/home-footer.css?v=20270102d" />
+  <link rel="stylesheet" href="css/waitlist.css?v=20270102d" />
+  <link rel="stylesheet" href="css/pitch.css?v=20270102d" />
   <link rel="preload" as="image" type="image/webp" href="Musical.webp" />
   <link rel="preload" as="image" type="image/webp" href="Pictorial.webp" />
   <link rel="preload" as="image" type="image/webp" href="Luxor.webp" />
@@ -78,7 +78,12 @@
       </filter>
     </defs>
   </svg>
-  <nav id="navbar" class="navbar hidden" aria-hidden="true">
+  <!-- The navbar is there from the start, the same over the cosmos as below it;
+       only the wordmark waits until the hero, with its own MULVIUM, has
+       scrolled away (css/style.css .nav-brand). Over the cosmos, pointing at
+       Dear Leader or an offering makes its sphere answer (data-sphere,
+       js/main.js) -->
+  <nav id="navbar" class="navbar visible">
     <div class="nav-brand">
       <a href="#" id="brand-link" aria-label="Mulvium, home"><span class="wordmark"></span></a>
     </div>
@@ -87,16 +92,16 @@
     </button>
     <ul class="nav-links">
       <li class="nav-item">
-        <button id="home-link" class="nav-trigger">Dear Leader</button>
+        <button id="home-link" class="nav-trigger" data-sphere="star">Dear Leader</button>
       </li>
       <li class="nav-item has-dropdown has-panel">
         <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">Offerings</button>
         <ul class="dropdown offer-grid">
-          <li style="--i:0"><a class="offer-card" href="pages/offerings/fiscal-sponsorship.html">
+          <li style="--i:0"><a class="offer-card" href="pages/offerings/fiscal-sponsorship.html" data-sphere="castles">
             <span class="offer-art"><img src="images/offer-fiscal.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="offer-name">Fiscal Sponsorship</span>
           </a></li>
-          <li style="--i:1"><a class="offer-card" href="pages/offerings/msos.html">
+          <li style="--i:1"><a class="offer-card" href="pages/offerings/msos.html" data-sphere="ifo">
             <span class="offer-art"><img src="images/offer-fsos.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="offer-name">MulviumSOS</span>
           </a></li>
@@ -125,33 +130,6 @@
       <li class="nav-item">
         <a href="#waitlist" class="nav-trigger">Join the waitlist</a>
       </li>
-    </ul>
-  </nav>
-
-  <!-- The landing's own navigation: the navbar's layout over the cosmos.
-       Pointing at a place makes its sphere in the scene answer, as hovering
-       the sphere itself does. It gives way to the navbar in the orbit view,
-       and while the waitlist is open. On phones it is the hamburger
-       alone, which opens the navbar's own menu (css/style.css .lnav,
-       js/main.js) -->
-  <nav class="lnav" id="lnav" aria-label="Site">
-    <button type="button" class="nav-burger lnav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <a class="lnav-home" href="./" aria-label="Mulvium, home"><span class="wordmark"></span></a>
-    <ul class="lnav-list">
-      <li><a href="#orbit" data-orbit-link data-sphere="star">Dear Leader</a></li>
-      <li><a href="pages/offerings/fiscal-sponsorship.html" data-sphere="castles">Fiscal Sponsorship</a></li>
-      <li><a href="pages/offerings/msos.html" data-sphere="ifo">MulviumSOS</a></li>
-      <li class="lnav-about">
-        <a href="pages/about/about.html">About Us</a>
-        <ul class="lnav-sub">
-          <li><a href="pages/about/about.html#people">People</a></li>
-          <li><a href="pages/about/about.html#careers">Careers</a></li>
-          <li><a href="pages/about/about.html#contact">Contact Us</a></li>
-          <li><a href="pages/about/name.html">On the Name</a></li>
-          <li><a href="pages/about/values.html">Values</a></li>
-        </ul>
-      </li>
-      <li><a href="#waitlist">Join the waitlist</a></li>
     </ul>
   </nav>
 
@@ -751,19 +729,19 @@
     <div id="ls-f4" class="ls-frame"><div class="ls-img"></div></div>
   </div>
 
-  <script src="js/ls.js?v=20270102c" data-manual></script>
+  <script src="js/ls.js?v=20270102d" data-manual></script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.min.js" } }
   </script>
-  <script src="js/cursor.js?v=20270102c" defer></script>
-  <script type="module" src="js/main.js?v=20270102c"></script>
-  <script src="js/waitlist-config.js?v=20270102c"></script>
-  <script src="js/waitlist.js?v=20270102c"></script>
-  <script src="js/pitch.js?v=20270102c"></script>
+  <script src="js/cursor.js?v=20270102d" defer></script>
+  <script type="module" src="js/main.js?v=20270102d"></script>
+  <script src="js/waitlist-config.js?v=20270102d"></script>
+  <script src="js/waitlist.js?v=20270102d"></script>
+  <script src="js/pitch.js?v=20270102d"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="js/footer.js?v=20270102c" defer></script>
-  <script src="js/waitlist-state.js?v=20270102c" defer></script>
+  <script src="js/footer.js?v=20270102d" defer></script>
+  <script src="js/waitlist-state.js?v=20270102d" defer></script>
 </body>
 </html>
